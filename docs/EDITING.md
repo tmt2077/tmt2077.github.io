@@ -7,7 +7,7 @@
 | 要修改的内容 | 文件与字段 |
 | --- | --- |
 | 姓名、邮箱、地点、导航 | `contents/site.json` 的通用字段与 `nav` |
-| 顶部背景、标题和裁切位置 | `contents/site.json` → `hero` |
+| 顶部人物、文字、装饰预览和饱和度 | `contents/site.json` → `hero` |
 | 首页四个分类 | `contents/site.json` → `categories` |
 | 关于我、联系方式文字 | `contents/site.json` → `home` |
 | 作品标题、封面、简介、图像、视频 | `contents/projects.json` → `projects` 中的对应项目 |
@@ -26,9 +26,17 @@ JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释�
 2. 修改 `title`、`subtitle`、`summary`、`focus`、`tools` 和 `steps`。
 3. 替换 `cover` 为首页封面路径。首页图片比例与焦点在 `home.aspect`、`home.position` 中设置；详情图保留原比例。
 4. 在 `media` 中增删图片与视频，数组顺序就是展示顺序。
-5. `home.selected: true` 代表首页首批显示。普通作品设为 `false` 后收入“更多作品”，已有项目网址仍然有效。
+5. `home.order` 控制连续排列顺序，普通作品不分批、不分页。`home.category_only: true` 代表仅在对应分类中显示；AI 占位项目保留此设置。
 
-首页使用左图右文、左文右图交错排列。标题在图片旁边，文字层级为主标题、副标题、短介绍、项目入口。要调整卡片间距，修改 CSS 第 04 区的 `.work-entry`；不要在多个生成页面里分别改样式。
+首页使用左图右文、左文右图交错排列。标题在图片旁边，文字层级为主标题、副标题、短介绍、项目入口。卡片介绍使用紫粉色、标题加粗，其他正文保留深色。要调整卡片间距与横线，修改 CSS 第 04 区的 `.work-entry`；封面最高 300px，避免卡片过高。
+
+## 顶部人物与色彩
+
+- `hero.characters`：原背景人物的透明 WebP 前景，原图仍保留在 `static/assets/img/background.jpeg`。
+- `hero.previews`：人物后方装饰画框中的原作品图；这里不使用 AI 占位图。
+- `hero.saturation`：图层饱和度，当前 `0.75` 表示原饱和度的 75%。文字颜色不受此滤镜影响。
+- `hero.topic_label`、`topic_text`、`title`、`subtitle`、`description`、`tags`：顶部可编辑文案。
+- 图层结构在 `templates/partials/hero.html`，位置、画框与手机排列在 CSS 第 03 区。
 
 `id` 决定 `projects/id.html` 的网址。更新作品时尽量保持原有 `id`，便于已有链接继续使用。
 
@@ -71,7 +79,7 @@ JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释�
 
 ## AI 全生产流程的替换范围
 
-三张 AI 生成占位图只绑定 `ai-workflow` 项目。这个项目设置了 `home.category_only: true`，仅在 AI 分类中展示；普通首页、更多作品、其他项目的推荐图不使用 AI 占位素材。
+三张 AI 生成占位图只绑定 `ai-workflow` 项目。这个项目设置了 `home.category_only: true`，仅在 AI 分类中展示；普通作品列表、顶部画框和其他项目的推荐图不使用 AI 占位素材。
 
 替换时按以下顺序操作：
 
@@ -79,7 +87,7 @@ JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释�
 2. 修改 `ai-workflow` 的 `cover` 和 `media` 路径、尺寸、说明。
 3. 替换对应项后将该媒体的 `placeholder` 设为 `false`。
 4. 按实际工作补全 `steps`，再修改或移除项目的 `status`、`status_note`。
-5. 如需在首页首批显示，完成真实素材替换后再调整 `home.category_only` 与 `home.selected`。
+5. 如需放入首页普通列表，完成真实素材替换后再调整 `home.category_only` 与 `home.order`。
 
 具体文件对应关系见 [AI_PLACEHOLDERS.md](AI_PLACEHOLDERS.md)。
 

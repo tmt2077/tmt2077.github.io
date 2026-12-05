@@ -1,0 +1,17 @@
+<!-- 顶部人物分层区：所有文案、人物路径、画框预览、饱和度均在 site.json → hero。 -->
+<section class="hero hero--home" style="--hero-saturation:$saturation">
+  <div class="hero-inner content-width">
+    <div class="hero-topic"><span>$topic_label</span><p>$topic_text</p><span class="topic-flower" aria-hidden="true">✦</span></div>
+    <div class="hero-stage">
+      <div class="hero-copy"><p class="hero-kicker">$subtitle</p><h1>$title</h1><p class="hero-description">$description</p><div class="hero-tags">$tags</div></div>
+      <!-- 画框为装饰预览，不是操作按钮；使用原作品图，不使用 AI 占位素材。 -->
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-orbit hero-orbit--one"></span><span class="hero-orbit hero-orbit--two"></span>
+        <div class="hero-window hero-window--left"><span class="window-bar"></span><img src="$preview_left" width="400" height="300" alt=""></div>
+        <div class="hero-window hero-window--right"><span class="window-bar"></span><img src="$preview_right" width="500" height="320" alt=""></div>
+        <span class="hero-spark hero-spark--one">✦</span><span class="hero-spark hero-spark--two">✧</span>
+        <img class="hero-characters" src="$characters" width="$characters_width" height="$characters_height" alt="" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>

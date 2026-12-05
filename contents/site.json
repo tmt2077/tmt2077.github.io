@@ -34,11 +34,26 @@
     }
   ],
   "hero": {
-    "_说明": "图片仅在顶部横幅显示，使用 cover 局部裁切；不会铺在正文后面。",
-    "image": "static/assets/img/background.webp",
+    "_说明": "Nanahira 参考构图：浅粉底、提示条、装饰画框与原人物透明前景分层；saturation 统一控制顶部图层饱和度。 original_image 仅记录原始素材，不用于页面铺底。",
     "title": "技术美术",
     "subtitle": "坨媽头 · tmt",
-    "position": "center 47%"
+    "characters": "static/assets/img/hero-characters.webp",
+    "characters_width": 1676,
+    "characters_height": 939,
+    "saturation": 0.75,
+    "topic_label": "PORTFOLIO",
+    "topic_text": "实时渲染、程序化美术与 AI 资产流程",
+    "description": "把美术想法，做成可交互的画面。",
+    "tags": [
+      "实时渲染",
+      "程序化工具",
+      "AIGC 探索"
+    ],
+    "previews": [
+      "static/assets/works/ink-world-thumb.webp",
+      "static/assets/works/temple-wide-thumb.webp"
+    ],
+    "original_image": "static/assets/img/background.webp"
   },
   "categories": [
     {
@@ -60,11 +75,9 @@
     }
   ],
   "home": {
-    "_说明": "首屏只显示 projects.json 中 home.selected=true 的作品；其余通过更多作品展开。",
+    "_说明": "普通作品按 home.order 连续显示；AI 占位仅在 AI 分类中显示。不再分批展开。",
     "eyebrow": "PORTFOLIO",
-    "title": "精选作品",
-    "more_label": "更多作品",
-    "less_label": "收起作品",
+    "title": "作品集",
     "about_title": "关于我",
     "about": "谭雯文，技术美术。关注实时渲染、场景材质与程序化美术，探索 AIGC 在美术资产制作流程中的应用。",
     "contact_title": "联系方式",

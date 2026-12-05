@@ -1,4 +1,4 @@
-/* 网站交互目录：01 手机导航；02 首页分类/更多作品；03 图片大图；04 简历打印；05 邮件表单。 */
+/* 网站交互目录：01 手机导航；02 首页分类；03 图片大图；04 简历打印；05 邮件表单。 */
 "use strict";
 document.documentElement.classList.add("js");
 
@@ -18,30 +18,23 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// 02 首页分类与更多作品：只读取生成页面上的 data-*，不在 JS 中存作品文案。
+// 02 首页连续作品与分类：只读取生成页面上的 data-*，不在 JS 中存作品文案。
 const gallery = document.querySelector("#portfolio");
 if (gallery) {
   const cards = [...gallery.querySelectorAll(".work-entry")];
   const filters = [...document.querySelectorAll("[data-filter]")];
-  const more = document.querySelector(".load-more");
   let selected = "all";
-  let expanded = false;
 
   function arrange() {
     const categoryCards = cards.filter(card => selected === "all"
       ? card.dataset.categoryOnly !== "true"
       : card.dataset.categories.split(" ").includes(selected));
-    const visible = selected === "all" && !expanded
-      ? categoryCards.filter(card => card.dataset.selected === "true")
-      : categoryCards;
+    const visible = categoryCards;
     gallery.replaceChildren(...visible);
     filters.forEach(filter => {
       if (filter.dataset.filter === selected) filter.setAttribute("aria-current", "true");
       else filter.removeAttribute("aria-current");
     });
-    more.hidden = selected !== "all" || categoryCards.length <= visible.length && !expanded;
-    more.textContent = expanded ? more.dataset.less + " ↑" : more.dataset.more + " ↓";
-    more.setAttribute("aria-expanded", String(expanded));
     const name = filters.find(filter => filter.dataset.filter === selected)?.textContent ?? "全部作品";
     document.querySelector("#filter-status").textContent = `${name} / ${visible.length} 项`;
   }
@@ -49,7 +42,6 @@ if (gallery) {
   function readCategory() {
     const requested = new URLSearchParams(location.hash.slice(1)).get("category");
     selected = filters.some(filter => filter.dataset.filter === requested) ? requested : "all";
-    expanded = false;
     arrange();
   }
 
@@ -60,15 +52,9 @@ if (gallery) {
     if (category !== selected) {
       history.pushState(null, "", category === "all" ? location.pathname + location.search : `#category=${category}`);
       selected = category;
-      expanded = false;
-      arrange();
+        arrange();
     }
   }));
-  more.addEventListener("click", () => {
-    expanded = !expanded;
-    arrange();
-    if (!expanded) more.scrollIntoView({block: "center", behavior: "auto"});
-  });
   window.addEventListener("popstate", readCategory);
   window.addEventListener("hashchange", readCategory);
   readCategory();

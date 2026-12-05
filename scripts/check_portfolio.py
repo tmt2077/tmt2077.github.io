@@ -64,16 +64,20 @@ with sync_playwright() as runtime:
         page.evaluate('Promise.all(Array.from(document.images).filter(i=>i.src).map(i=>i.decode()))')
 
     load()
-    expect(page.locator('.work-entry')).to_have_count(3)
+    expect(page.locator('.work-entry')).to_have_count(10)
     assert not page.locator('#portfolio img[src*="placeholders"]').count()
     assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
-    assert page.locator('.hero--home').evaluate('(e)=>getComputedStyle(e).backgroundImage') != 'none'
+    expect(page.locator('.hero-characters')).to_be_visible()
+    assert page.locator('.hero-art').evaluate('(e)=>getComputedStyle(e).filter') == 'saturate(0.75)'
+    decode_images()
+    assert page.locator('.hero-characters').evaluate('im => { const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext("2d"); x.drawImage(im,0,0); const d=x.getImageData(0,0,c.width,c.height).data; return d[3]===0 && d.some((v,i)=>i%4===3 && v===255); }')
     first, second = [page.locator('.work-entry').nth(i) for i in range(2)]
     a = first.locator('.entry-media').bounding_box()
     b = second.locator('.entry-media').bounding_box()
     assert a['x'] < b['x'], '首页应保持左右交错'
     r1, r2 = first.bounding_box(), second.bounding_box()
-    assert 44 <= r2['y'] - r1['y'] - r1['height'] <= 80, '卡片间距过大'
+    assert a['width'] >= r1['width'] * .4, '封面应填满图片列，避免压缩高度后缩成窄图'
+    assert 16 <= r2['y'] - r1['y'] - r1['height'] <= 30, '卡片间距过大'
     title = first.locator('h3')
     title_size = title.evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)')
     subtitle_size = first.locator('.entry-subtitle').evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)')
@@ -82,12 +86,14 @@ with sync_playwright() as runtime:
     assert not first.locator('.entry-media h3').count()
     page.evaluate('document.fonts.ready')
     assert page.evaluate('document.fonts.check("300 16px Mulish")')
-    page.locator('.load-more').click()
-    expect(page.locator('.work-entry')).to_have_count(10)
-    assert not page.locator('#portfolio img[src*="placeholders"]').count()
-    page.locator('.load-more').click()
-    expect(page.locator('.work-entry')).to_have_count(3)
-    print('PASS: 原字体、顶部背景、交错布局、紧凑间距、文字层级和更多作品。', flush=True)
+    expect(page.locator('.load-more, .more-projects, .more-actions')).to_have_count(0)
+    assert first.evaluate('(e)=>getComputedStyle(e).borderBottomWidth') == '2px'
+    assert title.evaluate('(e)=>getComputedStyle(e).fontWeight') == '700'
+    assert first.locator('.entry-summary').evaluate('(e)=>getComputedStyle(e).color') == 'rgb(127, 23, 105)'
+    assert page.locator('body').evaluate('(e)=>getComputedStyle(e).color') != 'rgb(127, 23, 105)'
+    page.locator('.work-entry').last.scroll_into_view_if_needed()
+    expect(page.locator('.work-entry').last).to_be_visible()
+    print('PASS: 连续十项作品、无展开按钮、分隔线、卡片专属字体颜色/粗体与透明人物 75% 饱和度。', flush=True)
 
     page.locator('[data-filter="ai"]').click()
     expect(page.locator('.work-entry')).to_have_count(1)
@@ -160,12 +166,11 @@ with sync_playwright() as runtime:
     no_js = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
     fallback = no_js.new_page()
     fallback.goto(BASE, wait_until='networkidle')
-    expect(fallback.locator('.work-entry:visible')).to_have_count(3)
-    fallback.locator('.more-projects > summary').click()
     expect(fallback.locator('.work-entry:visible')).to_have_count(10)
+    expect(fallback.locator('.more-projects, .load-more')).to_have_count(0)
     expect(fallback.locator('[data-filter="ai"]')).to_have_attribute('href', 'projects/ai-workflow.html')
     no_js.close()
     assert not errors, errors
     assert not failed, failed
-    print('PASS: 无 JS 时可展开作品和进入 AI 项目；无浏览器错误或失败请求。', flush=True)
+    print('PASS: 无 JS 时连续展示作品和进入 AI 项目；无浏览器错误或失败请求。', flush=True)
     browser.close()

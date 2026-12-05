@@ -2,8 +2,7 @@
   "_说明": "作品集唯一内容源；每个项目生成 projects/id.html。更多字段、替换视频方法见 docs/EDITING.md。",
   "_字段说明": {
     "categories": "栏目 id，仅 environment / procedural / ai；空数组表示只在全部作品中出现。",
-    "home.selected": "true 在首页首批显示；false 收入更多作品，不删除项目页。",
-    "home.order": "首页顺序，数字越小越靠前。",
+    "home.order": "首页连续排列顺序，数字越小越靠前。",
     "home.aspect": "仅控制首页封面裁切比例，不改变详情图原比例。",
     "cover": "首页封面，可替换为自己的 WebP/JPG/PNG。",
     "media": "详情页图片与视频，按数组顺序显示；type 为 image 或 video。",
@@ -12,7 +11,8 @@
     "media.source": "既有 PDF 图像的导出来源；新上传作品可以省略。",
     "steps": "技术说明，格式为 [小标题, 正文]；可直接增删。",
     "source": "项目原始文档或简历链接。",
-    "lead_count": "详情页第一组展示多少项媒体；2 可并排展示两张主图，AI 项目为 1 张主图。"
+    "lead_count": "详情页第一组展示多少项媒体；2 可并排展示两张主图，AI 项目为 1 张主图。",
+    "home.category_only": "true 仅在对应分类显示；AI 占位项目保留此设置。"
   },
   "projects": [
     {
@@ -47,7 +47,6 @@
         "environment"
       ],
       "home": {
-        "selected": true,
         "order": 1,
         "aspect": "4 / 3",
         "position": "center"
@@ -128,8 +127,7 @@
         "environment"
       ],
       "home": {
-        "selected": false,
-        "order": 50,
+        "order": 5,
         "aspect": "4 / 3",
         "position": "center"
       },
@@ -211,7 +209,6 @@
       "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
       "categories": [],
       "home": {
-        "selected": true,
         "order": 3,
         "aspect": "4 / 3",
         "position": "center"
@@ -271,7 +268,6 @@
         "procedural"
       ],
       "home": {
-        "selected": true,
         "order": 2,
         "aspect": "1 / 1",
         "position": "center"
@@ -370,8 +366,7 @@
         "environment"
       ],
       "home": {
-        "selected": false,
-        "order": 50,
+        "order": 6,
         "aspect": "4 / 3",
         "position": "center"
       },
@@ -467,8 +462,7 @@
       "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
       "categories": [],
       "home": {
-        "selected": false,
-        "order": 50,
+        "order": 7,
         "aspect": "4 / 3",
         "position": "center"
       },
@@ -575,8 +569,7 @@
         "procedural"
       ],
       "home": {
-        "selected": false,
-        "order": 50,
+        "order": 8,
         "aspect": "4 / 3",
         "position": "center"
       },
@@ -632,8 +625,7 @@
       "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
       "categories": [],
       "home": {
-        "selected": false,
-        "order": 50,
+        "order": 9,
         "aspect": "4 / 3",
         "position": "center"
       },
@@ -751,8 +743,7 @@
       "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
       "categories": [],
       "home": {
-        "selected": false,
-        "order": 50,
+        "order": 10,
         "aspect": "4 / 3",
         "position": "center"
       },
@@ -861,8 +852,7 @@
       "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
       "categories": [],
       "home": {
-        "selected": false,
-        "order": 50,
+        "order": 11,
         "aspect": "4 / 3",
         "position": "center"
       },
@@ -920,7 +910,6 @@
       "summary": "探索 AIGC 资产从美术制作流程接入的提效路径，围绕资产方案、材质表现与流程评估整理展示。",
       "focus": "资产接入 · 流程预研 · 方案与成本对比",
       "home": {
-        "selected": false,
         "order": 4,
         "aspect": "4 / 3",
         "position": "center",
