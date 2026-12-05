@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="将草叶形状、草丛面积与数量暴露为参数，用 HDA 生成可受角色和风力影响的草地。">
   <meta name="author" content="谭雯文">
-  <meta name="version" content="1.2.4">
+  <meta name="version" content="1.2.5">
   <meta name="theme-color" content="#7f1769">
   <meta property="og:type" content="website">
   <meta property="og:title" content="交互草地生成工具 · 坨媽头">
@@ -28,15 +28,19 @@
 </header>
 
 <main class="project-page content-width" id="main">
-  <!-- 06 参考 Patreon 详情：左侧标题与副标题，右侧简介；内容来自 projects.json。 -->
-  <header class="project-heading"><div class="project-title"><h1>交互草地生成工具</h1><p class="project-subtitle">Procedural Grass HDA</p></div><p class="project-summary">将草叶形状、草丛面积与数量暴露为参数，用 HDA 生成可受角色和风力影响的草地。</p></header>
+  <!-- 06 左侧标题；右侧集中简介、项目说明、工具、制作步骤和文档。文字自然撑高顶部。 -->
+  <header class="project-heading">
+    <div class="project-title"><h1>交互草地生成工具</h1><p class="project-subtitle">Procedural Grass HDA</p></div>
+    <div class="project-intro">
+      <p class="project-summary">将草叶形状、草丛面积与数量暴露为参数，用 HDA 生成可受角色和风力影响的草地。</p>
+      <!-- 07 右侧项目说明：focus / tools / steps / source / extra 均来自 projects.json。 -->
+      <section class="project-description" aria-label="项目说明"><h2>项目说明</h2><p class="project-focus">HDA 参数化 · 草地生成 · 角色交互</p><ul class="tool-list"><li>Houdini</li><li>HDA</li><li>Unreal Engine 5</li></ul><div class="project-steps"><section><h3>参数化草丛</h3><p>在 Houdini 中制作单簇草丛，再扩展数量。将叶片形状、草丛面积和数量等设置暴露为参数。</p></section><section><h3>连接引擎工作流</h3><p>通过 HDA 在 Houdini 或 UE5 界面修改参数，减少反复手工调整草丛的操作。</p></section><section><h3>交互与风力</h3><p>草丛随人物产生交互反应，并受到风力影响。原始文档包含参数面板与节点设置。</p></section></div><div class="project-sources"><a class="text-link arrow-link" href="../static/assets/portfolio.pdf#page=13" target="_blank" rel="noopener"><span class="link-label">查看作品集原文</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">作品集第 13–15 页</p></div></section>
+    </div>
+  </header>
 
-  <!-- 07 主图/主视频：media 数组前 lead_count 项。每项独占整行，保留原比例。 -->
-  <div class="project-lead media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/grass-scene.webp" data-lightbox data-caption="草地在场景中的整体表现" aria-label="放大：草地在场景中的整体表现"><img src="../static/assets/works/grass-scene.webp" width="1267" height="699" alt="草地在场景中的整体表现" fetchpriority="high" decoding="async"></a><figcaption>草地在场景中的整体表现</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/grass-tool.webp" data-lightbox data-caption="草丛生成与参数面板" aria-label="放大：草丛生成与参数面板"><img src="../static/assets/works/grass-tool.webp" width="1273" height="540" alt="草丛生成与参数面板" loading="lazy" decoding="async"></a><figcaption>草丛生成与参数面板</figcaption></figure></div>
-  <!-- 08 技术说明：steps 每项对应一段；文档入口：source / extra。 -->
-  <div class="project-description"><div><h2>项目说明</h2><p>HDA 参数化 · 草地生成 · 角色交互</p><ul class="tool-list"><li>Houdini</li><li>HDA</li><li>Unreal Engine 5</li></ul><a class="text-link arrow-link" href="../static/assets/portfolio.pdf#page=13" target="_blank" rel="noopener"><span class="link-label">查看作品集原文</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">作品集第 13–15 页</p></div><div class="project-steps"><section><h3>参数化草丛</h3><p>在 Houdini 中制作单簇草丛，再扩展数量。将叶片形状、草丛面积和数量等设置暴露为参数。</p></section><section><h3>连接引擎工作流</h3><p>通过 HDA 在 Houdini 或 UE5 界面修改参数，减少反复手工调整草丛的操作。</p></section><section><h3>交互与风力</h3><p>草丛随人物产生交互反应，并受到风力影响。原始文档包含参数面板与节点设置。</p></section></div></div>
-  <!-- 09 后续图像与视频：media 数组余下内容，按顺序单列展示，视频不并排。 -->
-  <div class="media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/grass-nodes.webp" data-lightbox data-caption="Houdini 节点网络" aria-label="放大：Houdini 节点网络"><img src="../static/assets/works/grass-nodes.webp" width="833" height="499" alt="Houdini 节点网络" loading="lazy" decoding="async"></a><figcaption>Houdini 节点网络</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/grass-interaction.webp" data-lightbox data-caption="人物交互相关的参数配置" aria-label="放大：人物交互相关的参数配置"><img src="../static/assets/works/grass-interaction.webp" width="1265" height="594" alt="人物交互相关的参数配置" loading="lazy" decoding="async"></a><figcaption>人物交互相关的参数配置</figcaption></figure></div>
+  <!-- 08 图像与视频：media 数组连续展示，首项优先加载，每项独占整行。 -->
+  <div class="project-media media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/grass-scene.webp" data-lightbox data-caption="草地在场景中的整体表现" aria-label="放大：草地在场景中的整体表现"><img src="../static/assets/works/grass-scene.webp" width="1267" height="699" alt="草地在场景中的整体表现" fetchpriority="high" decoding="async"></a><figcaption>草地在场景中的整体表现</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/grass-tool.webp" data-lightbox data-caption="草丛生成与参数面板" aria-label="放大：草丛生成与参数面板"><img src="../static/assets/works/grass-tool.webp" width="1273" height="540" alt="草丛生成与参数面板" loading="lazy" decoding="async"></a><figcaption>草丛生成与参数面板</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/grass-nodes.webp" data-lightbox data-caption="Houdini 节点网络" aria-label="放大：Houdini 节点网络"><img src="../static/assets/works/grass-nodes.webp" width="833" height="499" alt="Houdini 节点网络" loading="lazy" decoding="async"></a><figcaption>Houdini 节点网络</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/grass-interaction.webp" data-lightbox data-caption="人物交互相关的参数配置" aria-label="放大：人物交互相关的参数配置"><img src="../static/assets/works/grass-interaction.webp" width="1265" height="594" alt="人物交互相关的参数配置" loading="lazy" decoding="async"></a><figcaption>人物交互相关的参数配置</figcaption></figure></div>
+  <!-- 09 仅保留上一件、全部作品、下一件切换。 -->
   <nav class="project-pagination" aria-label="相邻作品"><a href="lake-water.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="weather-system.html" rel="next">下一件作品 →</a></nav>
 </main>
 <dialog class="lightbox" aria-label="作品图片大图浏览"><button type="button" class="lightbox-close" autofocus aria-label="关闭大图">×</button><button type="button" class="lightbox-prev" aria-label="上一张图片">‹</button><figure><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-next" aria-label="下一张图片">›</button><p class="lightbox-count" aria-live="polite"></p></dialog>

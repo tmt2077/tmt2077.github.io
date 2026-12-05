@@ -9,7 +9,7 @@
 @font-face { font-family: Kanit; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/kanit-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: Newsreader; font-style: normal; font-weight: 600; font-display: swap; src: url('../assets/fonts/newsreader-latin-600-normal.woff2') format('woff2'); }
 
-/* 02 以文字 #7f1769 为主色；参考 Radix Pink 1/2 的近白背景层级。配色依据见 docs/PALETTE.md。 */
+/* 02 文字主色 #7f1769，搭配近白背景；颜色变量表见 docs/PALETTE.md。 */
 :root {
   color-scheme: light;
   --pink: #7f1769;
@@ -115,29 +115,34 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 .about-section p { font-size: 18px; line-height: 2; }
 .about-section .text-link { font-size: 17px; }
 
-/* 05 项目页：参考 David McLeod / Patreon 的标题简介分栏；媒体每项独占一行。 */
+/* 05 项目页：标题与说明分栏；媒体每项独占一行。 */
 .project-page { max-width: 1480px; padding-top: 64px; }
 .project-heading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start; margin: 0 0 48px; }
 .project-title { min-width: 0; }
+.project-intro { min-width: 0; }
 .project-heading h1 { font-family: var(--body-font); font-weight: 300; font-size: clamp(42px, 4.5vw, 72px); letter-spacing: -.035em; margin: 0 0 10px; line-height: 1.15; }
 .project-subtitle { font-size: clamp(18px, 1.4vw, 23px); font-weight: 500; line-height: 1.5; margin: 0; }
 .project-summary { margin: 4px 0 0; font-size: 15px; line-height: 1.8; }
 .tool-list { display: flex; flex-wrap: wrap; padding: 0; margin: 22px 0 0; gap: 10px 18px; list-style: none; }
 .tool-list li { color: var(--pink); font-size: 12px; }
-.project-lead .project-figure { margin: 0; }
 .project-figure { margin: 0; min-width: 0; position: relative; }
 .project-figure > a { display: block; cursor: zoom-in; background: var(--page-surface); }
 .project-figure img { width: 100%; height: auto; margin-inline: auto; object-fit: contain; }
 .project-figure figcaption { padding: 13px 0 0; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.8; }
 .media-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
 .media-full { grid-column: 1 / -1; }
-.project-description { display: grid; grid-template-columns: 1fr 1.3fr; gap: 9%; margin: 55px 0; }
-.project-description .tool-list { margin: 20px 0 24px; }
-.project-description h2 { font-size: 25px; margin: 0 0 20px; }
-.project-description h3 { font-size: 20px; margin: 0 0 12px; }
-.project-description p { font-size: 15px; line-height: 2; }
-.project-description .source-note { font-size: 12px; color: var(--muted); }
-.project-steps section + section { margin-top: 32px; }
+/* 顶部说明按内容自然增高，不限高、不截断；层级紧凑，段落保留阅读间距。 */
+.project-description { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.project-description h2 { font-size: 17px; font-weight: 600; margin: 0 0 10px; }
+.project-description .project-focus { margin: 0; }
+.project-description .tool-list { margin: 12px 0 24px; gap: 6px 18px; }
+.project-description h3 { font-size: 15px; font-weight: 600; line-height: 1.6; margin: 0 0 6px; }
+.project-description p { font-size: 14px; line-height: 1.9; }
+.project-steps p { margin: 0; }
+.project-steps section + section { margin-top: 20px; }
+.project-sources { margin-top: 24px; font-size: 13px; }
+.project-description .source-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+.project-sources > .text-link + .text-link, .project-sources > p + .text-link { display: inline-block; margin-top: 12px; }
 .project-status { padding: 18px 24px; background: var(--rose); border-left: 2px solid var(--pink); margin: 0 0 34px; font-size: 13px; }
 .project-status strong { font-weight: 600; color: var(--pink); }
 .project-status p { margin: 6px 0 0; }
@@ -217,6 +222,9 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   .work-entry { gap: 32px; }
   .work-entry:nth-of-type(even) .entry-copy { padding-left: 0; }
   .resume-page, .contact-page { grid-template-columns: 210px minmax(0, 1fr); gap: 45px; }
+  /* 文字较多时在平板提前上下排列，避免挤进狭窄的右栏。 */
+  .project-heading { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .project-intro { max-width: 760px; }
 }
 @media (max-width: 759px) {
   :root { --gutter: 24px; }
@@ -263,8 +271,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   .project-heading h1 { font-size: 42px; margin-bottom: 12px; }
   .project-summary { font-size: 16px; }
   .tool-list { margin-top: 16px; }
-  .project-description { display: block; margin: 45px 0; }
-  .project-steps { margin-top: 35px; }
   .media-grid { display: block; }
   .media-grid .project-figure + .project-figure { margin-top: 35px; }
   .project-pagination { gap: 12px; font-size: 12px; margin-top: 45px; }

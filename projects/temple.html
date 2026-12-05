@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="围绕神庙、湖面与植被构建的场景练习，展示自然光照下的空间层次与色彩。">
   <meta name="author" content="谭雯文">
-  <meta name="version" content="1.2.4">
+  <meta name="version" content="1.2.5">
   <meta name="theme-color" content="#7f1769">
   <meta property="og:type" content="website">
   <meta property="og:title" content="神庙花园 · 坨媽头">
@@ -28,15 +28,19 @@
 </header>
 
 <main class="project-page content-width" id="main">
-  <!-- 06 参考 Patreon 详情：左侧标题与副标题，右侧简介；内容来自 projects.json。 -->
-  <header class="project-heading"><div class="project-title"><h1>神庙花园</h1><p class="project-subtitle">Temple Environment</p></div><p class="project-summary">围绕神庙、湖面与植被构建的场景练习，展示自然光照下的空间层次与色彩。</p></header>
+  <!-- 06 左侧标题；右侧集中简介、项目说明、工具、制作步骤和文档。文字自然撑高顶部。 -->
+  <header class="project-heading">
+    <div class="project-title"><h1>神庙花园</h1><p class="project-subtitle">Temple Environment</p></div>
+    <div class="project-intro">
+      <p class="project-summary">围绕神庙、湖面与植被构建的场景练习，展示自然光照下的空间层次与色彩。</p>
+      <!-- 07 右侧项目说明：focus / tools / steps / source / extra 均来自 projects.json。 -->
+      <section class="project-description" aria-label="项目说明"><h2>项目说明</h2><p class="project-focus">场景构图 · 自然光照 · 水面表现</p><ul class="tool-list"><li>Unreal Engine 5</li><li>Environment Art</li></ul><div class="project-steps"><section><h3>整体画面</h3><p>以神庙入口和湖面作为画面中心，结合植被与花朵建立前景、中景和背景的层次。</p></section><section><h3>多视角展示</h3><p>保留原始作品集的三个观察角度，展示建筑、船只、湖面和周围环境之间的关系。</p></section></div><div class="project-sources"><a class="text-link arrow-link" href="../static/assets/portfolio.pdf#page=2" target="_blank" rel="noopener"><span class="link-label">查看作品集原文</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">作品集第 2 页</p></div></section>
+    </div>
+  </header>
 
-  <!-- 07 主图/主视频：media 数组前 lead_count 项。每项独占整行，保留原比例。 -->
-  <div class="project-lead media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/temple-wide.webp" data-lightbox data-caption="神庙花园整体画面" aria-label="放大：神庙花园整体画面"><img src="../static/assets/works/temple-wide.webp" width="1118" height="595" alt="神庙花园整体画面" fetchpriority="high" decoding="async"></a><figcaption>神庙花园整体画面</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/temple-gate.webp" data-lightbox data-caption="神庙入口与湖面光影" aria-label="放大：神庙入口与湖面光影"><img src="../static/assets/works/temple-gate.webp" width="1125" height="626" alt="神庙入口与湖面光影" loading="lazy" decoding="async"></a><figcaption>神庙入口与湖面光影</figcaption></figure></div>
-  <!-- 08 技术说明：steps 每项对应一段；文档入口：source / extra。 -->
-  <div class="project-description"><div><h2>项目说明</h2><p>场景构图 · 自然光照 · 水面表现</p><ul class="tool-list"><li>Unreal Engine 5</li><li>Environment Art</li></ul><a class="text-link arrow-link" href="../static/assets/portfolio.pdf#page=2" target="_blank" rel="noopener"><span class="link-label">查看作品集原文</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">作品集第 2 页</p></div><div class="project-steps"><section><h3>整体画面</h3><p>以神庙入口和湖面作为画面中心，结合植被与花朵建立前景、中景和背景的层次。</p></section><section><h3>多视角展示</h3><p>保留原始作品集的三个观察角度，展示建筑、船只、湖面和周围环境之间的关系。</p></section></div></div>
-  <!-- 09 后续图像与视频：media 数组余下内容，按顺序单列展示，视频不并排。 -->
-  <div class="media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/temple-boat.webp" data-lightbox data-caption="船只、花卉与湖面细节" aria-label="放大：船只、花卉与湖面细节"><img src="../static/assets/works/temple-boat.webp" width="1126" height="594" alt="船只、花卉与湖面细节" loading="lazy" decoding="async"></a><figcaption>船只、花卉与湖面细节</figcaption></figure></div>
+  <!-- 08 图像与视频：media 数组连续展示，首项优先加载，每项独占整行。 -->
+  <div class="project-media media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/temple-wide.webp" data-lightbox data-caption="神庙花园整体画面" aria-label="放大：神庙花园整体画面"><img src="../static/assets/works/temple-wide.webp" width="1118" height="595" alt="神庙花园整体画面" fetchpriority="high" decoding="async"></a><figcaption>神庙花园整体画面</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/temple-gate.webp" data-lightbox data-caption="神庙入口与湖面光影" aria-label="放大：神庙入口与湖面光影"><img src="../static/assets/works/temple-gate.webp" width="1125" height="626" alt="神庙入口与湖面光影" loading="lazy" decoding="async"></a><figcaption>神庙入口与湖面光影</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/temple-boat.webp" data-lightbox data-caption="船只、花卉与湖面细节" aria-label="放大：船只、花卉与湖面细节"><img src="../static/assets/works/temple-boat.webp" width="1126" height="594" alt="船只、花卉与湖面细节" loading="lazy" decoding="async"></a><figcaption>船只、花卉与湖面细节</figcaption></figure></div>
+  <!-- 09 仅保留上一件、全部作品、下一件切换。 -->
   <nav class="project-pagination" aria-label="相邻作品"><a href="ink-world.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="lake-water.html" rel="next">下一件作品 →</a></nav>
 </main>
 <dialog class="lightbox" aria-label="作品图片大图浏览"><button type="button" class="lightbox-close" autofocus aria-label="关闭大图">×</button><button type="button" class="lightbox-prev" aria-label="上一张图片">‹</button><figure><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-next" aria-label="下一张图片">›</button><p class="lightbox-count" aria-live="polite"></p></dialog>

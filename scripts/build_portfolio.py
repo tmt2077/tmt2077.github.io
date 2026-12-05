@@ -82,7 +82,7 @@ def home_entry(project):
     info = project['home']
     badge = '<span class="placeholder-badge">AI 占位 · 待替换</span>' if project.get('status') else ''
     cover = f'<a class="entry-media" href="projects/{esc(project["id"])}.html" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])}" aria-label="查看{esc(project["title"])}"><img src="{asset(project["cover"])}" width="1200" height="900" alt="{esc(project["title"])}" loading="lazy" decoding="async">{badge}</a>'
-    # 首页文案按参考站层级：标题 → 副标题 → 简短介绍；技术细目留在详情页。
+    # 首页文字层级：标题 → 副标题 → 简短介绍；技术细目留在详情页。
     copy = f'<div class="entry-copy"><h3><a href="projects/{esc(project["id"])}.html">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p><p class="entry-summary">{esc(project["summary"])}</p><a class="text-link entry-link arrow-link" href="projects/{esc(project["id"])}.html">{arrow_text("查看项目")}</a></div>'
     cats = ' '.join(project['categories'])
     return f'<article class="work-entry" data-categories="{esc(cats)}" data-category-only="{str(info.get("category_only", False)).lower()}" data-project="{esc(project["id"])}">{cover}{copy}</article>'
@@ -132,9 +132,9 @@ for i, project in enumerate(PROJECTS):
     following = PROJECTS[(i + 1) % len(PROJECTS)]
     # 底部只显示切换文字，不显示相邻作品名称或推荐封面。
     pagination = f'<a href="{previous["id"]}.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="{following["id"]}.html" rel="next">下一件作品 →</a>'
-    lead_count = min(project.get('lead_count', 1), len(project['media']))
-    lead = ''.join(render_media(item, first=n == 0) for n, item in enumerate(project['media'][:lead_count]))
-    content = template('project.html', header=header('../'), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), tools=tools, status=status, lead=lead, focus=esc(project['focus']), source=source_link, steps=steps, media=''.join(render_media(item) for item in project['media'][lead_count:]), pagination=pagination, lightbox=LIGHTBOX, footer=footer())
+    # 项目说明集中在顶部，全部媒体在其下连续展示，第一项图片优先加载。
+    media = ''.join(render_media(item, first=n == 0) for n, item in enumerate(project['media']))
+    content = template('project.html', header=header('../'), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), tools=tools, status=status, focus=esc(project['focus']), source=source_link, steps=steps, media=media, pagination=pagination, lightbox=LIGHTBOX, footer=footer())
     write(f'projects/{project["id"]}.html', f'{project["title"]} · {SITE["name"]}', content, '../', project['summary'])
 
 

@@ -1,8 +1,6 @@
 # 字色与底色搭配
 
-本轮以原有作品介绍字色 `#7f1769` 为基准，使用偏冷、近白的粉色背景，降低大面积底色的粉色感。
-
-参考 [Radix Colors 的背景分层建议](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale)：第 1–2 级适合页面与轻量卡片背景。具体背景值核对了 [Radix 官方 Pink 色阶](https://cdn.jsdelivr.net/npm/@radix-ui/colors@3.0.0/pink.css)。网站直接使用颜色变量，无运行时组件依赖。
+作品介绍字色为 `#7f1769`，搭配偏冷、近白的粉色背景。所有颜色由 CSS 变量统一管理，无运行时组件依赖。
 
 | 用途 | CSS 变量 | 颜色 |
 | --- | --- | --- |

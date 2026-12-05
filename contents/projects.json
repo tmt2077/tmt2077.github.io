@@ -11,7 +11,6 @@
     "media.source": "既有 PDF 图像的导出来源；新上传作品可以省略。",
     "steps": "技术说明，格式为 [小标题, 正文]；可直接增删。",
     "source": "项目原始文档或简历链接。",
-    "lead_count": "技术说明之前展示的媒体数量，按顺序上下排列，不会并排。",
     "home.category_only": "true 仅在对应分类显示；AI 占位项目保留此设置。"
   },
   "projects": [
@@ -97,8 +96,7 @@
         "href": "static/assets/portfolio.pdf#page=4",
         "label": "查看作品集原文",
         "note": "作品集第 4–12 页"
-      },
-      "lead_count": 2
+      }
     },
     {
       "id": "temple",
@@ -177,8 +175,7 @@
         "href": "static/assets/portfolio.pdf#page=2",
         "label": "查看作品集原文",
         "note": "作品集第 2 页"
-      },
-      "lead_count": 2
+      }
     },
     {
       "id": "lake-water",
@@ -233,8 +230,7 @@
         "href": "static/assets/portfolio.pdf#page=3",
         "label": "查看作品集原文",
         "note": "作品集第 3 页"
-      },
-      "lead_count": 1
+      }
     },
     {
       "id": "interactive-grass",
@@ -331,8 +327,7 @@
         "href": "static/assets/portfolio.pdf#page=13",
         "label": "查看作品集原文",
         "note": "作品集第 13–15 页"
-      },
-      "lead_count": 2
+      }
     },
     {
       "id": "weather-system",
@@ -429,8 +424,7 @@
         "href": "static/assets/portfolio.pdf#page=27",
         "label": "查看作品集原文",
         "note": "作品集第 27–33 页"
-      },
-      "lead_count": 2
+      }
     },
     {
       "id": "shader-lab",
@@ -538,8 +532,7 @@
         "href": "static/assets/portfolio.pdf#page=16",
         "label": "查看作品集原文",
         "note": "作品集第 16–18 页"
-      },
-      "lead_count": 2
+      }
     },
     {
       "id": "city-night",
@@ -593,8 +586,7 @@
         "href": "static/assets/portfolio.pdf#page=3",
         "label": "查看作品集原文",
         "note": "作品集第 3 页"
-      },
-      "lead_count": 1
+      }
     },
     {
       "id": "ink-materials",
@@ -714,8 +706,7 @@
         "href": "static/assets/portfolio.pdf#page=5",
         "label": "查看作品集原文",
         "note": "作品集第 5–8 页"
-      },
-      "lead_count": 2
+      }
     },
     {
       "id": "niagara-vfx",
@@ -819,8 +810,7 @@
         "href": "static/assets/portfolio.pdf#page=10",
         "label": "查看作品集原文",
         "note": "作品集第 10–11 页"
-      },
-      "lead_count": 2
+      }
     },
     {
       "id": "first-person-ui",
@@ -889,8 +879,7 @@
         "href": "static/assets/portfolio.pdf#page=19",
         "label": "查看作品集原文",
         "note": "作品集第 19–23 页"
-      },
-      "lead_count": 2
+      }
     },
     {
       "_说明": "本项目是按 2026 年 12 月简历中 AIGC 接入、技术预研与成本对比方向搭建的展示占位。替换素材后再修改状态和说明；不要把占位图标记为真实项目成果。",
@@ -977,8 +966,7 @@
           "caption": "视频演示待添加：建议展示从资产输入到引擎验证的完整流程。",
           "placeholder": true
         }
-      ],
-      "lead_count": 1
+      ]
     }
   ]
 }

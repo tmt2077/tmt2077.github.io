@@ -144,6 +144,16 @@ with sync_playwright() as runtime:
         summary_box = page.locator('.project-summary').bounding_box()
         assert summary_box['x'] > title_box['x'] + title_box['width'], project['id']
         assert abs(summary_box['y'] - title_box['y']) < 10, project['id']
+        description = page.locator('.project-intro .project-description')
+        expect(description).to_have_count(1)
+        expect(page.locator('.project-description')).to_have_count(1)
+        expect(description.locator('.project-focus')).to_have_text(project['focus'])
+        expect(description.locator('.tool-list li')).to_have_text(project['tools'])
+        expect(description.locator('.project-steps h3')).to_have_text([step[0] for step in project['steps']])
+        expect(description.locator('.project-steps p')).to_have_text([step[1] for step in project['steps']])
+        intro_box = page.locator('.project-intro').bounding_box()
+        media_box = page.locator('.project-media').bounding_box()
+        assert media_box['y'] >= intro_box['y'] + intro_box['height'] + 40, project['id']
         expect(page.locator('.related, .related-grid')).to_have_count(0)
         expect(page.locator('.project-pagination a')).to_have_text(['← 上一件作品', '全部作品', '下一件作品 →'])
         expect(page.locator('.project-pagination span, .project-pagination img')).to_have_count(0)
