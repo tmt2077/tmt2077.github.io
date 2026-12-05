@@ -7,6 +7,7 @@
 | 要修改的内容 | 文件与字段 |
 | --- | --- |
 | 姓名、邮箱、地点、导航 | `contents/site.json` 的通用字段与 `nav` |
+| 联系页展示的 GitHub、知乎等地址 | `contents/site.json` → `contact.social`；该页不包含发送表单 |
 | 顶部人物、姓名、标题和饱和度 | `contents/site.json` → `hero` |
 | 首页四个分类 | `contents/site.json` → `categories` |
 | 关于我、联系方式文字 | `contents/site.json` → `home` |
@@ -16,7 +17,7 @@
 | 学习笔记的文字、小图、PDF | `contents/notes.json` |
 | 页面结构 | `templates/`，已按区域加中文注释 |
 | 字体、粉色、间距、字号 | `static/css/portfolio.css`，按 01–10 分区 |
-| 菜单、分类、展开、大图、打印、邮件 | `static/js/portfolio.js`，按 01–05 分区 |
+| 菜单、分类、大图、打印 | `static/js/portfolio.js`，按 01–04 分区 |
 
 JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释，不会显示到网站。请保留 JSON 的双引号与逗号，不添加 `//` 注释。
 
@@ -37,6 +38,7 @@ JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释�
 - `hero.saturation`：图层饱和度，当前 `0.75` 表示原饱和度的 75%。文字颜色不受此滤镜影响。
 - `hero.title`、`subtitle`：顶部可编辑文案。提示条、口号和标签已删除。
 - 全站屏幕底色在 CSS 第 02 区的 `--page-surface` 配置，顶部同步使用同一底色。
+- 当前配色以紫粉字色搭配近白冷粉，颜色表和选色依据见 [PALETTE.md](PALETTE.md)。
 - 图层结构在 `templates/partials/hero.html`，人物位置与手机排列在 CSS 第 03 区。
 
 `id` 决定 `projects/id.html` 的网址。更新作品时尽量保持原有 `id`，便于已有链接继续使用。

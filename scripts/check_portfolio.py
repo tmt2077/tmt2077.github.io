@@ -68,7 +68,7 @@ with sync_playwright() as runtime:
     assert not page.locator('#portfolio img[src*="placeholders"]').count()
     assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
     for selector in ['body', '.site-header', '.category-bar', '.hero--home']:
-        assert page.locator(selector).evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(255, 248, 247)', selector
+        assert page.locator(selector).evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(255, 252, 254)', selector
     expect(page.locator('.hero-characters')).to_be_visible()
     expect(page.locator('.hero-window, .window-bar, .hero-description, .hero-tags, .hero-topic, .entry-topline, .entry-number, .entry-category')).to_have_count(0)
     assert page.locator('.hero-art').evaluate('(e)=>getComputedStyle(e).filter') == 'saturate(0.75)'
@@ -87,6 +87,11 @@ with sync_playwright() as runtime:
     body_size = first.locator('.entry-summary').evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)')
     assert title_size > subtitle_size > body_size
     assert not first.locator('.entry-media h3').count()
+    first.locator('.entry-media').hover()
+    expect(page.locator('.entry-open')).to_have_count(0)
+    assert first.locator('.entry-link').evaluate('(e)=>getComputedStyle(e).textDecorationLine') == 'none'
+    assert first.locator('.link-label').evaluate('(e)=>getComputedStyle(e).textDecorationLine') == 'underline'
+    assert first.locator('.link-arrow').evaluate('(e)=>getComputedStyle(e).textDecorationLine') == 'none'
     page.evaluate('document.fonts.ready')
     assert page.evaluate('document.fonts.check("300 16px Mulish")')
     expect(page.locator('.load-more, .more-projects, .more-actions')).to_have_count(0)
@@ -156,10 +161,11 @@ with sync_playwright() as runtime:
         load(route)
         decode_images()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
-        assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(255, 248, 247)', route
+        assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(255, 252, 254)', route
     load('contact.html')
-    assert not page.locator('.contact-form').evaluate('(f)=>f.checkValidity()')
-    expect(page.locator('.form-note')).to_contain_text('打开你的邮件客户端')
+    expect(page.locator('form, input, textarea, button[type=submit]')).to_have_count(0)
+    expect(page.locator('.contact-details a[href="mailto:1613552846@qq.com"]')).to_be_visible()
+    expect(page.locator('.contact-details > div')).to_have_count(3)
     load('cv-contact.html')
     expect(page.locator('a[href="static/assets/resume-202612.pdf"]')).to_be_visible()
     page.emulate_media(media='print')

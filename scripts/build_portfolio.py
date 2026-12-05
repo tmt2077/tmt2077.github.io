@@ -19,6 +19,11 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def arrow_text(value):
+    """文字与箭头分开渲染，仅文字保留下划线。"""
+    return f'<span class="link-label">{esc(value)}</span><span class="link-arrow" aria-hidden="true">↗</span>'
+
+
 def asset(path, prefix=''):
     """相对资源路径支持首页和 projects/ 下的页面，不修改外部链接。"""
     if not path or path.startswith(('http://', 'https://', 'mailto:', '#')):
@@ -76,9 +81,9 @@ def write(path, title, content, prefix='', description=None):
 def home_entry(project):
     info = project['home']
     badge = '<span class="placeholder-badge">AI 占位 · 待替换</span>' if project.get('status') else ''
-    cover = f'<a class="entry-media" href="projects/{esc(project["id"])}.html" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])}" aria-label="查看{esc(project["title"])}"><img src="{asset(project["cover"])}" width="1200" height="900" alt="{esc(project["title"])}" loading="lazy" decoding="async">{badge}<span class="entry-open" aria-hidden="true">↗</span></a>'
+    cover = f'<a class="entry-media" href="projects/{esc(project["id"])}.html" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])}" aria-label="查看{esc(project["title"])}"><img src="{asset(project["cover"])}" width="1200" height="900" alt="{esc(project["title"])}" loading="lazy" decoding="async">{badge}</a>'
     # 首页文案按参考站层级：标题 → 副标题 → 简短介绍；技术细目留在详情页。
-    copy = f'<div class="entry-copy"><h3><a href="projects/{esc(project["id"])}.html">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p><p class="entry-summary">{esc(project["summary"])}</p><a class="text-link entry-link" href="projects/{esc(project["id"])}.html">查看项目 <span aria-hidden="true">↗</span></a></div>'
+    copy = f'<div class="entry-copy"><h3><a href="projects/{esc(project["id"])}.html">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p><p class="entry-summary">{esc(project["summary"])}</p><a class="text-link entry-link arrow-link" href="projects/{esc(project["id"])}.html">{arrow_text("查看项目")}</a></div>'
     cats = ' '.join(project['categories'])
     return f'<article class="work-entry" data-categories="{esc(cats)}" data-category-only="{str(info.get("category_only", False)).lower()}" data-project="{esc(project["id"])}">{cover}{copy}</article>'
 
@@ -117,10 +122,10 @@ for i, project in enumerate(PROJECTS):
     tools = ''.join(f'<li>{esc(tool)}</li>' for tool in project['tools'])
     steps = ''.join(f'<section><h3>{esc(title)}</h3><p>{esc(body)}</p></section>' for title, body in project['steps'])
     source = project['source']
-    source_link = f'<a class="text-link" href="{asset(source["href"], "../")}" target="_blank" rel="noopener">{esc(source["label"])} ↗</a><p class="source-note">{esc(source["note"])}</p>'
+    source_link = f'<a class="text-link arrow-link" href="{asset(source["href"], "../")}" target="_blank" rel="noopener">{arrow_text(source["label"])}</a><p class="source-note">{esc(source["note"])}</p>'
     if project.get('extra'):
         extra = project['extra']
-        source_link += f'<a class="text-link" href="{asset(extra["href"], "../")}" target="_blank" rel="noopener">{esc(extra["title"])} ↗</a>'
+        source_link += f'<a class="text-link arrow-link" href="{asset(extra["href"], "../")}" target="_blank" rel="noopener">{arrow_text(extra["title"])}</a>'
     status = f'<aside class="project-status"><strong>{esc(project["status"])}</strong><p>{esc(project["status_note"])}</p></aside>' if project.get('status') else ''
     previous = PROJECTS[(i - 1) % len(PROJECTS)]
     following = PROJECTS[(i + 1) % len(PROJECTS)]
@@ -140,16 +145,19 @@ profile = {key: esc(SITE[key]) for key in ['name', 'name_en', 'full_name', 'role
 resume = template('resume.html', header=header(active='resume'), hero=hero(), footer=footer(), resume_pdf=asset(SITE['resume']['pdf']), resume_label=esc(SITE['resume']['pdf_label']), resume_body=(ROOT / 'contents/resume.html').read_text(), **profile)
 write('cv-contact.html', f'简历 · {SITE["full_name"]}', resume)
 
-# ── 05 联系：通用信息在 site.json，表单字段布局在 contact.html 模板 ───────────
+# ── 05 联系：只展示邮箱和社交链接，不包含留言表单或发送逻辑 ──────────────────
 contact_data = SITE['contact']
-social = ''.join(f'<a class="text-link" href="{esc(item["href"])}">{esc(item["label"])} ↗</a>' for item in contact_data['social'])
-contact = template('contact.html', header=header(active='contact'), hero=hero(), footer=footer(), contact_title=esc(contact_data['title']), contact_intro=esc(contact_data['intro']), social=social, **{key: value for key, value in profile.items() if key != 'location'})
+rows = [f'<div><dt>邮箱</dt><dd><a class="text-link" href="mailto:{esc(SITE["email"])}">{esc(SITE["email"])}</a></dd></div>']
+for item in contact_data['social']:
+    value = item['href'].removeprefix('https://').removeprefix('http://')
+    rows.append(f'<div><dt>{esc(item["label"])}</dt><dd><a class="text-link arrow-link" href="{esc(item["href"])}">{arrow_text(value)}</a></dd></div>')
+contact = template('contact.html', header=header(active='contact'), hero=hero(), footer=footer(), contact_title=esc(contact_data['title']), contact_rows=''.join(rows), **{key: value for key, value in profile.items() if key != 'location'})
 write('contact.html', f'联系 · {SITE["name"]}', contact)
 
 # ── 06 学习笔记：缩略图、文案、PDF 链接集中在 notes.json ────────────────────
 notes_items = []
 for item in NOTES['items']:
-    notes_items.append(f'<article class="note-entry"><a class="note-image" href="{asset(item["href"])}" target="_blank" rel="noopener"><img src="{asset(item["image"])}" width="800" height="500" alt="{esc(item["title"])}预览" loading="lazy"></a><div><p class="eyebrow">{esc(item["label"])}</p><h2>{esc(item["title"])}</h2><p>{esc(item["summary"])}</p><a class="text-link" href="{asset(item["href"])}" target="_blank" rel="noopener">阅读文档 · PDF ↗</a></div></article>')
+    notes_items.append(f'<article class="note-entry"><a class="note-image" href="{asset(item["href"])}" target="_blank" rel="noopener"><img src="{asset(item["image"])}" width="800" height="500" alt="{esc(item["title"])}预览" loading="lazy"></a><div><p class="eyebrow">{esc(item["label"])}</p><h2>{esc(item["title"])}</h2><p>{esc(item["summary"])}</p><a class="text-link arrow-link" href="{asset(item["href"])}" target="_blank" rel="noopener">{arrow_text("阅读文档 · PDF")}</a></div></article>')
 notes = template('notes.html', header=header(active='notes'), hero=hero(), footer=footer(), notes_title=esc(NOTES['title']), notes_intro=esc(NOTES['intro']), notes=''.join(notes_items))
 write('notes.html', f'{NOTES["title"]} · {SITE["name"]}', notes)
 print(f'v{VERSION}: generated homepage, {len(PROJECTS)} projects, resume, contact and notes.')

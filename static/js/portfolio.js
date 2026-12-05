@@ -1,4 +1,4 @@
-/* 网站交互目录：01 手机导航；02 首页分类；03 图片大图；04 简历打印；05 邮件表单。 */
+/* 网站交互目录：01 手机导航；02 首页分类；03 图片大图；04 简历打印。 */
 "use strict";
 document.documentElement.classList.add("js");
 
@@ -104,14 +104,3 @@ if (dialog && typeof dialog.showModal === "function") {
 
 // 04 简历打印：正文来自 contents/resume.html。
 document.querySelector(".print-button")?.addEventListener("click", () => window.print());
-
-// 05 联系表单：收件地址来自 site.json，经 data-recipient 注入。
-const contactForm = document.querySelector(".contact-form");
-contactForm?.addEventListener("submit", event => {
-  event.preventDefault();
-  if (!contactForm.reportValidity()) return;
-  const values = new FormData(contactForm);
-  const subject = `作品集联系 · ${values.get("name").trim()}`;
-  const body = `姓名：${values.get("name").trim()}\n联系邮箱：${values.get("email").trim()}\n\n${values.get("message").trim()}`;
-  window.location.href = `mailto:${contactForm.dataset.recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});

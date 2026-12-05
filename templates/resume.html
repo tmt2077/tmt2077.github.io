@@ -2,7 +2,7 @@ $header
 $hero
 <main class="content-width resume-page" id="main">
   <!-- 10 简历侧栏：site.json 通用信息；PDF：site.json → resume。 -->
-  <aside class="profile"><img src="static/assets/img/avatar.webp" width="160" height="160" alt="$name的头像"><h1>$full_name</h1><p>$name · $name_en</p><p class="profile-role">$role</p><p>$location</p><a class="text-link" href="mailto:$email">$email</a><a class="text-link" href="$resume_pdf" target="_blank" rel="noopener">$resume_label ↗</a><button class="print-button" type="button">打印 / 保存简历 PDF</button></aside>
+  <aside class="profile"><img src="static/assets/img/avatar.webp" width="160" height="160" alt="$name的头像"><h1>$full_name</h1><p>$name · $name_en</p><p class="profile-role">$role</p><p>$location</p><a class="text-link" href="mailto:$email">$email</a><a class="text-link arrow-link" href="$resume_pdf" target="_blank" rel="noopener"><span class="link-label">$resume_label</span><span class="link-arrow" aria-hidden="true">↗</span></a><button class="print-button" type="button">打印 / 保存简历 PDF</button></aside>
   <!-- 11 简历正文：contents/resume.html，与上传的 2026.12 简历核对。 -->
   <article class="resume-body">$resume_body</article>
 </main>
