@@ -1,0 +1,206 @@
+{
+  "ink-world": {
+    "width": 1267,
+    "height": 752,
+    "page": 4,
+    "xref": 44
+  },
+  "ink-temple": {
+    "width": 1268,
+    "height": 695,
+    "page": 5,
+    "xref": 50
+  },
+  "ink-character": {
+    "width": 674,
+    "height": 551,
+    "page": 12,
+    "xref": 86
+  },
+  "temple-wide": {
+    "width": 1118,
+    "height": 595,
+    "page": 2,
+    "xref": 32
+  },
+  "temple-gate": {
+    "width": 1125,
+    "height": 626,
+    "page": 2,
+    "xref": 33
+  },
+  "temple-boat": {
+    "width": 1126,
+    "height": 594,
+    "page": 2,
+    "xref": 34
+  },
+  "lake-water": {
+    "width": 1265,
+    "height": 581,
+    "page": 3,
+    "xref": 38
+  },
+  "grass-scene": {
+    "width": 1267,
+    "height": 699,
+    "page": 13,
+    "xref": 94
+  },
+  "grass-tool": {
+    "width": 1273,
+    "height": 540,
+    "page": 13,
+    "xref": 95
+  },
+  "grass-nodes": {
+    "width": 833,
+    "height": 499,
+    "page": 13,
+    "xref": 96
+  },
+  "grass-interaction": {
+    "width": 1265,
+    "height": 594,
+    "page": 15,
+    "xref": 105
+  },
+  "weather-landscape": {
+    "width": 1540,
+    "height": 868,
+    "page": 29,
+    "xref": 174
+  },
+  "weather-dry": {
+    "width": 1537,
+    "height": 865,
+    "page": 30,
+    "xref": 178
+  },
+  "weather-rain": {
+    "width": 1554,
+    "height": 870,
+    "page": 31,
+    "xref": 181
+  },
+  "weather-controls": {
+    "width": 842,
+    "height": 537,
+    "page": 33,
+    "xref": 189
+  },
+  "shader-fire": {
+    "width": 522,
+    "height": 404,
+    "page": 16,
+    "xref": 110
+  },
+  "shader-volume": {
+    "width": 1079,
+    "height": 839,
+    "page": 16,
+    "xref": 109
+  },
+  "shader-pattern": {
+    "width": 554,
+    "height": 453,
+    "page": 17,
+    "xref": 116
+  },
+  "shader-galaxy": {
+    "width": 554,
+    "height": 496,
+    "page": 18,
+    "xref": 119
+  },
+  "shader-pearl": {
+    "width": 548,
+    "height": 454,
+    "page": 18,
+    "xref": 120
+  },
+  "city-night": {
+    "width": 1032,
+    "height": 571,
+    "page": 3,
+    "xref": 39
+  },
+  "ink-material": {
+    "width": 412,
+    "height": 375,
+    "page": 5,
+    "xref": 51
+  },
+  "ink-material-graph": {
+    "width": 1267,
+    "height": 583,
+    "page": 6,
+    "xref": 54
+  },
+  "ink-variation": {
+    "width": 1080,
+    "height": 582,
+    "page": 6,
+    "xref": 56
+  },
+  "ink-plant": {
+    "width": 791,
+    "height": 668,
+    "page": 7,
+    "xref": 60
+  },
+  "ink-stone": {
+    "width": 747,
+    "height": 595,
+    "page": 8,
+    "xref": 64
+  },
+  "ink-person": {
+    "width": 681,
+    "height": 663,
+    "page": 8,
+    "xref": 65
+  },
+  "niagara-effect": {
+    "width": 578,
+    "height": 481,
+    "page": 10,
+    "xref": 77
+  },
+  "niagara-distortion": {
+    "width": 511,
+    "height": 360,
+    "page": 10,
+    "xref": 78
+  },
+  "niagara-burst": {
+    "width": 530,
+    "height": 458,
+    "page": 10,
+    "xref": 79
+  },
+  "niagara-graph": {
+    "width": 1267,
+    "height": 789,
+    "page": 10,
+    "xref": 75
+  },
+  "post-process-graph": {
+    "width": 1268,
+    "height": 577,
+    "page": 11,
+    "xref": 82
+  },
+  "first-person": {
+    "width": 1601,
+    "height": 896,
+    "page": 20,
+    "xref": 135
+  },
+  "first-person-scan": {
+    "width": 483,
+    "height": 319,
+    "page": 21,
+    "xref": 143
+  }
+}

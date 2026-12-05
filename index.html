@@ -1,467 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Academic Webpage" />
-    <meta name="author" content="senli1073" />
-    <title id="title"></title>
-
-    <!-- Icon -->
-    <link rel="icon" type="image/x-icon" href="static/assets/favicon.ico" />
-
-    <!-- Bootstrap icons-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-
-    <!-- Google fonts-->
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap"
-          rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600;1,700&amp;display=swap"
-          rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;1,400&amp;display=swap"
-          rel="stylesheet" />
-
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link type="text/css" href="static/css/styles.css" rel="stylesheet" />
-    <link type="text/css" href="static/css/main.css" rel="stylesheet" />
-
-    <style>
-        /* 强制所有文字为黑色 */
-        body, p, h1, h2, h3, h4, h5, h6, span, div, a, li, td, th, label, button, input, textarea {
-            color: #000000 !important;
-        }
-
-        /* 导航栏链接 */
-        .navbar-nav .nav-link {
-            color: #000000 !important;
-        }
-        /* 顶部背景文字 - 居中并放大 */
-        #top-section-bg-text {
-            color: #ffffff !important;
-            text-align: center !important;
-            font-size: 7rem !important; /* 可以调整这个数值 */
-            width: 100%;
-        }
-        /* home-subtitle 居中 */
-        #home-subtitle {
-            text-align: center !important;
-        }
-        /* 平板设备 (屏幕宽度 ≤ 1024px) */
-        @media screen and (max-width: 1024px) {
-            #top-section-bg-text {
-                font-size: 5rem !important;
-            }
-        }
-
-        /* 小平板和大手机 (屏幕宽度 ≤ 768px) */
-        @media screen and (max-width: 768px) {
-            #top-section-bg-text {
-                font-size: 4rem !important;
-            }
-        }
-        /* 照片左对齐 */
-        #avatar {
-            text-align: left !important;
-        }
-    
-        /* 页面标题保持白色（因为背景是图片） */
-        #top-section-bg-text {
-            color: #ffffff !important;
-        }
-        .bg-bottom {
-            background-color: #7f1769 !important;
-        }
-        /* Footer链接保持白色（因为背景是深色） */
-        footer a {
-            color: #ffffff !important;
-        }
-        a {
-            color: #7f1769 !important;
-        }
-        /* 链接悬停效果 - 可选粉色 */
-        a:hover {
-            color: #ffc0cb !important;
-        }
-    </style>
-
-    <!-- Bootstrap core JS-->
-    <script type="text/javascript" src="static/js/bootstrap.bundle.min.js"></script>
-
-    <!-- For Compatability -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-
-    <!-- Markdown -->
-    <script type="text/javascript" src="static/js/marked.min.js"></script>
-
-    <!-- Mathematics -->
-    <script>
-        // See https://docs.mathjax.org/en/latest/index.html for more details.
-        MathJax = {
-            tex: {
-                packages: {},              // extensions to use
-                inlineMath: [              // start/end delimiter pairs for in-line math
-                    ['$', '$'],
-                    ['\\(', '\\)']
-                ],
-                displayMath: [             // start/end delimiter pairs for display math
-                    ['$$', '$$'],
-                    ['\\[', '\\]']
-                ],
-                processEscapes: false,      // use \$ to produce a literal dollar sign
-                processEnvironments: true, // process \begin{xxx}...\end{xxx} outside math mode
-                processRefs: true,         // process \ref{...} outside of math mode
-                digits: /^(?:[0-9]+(?:\{,\}[0-9]{3})*(?:\.[0-9]*)?|\.[0-9]+)/,    // pattern for recognizing numbers
-                tags: 'all',              // or 'ams' or 'all'
-                tagSide: 'right',          // side for \tag macros
-                tagIndent: '0.8em',        // amount to indent tags
-                useLabelIds: true,         // use label name rather than tag for ids
-                maxMacros: 10000,          // maximum number of macro substitutions per expression
-                maxBuffer: 5 * 1024,       // maximum size for the internal TeX string (5K)
-                // baseURL:                   // URL for use with links to tags (when there is a <base> tag in effect)
-                // (document.getElementsByTagName('base').length === 0) ? '' : String(document.location).replace(/#.*$/, ''),
-                formatError:               // function called when TeX syntax errors occur
-                    (jax, err) => jax.formatError(err)
-            }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <!-- Core JS-->
-    <script type="text/javascript" src="static/js/scripts.js"></script>
-    <script type="text/javascript" src="static/js/js-yaml.min.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="谭雯文（坨媽头 tmt）的渲染与技术美术作品集。UE5 材质、Unity Shader、Houdini 程序化工具与实时特效。">
+  <meta name="author" content="谭雯文 · tmt">
+  <meta name="version" content="1.0.0">
+  <meta name="theme-color" content="#303030">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="坨媽头 tmt · 渲染 / 技术美术作品集">
+  <meta property="og:description" content="谭雯文（坨媽头 tmt）的渲染与技术美术作品集。UE5 材质、Unity Shader、Houdini 程序化工具与实时特效。">
+  <meta property="og:image" content="https://tmt2077.github.io/static/assets/works/temple-wide.webp">
+  <link rel="canonical" href="https://tmt2077.github.io/">
+  <link rel="icon" href="static/assets/favicon.ico">
+  <link rel="stylesheet" href="static/css/portfolio.css">
+  <script src="static/js/portfolio.js" defer></script>
+  <title>坨媽头 tmt · 渲染 / 技术美术作品集</title>
 </head>
-
-<body id="page-top">
-    <!-- Navigation-->
-    <nav class="header navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
-        <div class="container px-5">
-            <a id="page-top-title" class="navbar-brand fw-bold" href="#page-top"></a>
-            <!-- <a href="#page-top"><img src="static/assets/img/CUMT_LOGO.svg" style="width: 11rem;"></a> -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
-                    aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                MENU
-                <i class="bi-list"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#page-top">HOME</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#index">简历</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#portfolio">作品集</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#learning">学习笔记</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#skills">其他</a>
-                    </li>
-
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Top Section -->
-    <section class="top-section" style="background-image: url('static/assets/img/background.jpeg');">
-        <div class="top-section-content">
-            <div class="container px-5">
-                <h2 id="top-section-bg-text" class="text-white display-3 lh-1 font-alt"></h2>
-            </div>
-        </div>
-    </section>
-    <!-- Top Section -->
-    <!-- Photo -->
-    <div class="container px-5">
-        <div id="avatar">
-            <img class="shadow" src="static/assets/img/photo.png">
-        </div>
-    </div>
-    <!-- Photo -->
-    <!-- Home -->
-    <section class="bg-gradient-primary-to-secondary-light mt5 md5" id="home">
-        <div class="container px-5">
-            <header>
-                <h2 id="home-subtitle"> </h2>
-                <!-- <span class="bi bi-list"></span> -->
-            </header>
-            <div class="main-body" id="home-md"></div>
-        </div>
-    </section>
-    <!-- Home -->
-    <!-- 简历 -->
-    <section class="bg-gradient-primary-to-secondary-gray mt5 md5" id="index">
-        <div class="container px-5">
-            <header>
-                <h2 id="index-subtitle"><i class="bi bi-file-text-fill"></i>&nbsp;简历/CV</h2>
-            </header>
-
-            <style>
-                .resume-card-wrapper {
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    padding: 3rem 0;
-                }
-
-                .resume-card {
-                    width: 400px;
-                    height: 200px;
-                    background: #ebebeb;
-                    border-radius: 20px;
-                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    cursor: pointer;
-                    transition: all 0.3s ease;
-                    text-decoration: none;
-                }
-
-                    .resume-card:hover {
-                        transform: translateY(-5px);
-                        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-                    }
-
-                .resume-text {
-                    color: #000000;
-                    font-size: 2.5em;
-                    font-weight: bold;
-                    display: flex;
-                    align-items: center;
-                    gap: 20px;
-                }
-            </style>
-
-            <div class="resume-card-wrapper">
-                <a href="cv-contact.html" class="resume-card">
-                    <div class="resume-text">
-                        简历 <span class="arrow">→</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- 简历 -->
-    <!-- 作品集 -->
-    <section class="bg-gradient-primary-to-secondary-light mt5 md5" id="portfolio">
-        <div class="container px-5">
-            <header>
-                <h2 id="portfolio-subtitle"><i class="bi bi-folder"></i>&nbsp;作品集 / PORTFOLIO</h2>
-            </header>
-            <style>
-                .resume-card-wrapper {
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    padding: 3rem 0;
-                }
-
-                .resume-card {
-                    width: 400px;
-                    height: 200px;
-                    background: #ebebeb;
-                    border-radius: 20px;
-                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    cursor: pointer;
-                    transition: all 0.3s ease;
-                    text-decoration: none;
-                }
-
-                    .resume-card:hover {
-                        transform: translateY(-5px);
-                        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-                    }
-
-                .resume-text {
-                    color: #000000;
-                    font-size: 2.5em;
-                    font-weight: bold;
-                    display: flex;
-                    align-items: center;
-                    gap: 20px;
-                }
-            </style>
-            <div class="resume-card-wrapper">
-                <a href="static/assets/portfolio.pdf" class="resume-card" target="_blank">
-                    <div class="resume-text">
-                        作品集 <span class="arrow">→</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- 作品集-->
-    <!-- 学习笔记 -->
-    <section class="bg-gradient-primary-to-secondary-gray mt5 md5" id="learning">
-        <div class="container px-5">
-            <header>
-                <h2 id="learning-subtitle"><i class="bi bi-journal-text"></i>&nbsp;学习笔记 / LEARNING NOTES</h2>
-            </header>
-            <style>
-                /* 通用卡片外层容器样式，确保居中和间距 */
-                .learning-card-wrapper {
-                    display: flex;
-                    justify-content: center; /* 居中卡片组 */
-                    align-items: flex-start; /* 保持顶部对齐 */
-                    gap: 20px; /* 卡片之间的间距 */
-                    padding: 3rem 0;
-                    flex-wrap: wrap; /* 确保在小屏幕上自动换行 */
-                }
-
-                /* 学习笔记卡片样式 */
-                .learning-card {
-                    /* 调整卡片大小，使其更小 */
-                    flex: 0 0 250px; /* 固定宽度 250px，不拉伸不收缩 */
-                    height: 180px; /* 固定高度 180px */
-                    background: #ebebeb;
-                    border-radius: 20px;
-                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-                    display: flex;
-                    flex-direction: column; /* 内容垂直排列 */
-                    justify-content: center; /* 垂直居中内容 */
-                    align-items: center; /* 水平居中内容 */
-                    cursor: pointer;
-                    transition: all 0.3s ease;
-                    text-decoration: none;
-                    padding: 1.5rem; /* 增加内边距 */
-                    text-align: center; /* 文本居中 */
-                }
-
-                    .learning-card:hover {
-                        transform: translateY(-5px);
-                        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-                    }
-
-                /* 学习笔记卡片内的文字样式（保持大小不变） */
-                .learning-text {
-                    color: #000000;
-                    font-size: 1.5em; /* 保持字体大小 */
-                    font-weight: normal; /* 保持字体粗细 */
-                    line-height: 1.3; /* 调整行高，可能需要根据实际文本长度微调 */
-                    margin-bottom: 10px; /* 标题与箭头之间的间距 */
-                    display: block; /* 确保文本独占一行 */
-                }
-
-                    /* 箭头样式 - 换行、居中、加粗、加大两个字号 */
-                    .learning-text .arrow {
-                        display: block; /* 箭头独占一行 */
-                        font-size: 1.5em; /* 增大两个字号，相对于父元素 learning-text 的1.5em，实际为 1.5 * 1.5 = 2.25em */
-                        font-weight: bold; /* 加粗 */
-                        text-align: center; /* 居中 */
-                        margin-top: 5px; /* 箭头与文本之间的上边距 */
-                    }
-
-                /* 媒体查询：针对小屏幕进一步优化 */
-                @media (max-width: 768px) {
-                    .learning-card {
-                        flex: 0 0 80%; /* 在小屏幕上卡片宽度自适应 */
-                        max-width: 300px; /* 限制最大宽度 */
-                        height: 160px; /* 调整高度 */
-                        padding: 1rem;
-                    }
-
-                    .learning-text {
-                        font-size: 1.3em; /* 进一步减小字体大小 */
-                    }
-
-                        .learning-text .arrow {
-                            font-size: 1.3em; /* 相应调整箭头大小 */
-                        }
-                }
-
-                @media (max-width: 480px) {
-                    .learning-card {
-                        height: 140px; /* 针对更小的屏幕调整高度 */
-                    }
-
-                    .learning-text {
-                        font-size: 1.2em; /* 针对更小的屏幕调整字体大小 */
-                    }
-
-                        .learning-text .arrow {
-                            font-size: 1.2em; /* 相应调整箭头大小 */
-                        }
-                }
-            </style>
-            <div class="learning-card-wrapper">
-                <!-- 第一个卡片：水体材质解析 -->
-                <a href="static/assets/learningwatermat.pdf" class="learning-card" target="_blank">
-                    <div class="learning-text">
-                        水体材质解析 <span class="arrow">→</span>
-                    </div>
-                </a>
-
-                <!-- 第二个卡片：游戏场景设计与开发读书笔记 -->
-                <a href="static/assets/learningmay.pdf" class="learning-card" target="_blank">
-                    <div class="learning-text">
-                        游戏场景设计与开发读书笔记 <span class="arrow">→</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- 学习笔记 -->
-    <!-- Other Skills -->
-    <section class="bg-light mt5 md5" id="skills">
-        <div class="container px-5">
-            <header>
-                <h2 id="skills-subtitle"><i class="bi bi-diagram-3"></i>&nbsp;其他技能树 / OTHER SKILLS</h2>
-            </header>
-
-            <div class="resume-card-wrapper">
-                <a href="static/assets/UI.pdf" class="resume-card" target="_blank">
-                    <div class="resume-text">
-                        UI <span class="arrow">→</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- Other Skills -->
-<footer class="bg-bottom text-center py-5"> 
-    <div class="container px-5">
-        <div class="text-white-50 small">
-            <div id="copyright-text" class="mb-2"></div>
-            <a id="github-link" href="https://github.com/tmt2077">Github</a>
-            <span class="mx-1">&middot;</span>
-            <a id="license-link" href="https://github.com/tmt2077/tmt2077.github.io/blob/main/LICENSE">License</a>
-        </div>
-
-        <!-- 新增备案号（最后一排，并列） -->
-        <div style="font-size: 0.75rem; margin-top: 10px; color: #cccccc;">
-            <!-- ICP -->
-            <a href="https://beian.miit.gov.cn/"
-               target="_blank"
-               style="color: inherit; text-decoration: none;">
-                渝ICP备2025070995号
-            </a>
-
-            <span class="mx-1">&middot;</span>
-
-            <!-- 公安备案 -->
-            <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=50022702001185"
-               target="_blank"
-               style="color: inherit; text-decoration: none; display: inline-flex; align-items: center;">
-                <img src="static/assets/img/gongan.png"
-                     alt="公安备案图标"
-                     style="width: 14px; height: 14px; margin-right: 4px;">
-                渝公网安备50022702001185号
-            </a>
-        </div>
-    </div>
-</footer>
-
-</body>
-
+<body><a class="skip-link" href="#main">跳至主要内容</a>
+<header class="site-header" id="top">
+  <a class="site-logo" href="index.html" aria-label="坨媽头 tmt，返回首页"><img src="static/assets/img/avatar.webp" width="80" height="80" alt="坨媽头的头像"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">菜单 <span aria-hidden="true">☰</span></button>
+  <nav class="site-nav" id="site-menu" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="cv-contact.html">简历</a><a href="contact.html">联系</a><a href="notes.html">学习笔记</a><a href="https://github.com/tmt2077">GitHub</a></nav>
+</header><nav class="category-bar" aria-label="作品分类"><div class="category-links"><a href="index.html#category=all" data-filter="all" aria-current="true">全部作品</a><a href="index.html#category=environment" data-filter="environment">场景渲染</a><a href="index.html#category=water" data-filter="water">水体材质</a><a href="index.html#category=procedural" data-filter="procedural">程序化工具</a><a href="index.html#category=shaders" data-filter="shaders">Shader 实验</a><a href="index.html#category=stylized" data-filter="stylized">风格化材质</a><a href="index.html#category=vfx" data-filter="vfx">实时特效</a><a href="index.html#category=interactive" data-filter="interactive">交互开发</a></div></nav><main class="gallery-shell" id="main">
+  <h1 class="sr-only">坨媽头 tmt · 渲染与技术美术作品集</h1>
+  <p class="sr-only" role="status" id="filter-status" aria-live="polite">全部作品</p>
+  <div class="gallery" id="portfolio"><div class="gallery-row"><a class="work-card work-card--featured" href="static/assets/portfolio.pdf" data-categories="featured" style="--aspect:1.777777778" aria-label="查看完整技术美术作品集 PDF" target="_blank" rel="noopener">
+  <img src="static/assets/works/temple-boat.webp" width="1126" height="594" alt="完整技术美术作品集：神庙花园" fetchpriority="high" decoding="async">
+  <span class="work-caption"><span class="work-label">PORTFOLIO · PDF</span><strong>技术美术作品集</strong><span class="work-subtitle">查看完整作品集 ↗</span></span>
+</a><a class="work-card" href="projects/ink-world.html" data-categories="environment stylized" style="--aspect:1" aria-label="水墨山林：场景搭建 · 水墨材质 · 氛围与光影">
+  <img src="static/assets/works/ink-world-thumb.webp" width="1267" height="752" alt="水墨山林" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">风格化渲染</span><strong>水墨山林</strong><span class="work-subtitle">Ink Wash Environment</span></span>
+</a><a class="work-card" href="projects/temple.html" data-categories="environment" style="--aspect:1" aria-label="神庙花园：场景构图 · 自然光照 · 水面表现">
+  <img src="static/assets/works/temple-wide-thumb.webp" width="1118" height="595" alt="神庙花园" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">场景与光影</span><strong>神庙花园</strong><span class="work-subtitle">Temple Environment</span></span>
+</a><a class="work-card" href="projects/lake-water.html" data-categories="water shaders" style="--aspect:1" aria-label="湖面水体材质：水面法线 · 焦散 · 边缘泡沫">
+  <img src="static/assets/works/lake-water-thumb.webp" width="1265" height="581" alt="湖面水体材质" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">材质研究</span><strong>湖面水体材质</strong><span class="work-subtitle">Water Material Study</span></span>
+</a></div><div class="gallery-row"><a class="work-card" href="projects/interactive-grass.html" data-categories="procedural interactive" style="--aspect:1" aria-label="交互草地生成工具：HDA 参数化 · 草地生成 · 角色交互">
+  <img src="static/assets/works/grass-scene-thumb.webp" width="1267" height="699" alt="交互草地生成工具" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">程序化工具</span><strong>交互草地生成工具</strong><span class="work-subtitle">Procedural Grass HDA</span></span>
+</a><a class="work-card" href="projects/weather-system.html" data-categories="environment shaders" style="--aspect:1" aria-label="昼夜与天气系统：时间管理 · 天气联动 · 雨天材质">
+  <img src="static/assets/works/weather-landscape-thumb.webp" width="1540" height="868" alt="昼夜与天气系统" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">渲染系统</span><strong>昼夜与天气系统</strong><span class="work-subtitle">Day &amp; Night / Weather System</span></span>
+</a><a class="work-card" href="projects/shader-lab.html" data-categories="shaders vfx" style="--aspect:1" aria-label="Unity Shader 实验：体积采样 · 程序化噪声 · 分形">
+  <img src="static/assets/works/shader-fire-thumb.webp" width="522" height="404" alt="Unity Shader 实验" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">Shader 实验</span><strong>Unity Shader 实验</strong><span class="work-subtitle">Shader Explorations</span></span>
+</a><a class="work-card" href="projects/city-night.html" data-categories="environment procedural" style="--aspect:1" aria-label="城市夜景：建筑生成 · 城市远景 · 灯光氛围">
+  <img src="static/assets/works/city-night-thumb.webp" width="1032" height="571" alt="城市夜景" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">程序化场景</span><strong>城市夜景</strong><span class="work-subtitle">Procedural City Skyline</span></span>
+</a><a class="work-card" href="projects/ink-materials.html" data-categories="shaders stylized" style="--aspect:1" aria-label="水墨材质库：菲涅尔边缘 · 笔触纹理 · 参数化材质">
+  <img src="static/assets/works/ink-material-thumb.webp" width="412" height="375" alt="水墨材质库" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">风格化材质</span><strong>水墨材质库</strong><span class="work-subtitle">Ink Wash Material Library</span></span>
+</a></div><div class="gallery-row"><a class="work-card" href="projects/niagara-vfx.html" data-categories="vfx stylized" style="--aspect:1" aria-label="水墨技能特效：粒子系统 · 屏幕后处理 · 触发时序">
+  <img src="static/assets/works/niagara-effect-thumb.webp" width="578" height="481" alt="水墨技能特效" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">实时特效</span><strong>水墨技能特效</strong><span class="work-subtitle">Niagara &amp; Post Processing</span></span>
+</a><a class="work-card" href="projects/first-person-ui.html" data-categories="interactive" style="--aspect:1" aria-label="第一人称交互系统：角色输入 · 镜头反馈 · 状态与 UI">
+  <img src="static/assets/works/first-person-thumb.webp" width="1601" height="896" alt="第一人称交互系统" loading="lazy" decoding="async">
+  <span class="work-caption"><span class="work-label">交互开发</span><strong>第一人称交互系统</strong><span class="work-subtitle">First Person Interaction &amp; UI</span></span>
+</a><span class="gallery-spacer" style="flex-grow:3" aria-hidden="true"></span></div></div>
+  <noscript><p class="noscript-note">当前展示全部作品。点击封面查看项目详情。</p></noscript>
+</main><footer class="site-footer">
+  <a href="#top">返回顶部 ↑</a><p>© tmt 2025–2028. All rights reserved.</p>
+  <div class="footer-links"><a href="https://github.com/tmt2077">GitHub</a>
+  <a href="https://beian.miit.gov.cn/" rel="noreferrer" target="_blank">渝ICP备2025070995号</a>
+  <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=50022702001185" rel="noreferrer" target="_blank"><img src="static/assets/img/gongan.png" width="14" height="14" alt="">渝公网安备50022702001185号</a></div>
+</footer></body>
 </html>
