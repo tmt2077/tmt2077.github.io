@@ -1,0 +1,28 @@
+{
+  "_说明": "学习笔记内容及小图；每项对应 PDF 文档，替换 href、image 和文字即可。",
+  "title": "学习笔记",
+  "intro": "记录材质、渲染与游戏场景开发过程中的学习与拆解。",
+  "items": [
+    {
+      "title": "水体材质解析",
+      "summary": "水体模块的学习记录，包含法线、焦散、泡沫、菲涅尔和距离场交互。",
+      "href": "static/assets/learningwatermat.pdf",
+      "image": "static/assets/works/lake-water.webp",
+      "label": "材质研究"
+    },
+    {
+      "title": "游戏场景设计与开发",
+      "summary": "游戏场景设计与开发的读书笔记，整理渲染、光照和场景优化等学习内容。",
+      "href": "static/assets/learningmay.pdf",
+      "image": "static/assets/works/temple-wide.webp",
+      "label": "场景开发"
+    },
+    {
+      "title": "视觉与 UI 设计",
+      "summary": "个人视觉设计作品存档。",
+      "href": "static/assets/UI.pdf",
+      "image": "static/assets/img/ui-preview.webp",
+      "label": "视觉设计"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
-"""Check the served static site. Requires Playwright and a local Chromium binary.
-
-Start `python -m http.server 3000` first. Override PORTFOLIO_URL or CHROMIUM_PATH
-when using another local server/browser. This check never sends email.
+"""网站集成检查。先启动 python -m http.server 3000。
+检查内容资源、首页分类、交错布局、AI 素材边界、媒体浏览、手机和打印。
+环境需已安装 Playwright 与 Chromium；本脚本不会发送邮件。
 """
 import json
 import os
@@ -15,24 +14,22 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get('PORTFOLIO_URL', 'http://127.0.0.1:3000').rstrip('/')
 CHROMIUM = os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
-PROJECTS = json.loads((ROOT / 'contents/projects.json').read_text())
+PROJECTS = json.loads((ROOT / 'contents/projects.json').read_text())['projects']
+SITE = json.loads((ROOT / 'contents/site.json').read_text())
 PAGES = [ROOT / name for name in ['index.html', 'cv-contact.html', 'contact.html', 'notes.html']]
 PAGES += sorted((ROOT / 'projects').glob('*.html'))
-
 
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.references = []
-
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        for key in ['src', 'href']:
-            if key in values:
+        for key in ['src', 'href', 'poster']:
+            if values.get(key):
                 self.references.append(values[key])
         if tag == 'img':
-            assert 'alt' in values, 'Image must have an accessible description'
-
+            assert 'alt' in values, '图片需要替代文字'
 
 for path in PAGES:
     parser = Links()
@@ -42,63 +39,75 @@ for path in PAGES:
         if url.scheme or url.netloc or not url.path:
             continue
         target = (path.parent / unquote(url.path)).resolve()
-        assert target.is_relative_to(ROOT), f'Link escapes repository: {path}: {reference}'
-        assert target.exists(), f'Missing local resource: {path}: {reference}'
-print(f'PASS: {len(PAGES)} pages have valid local links and image descriptions.')
+        assert target.is_relative_to(ROOT), (path, reference)
+        assert target.exists(), f'缺少资源：{path}: {reference}'
+for project in PROJECTS:
+    if project['id'] != 'ai-workflow':
+        assert all('placeholders/' not in str(item) for item in project['media'])
+        assert 'placeholders/' not in project['cover']
+        assert 'placeholders/' not in (ROOT / f'projects/{project["id"]}.html').read_text()
+assert [item['id'] for item in SITE['categories']] == ['all', 'environment', 'procedural', 'ai']
+print(f'PASS: {len(PAGES)} 页面资源、四个分类、AI 占位仅绑定 AI 项目。', flush=True)
 
 with sync_playwright() as runtime:
     browser = runtime.chromium.launch(executable_path=CHROMIUM, headless=True, args=['--no-sandbox'])
-    context = browser.new_context(viewport={'width': 2048, 'height': 1100})
+    context = browser.new_context(viewport={'width': 1440, 'height': 1000})
     page = context.new_page()
-    errors = []
-    failed = []
+    errors, failed = [], []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda response: failed.append(response.url) if response.status >= 400 else None)
-
     def load(path=''):
         response = page.goto(f'{BASE}/{path}', wait_until='networkidle')
-        assert response.status == 200, f'Could not load {path}'
-
-    def images_loaded():
-        page.eval_on_selector_all('img', '(images) => images.forEach(image => image.loading = "eager")')
-        page.wait_for_function('Array.from(document.images).filter(i => !i.classList.contains("lightbox-image")).every(i => i.complete && i.naturalWidth > 0)')
+        assert response.status == 200, path
+    def decode_images():
+        page.eval_on_selector_all('img', '(images) => images.forEach(i => i.loading = "eager")')
+        page.evaluate('Promise.all(Array.from(document.images).filter(i=>i.src).map(i=>i.decode()))')
 
     load()
-    expect(page.locator('.work-card')).to_have_count(len(PROJECTS) + 1)
-    geometry = page.locator('.work-card').first.evaluate('(e) => {const r=e.getBoundingClientRect();return {y:r.y,ratio:r.width/r.height}}')
-    assert geometry['y'] == 258, geometry
-    assert abs(geometry['ratio'] - 16 / 9) < .01, geometry
-    assert page.locator('.gallery-row').nth(0).locator('.work-card').count() == 4
-    assert page.locator('.gallery-row').nth(1).locator('.work-card').count() == 5
-    first = page.locator('.work-card').first
-    expect(first.locator('.work-caption')).to_have_css('opacity', '0')
-    first.hover()
-    expect(first.locator('.work-caption')).to_have_css('opacity', '1')
-    print('PASS: desktop reference geometry, row proportions and hover titles.')
+    expect(page.locator('.work-entry')).to_have_count(3)
+    assert not page.locator('#portfolio img[src*="placeholders"]').count()
+    assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
+    assert page.locator('.hero--home').evaluate('(e)=>getComputedStyle(e).backgroundImage') != 'none'
+    first, second = [page.locator('.work-entry').nth(i) for i in range(2)]
+    a = first.locator('.entry-media').bounding_box()
+    b = second.locator('.entry-media').bounding_box()
+    assert a['x'] < b['x'], '首页应保持左右交错'
+    r1, r2 = first.bounding_box(), second.bounding_box()
+    assert 44 <= r2['y'] - r1['y'] - r1['height'] <= 80, '卡片间距过大'
+    title = first.locator('h3')
+    title_size = title.evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)')
+    subtitle_size = first.locator('.entry-subtitle').evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)')
+    body_size = first.locator('.entry-summary').evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)')
+    assert title_size > subtitle_size > body_size
+    assert not first.locator('.entry-media h3').count()
+    page.evaluate('document.fonts.ready')
+    assert page.evaluate('document.fonts.check("300 16px Mulish")')
+    page.locator('.load-more').click()
+    expect(page.locator('.work-entry')).to_have_count(10)
+    assert not page.locator('#portfolio img[src*="placeholders"]').count()
+    page.locator('.load-more').click()
+    expect(page.locator('.work-entry')).to_have_count(3)
+    print('PASS: 原字体、顶部背景、交错布局、紧凑间距、文字层级和更多作品。', flush=True)
 
-    page.locator('[data-filter="water"]').click()
-    expect(page.locator('.work-card')).to_have_count(1)
-    expect(page.locator('.work-card')).to_have_attribute('href', 'projects/lake-water.html')
+    page.locator('[data-filter="ai"]').click()
+    expect(page.locator('.work-entry')).to_have_count(1)
+    expect(page.locator('.work-entry')).to_have_attribute('data-project', 'ai-workflow')
+    expect(page.locator('.placeholder-badge')).to_contain_text('待替换')
     page.locator('[data-filter="procedural"]').click()
-    expect(page.locator('.work-card')).to_have_count(2)
+    expect(page.locator('.work-entry')).to_have_count(2)
     page.go_back(wait_until='networkidle')
-    expect(page.locator('.work-card')).to_have_count(1)
+    expect(page.locator('.work-entry')).to_have_attribute('data-project', 'ai-workflow')
     page.reload(wait_until='networkidle')
-    expect(page.locator('.work-card')).to_have_count(1)
-    page.locator('[data-filter="all"]').click()
-    expect(page.locator('.work-card')).to_have_count(len(PROJECTS) + 1)
-    for category in ['environment', 'water', 'procedural', 'shaders', 'stylized', 'vfx', 'interactive']:
-        page.locator(f'[data-filter="{category}"]').click()
-        assert page.locator('.work-card').count() > 0, f'Empty category: {category}'
-    print('PASS: all categories, shareable URLs, reload and browser back.')
+    expect(page.locator('.work-entry')).to_have_count(1)
+    page.locator('[data-filter="environment"]').click()
+    expect(page.locator('.work-entry')).to_have_count(4)
+    print('PASS: AI 独立分类、其他分类、地址刷新和浏览器返回。', flush=True)
 
     for width in [360, 390, 600, 768, 1024, 1440, 2048]:
         page.set_viewport_size({'width': width, 'height': 900})
         load()
-        images_loaded()
-        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), f'Horizontal overflow at {width}px'
-        cards = page.locator('.work-card').evaluate_all('(items) => items.map(e => {const r=e.getBoundingClientRect();return [r.width,r.height]})')
-        assert all(width > 0 and height > 0 for width, height in cards)
+        decode_images()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
     page.set_viewport_size({'width': 390, 'height': 844})
     load()
     expect(page.locator('.site-nav')).to_be_hidden()
@@ -106,56 +115,57 @@ with sync_playwright() as runtime:
     expect(page.locator('.site-nav')).to_be_visible()
     page.keyboard.press('Escape')
     expect(page.locator('.site-nav')).to_be_hidden()
-    print('PASS: seven viewport sizes, loaded images, no page overflow, mobile menu and Escape.')
+    print('PASS: 七种视口无横向溢出，手机菜单正常。', flush=True)
 
     page.set_viewport_size({'width': 1440, 'height': 1000})
     for project in PROJECTS:
         load(f'projects/{project["id"]}.html')
-        images_loaded()
+        decode_images()
         expect(page.locator('h1')).to_have_text(project['title'])
-        expect(page.locator('[data-lightbox]')).to_have_count(len(project['images']))
-        assert page.locator('.project-pagination a').count() == 3
-        assert page.locator('.related-grid a').count() == 4
+        text = page.locator('.project-heading').inner_text()
+        assert text.index(project['title']) < text.index(project['subtitle']) < text.index(project['summary'])
+        image_count = sum(item['type'] == 'image' for item in project['media'])
+        expect(page.locator('[data-lightbox]')).to_have_count(image_count)
         picture = page.locator('[data-lightbox]').first
         picture.click()
         expect(page.locator('.lightbox')).to_be_visible()
-        expect(page.locator('.lightbox-prev')).to_be_disabled()
-        if len(project['images']) > 1:
+        if image_count > 1:
             page.keyboard.press('ArrowRight')
-            expect(page.locator('.lightbox-count')).to_have_text(f'2 / {len(project["images"])}')
-            page.keyboard.press('ArrowLeft')
-        else:
-            expect(page.locator('.lightbox-next')).to_be_disabled()
+            expect(page.locator('.lightbox-count')).to_have_text(f'2 / {image_count}')
         page.keyboard.press('Escape')
         expect(page.locator('.lightbox')).not_to_be_visible()
         expect(picture).to_be_focused()
         page.wait_for_function('!document.body.classList.contains("has-lightbox")')
-    print('PASS: all ten project routes, full images, keyboard lightbox and focus restoration.')
+    load('projects/ai-workflow.html')
+    expect(page.locator('.project-status')).to_contain_text('不代表实际项目成果')
+    expect(page.locator('.video-placeholder')).to_contain_text('演示视频待添加')
+    assert not page.locator('video').count(), '无实际视频文件时不创建虚假播放器'
+    print('PASS: 11 项目页、标题顺序、并排主图、大图键盘操作、AI 与视频占位标注。', flush=True)
 
-    for route in ['cv-contact.html', 'contact.html', 'notes.html']:
+    for route in ['cv-contact.html', 'contact.html', 'notes.html', 'projects/ai-workflow.html', 'projects/ink-world.html']:
         page.set_viewport_size({'width': 390, 'height': 844})
         load(route)
-        images_loaded()
-        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), f'Overflow: {route}'
+        decode_images()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
     load('contact.html')
-    assert not page.locator('.contact-form').evaluate('(form)=>form.checkValidity()')
+    assert not page.locator('.contact-form').evaluate('(f)=>f.checkValidity()')
     expect(page.locator('.form-note')).to_contain_text('打开你的邮件客户端')
     load('cv-contact.html')
+    expect(page.locator('a[href="static/assets/resume-202612.pdf"]')).to_be_visible()
     page.emulate_media(media='print')
-    expect(page.locator('.site-header')).to_be_hidden()
+    expect(page.locator('.hero')).to_be_hidden()
     expect(page.locator('.resume-body')).to_be_visible()
-    assert page.locator('.resume-body').inner_text().count('水体') > 0
-    print('PASS: resume, notes, contact validation and print layout.')
+    print('PASS: 简历下载、笔记、联系、移动项目页和打印。', flush=True)
 
     no_js = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
     fallback = no_js.new_page()
     fallback.goto(BASE, wait_until='networkidle')
-    expect(fallback.locator('.work-card')).to_have_count(len(PROJECTS) + 1)
-    expect(fallback.locator('.site-nav')).to_be_visible()
-    fallback.goto(f'{BASE}/projects/temple.html', wait_until='networkidle')
-    expect(fallback.locator('.project-media figure')).to_have_count(3)
+    expect(fallback.locator('.work-entry:visible')).to_have_count(3)
+    fallback.locator('.more-projects > summary').click()
+    expect(fallback.locator('.work-entry:visible')).to_have_count(10)
+    expect(fallback.locator('[data-filter="ai"]')).to_have_attribute('href', 'projects/ai-workflow.html')
     no_js.close()
     assert not errors, errors
     assert not failed, failed
-    print('PASS: no-JavaScript browsing, no browser errors or failed HTTP requests.')
+    print('PASS: 无 JS 时可展开作品和进入 AI 项目；无浏览器错误或失败请求。', flush=True)
     browser.close()

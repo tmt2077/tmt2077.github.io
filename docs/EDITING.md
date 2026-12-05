@@ -1,0 +1,99 @@
+# 作品集更新指南
+
+日常更新按“改内容 → 生成页面 → 检查 → 记录版本 → 提交”的顺序完成。网页直接读取生成后的 HTML；通常不需要改 CSS 或 JavaScript。
+
+## 去哪里修改
+
+| 要修改的内容 | 文件与字段 |
+| --- | --- |
+| 姓名、邮箱、地点、导航 | `contents/site.json` 的通用字段与 `nav` |
+| 顶部背景、标题和裁切位置 | `contents/site.json` → `hero` |
+| 首页四个分类 | `contents/site.json` → `categories` |
+| 关于我、联系方式文字 | `contents/site.json` → `home` |
+| 作品标题、封面、简介、图像、视频 | `contents/projects.json` → `projects` 中的对应项目 |
+| 简历正文 | `contents/resume.html` |
+| 最新简历 PDF 下载路径 | `contents/site.json` → `resume` |
+| 学习笔记的文字、小图、PDF | `contents/notes.json` |
+| 页面结构 | `templates/`，已按区域加中文注释 |
+| 字体、粉色、间距、字号 | `static/css/portfolio.css`，按 01–10 分区 |
+| 菜单、分类、展开、大图、打印、邮件 | `static/js/portfolio.js`，按 01–05 分区 |
+
+JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释，不会显示到网站。请保留 JSON 的双引号与逗号，不添加 `//` 注释。
+
+## 更新已有作品
+
+1. 在 `contents/projects.json` 用作品的 `id` 或中文标题找到项目。
+2. 修改 `title`、`subtitle`、`summary`、`focus`、`tools` 和 `steps`。
+3. 替换 `cover` 为首页封面路径。首页图片比例与焦点在 `home.aspect`、`home.position` 中设置；详情图保留原比例。
+4. 在 `media` 中增删图片与视频，数组顺序就是展示顺序。
+5. `home.selected: true` 代表首页首批显示。普通作品设为 `false` 后收入“更多作品”，已有项目网址仍然有效。
+
+首页使用左图右文、左文右图交错排列。标题在图片旁边，文字层级为主标题、副标题、短介绍、项目入口。要调整卡片间距，修改 CSS 第 04 区的 `.work-entry`；不要在多个生成页面里分别改样式。
+
+`id` 决定 `projects/id.html` 的网址。更新作品时尽量保持原有 `id`，便于已有链接继续使用。
+
+## 图片与视频配置
+
+图片示例（把文件放进仓库后填写路径）：
+
+```json
+{
+  "type": "image",
+  "src": "static/assets/works/my-work.webp",
+  "width": 1600,
+  "height": 900,
+  "caption": "效果图说明",
+  "layout": "half"
+}
+```
+
+- `layout: full` 为整行，`half` 为双列；手机自动单列。
+- `lead_count` 指定最前面一组展示多少个媒体。现有普通项目通常为两张主图；单图或 AI 项目为一张。
+- 图片点击后进入大图浏览，可用方向键切换、Esc 退出。
+- `source` 是既有 PDF 图像的提取记录。直接添加自己的图片时可以省略。
+
+真实视频示例：
+
+```json
+{
+  "type": "video",
+  "src": "static/assets/videos/my-demo.mp4",
+  "poster": "static/assets/works/my-poster.webp",
+  "width": 1920,
+  "height": 1080,
+  "caption": "引擎实时录屏",
+  "layout": "full",
+  "placeholder": false
+}
+```
+
+视频使用浏览器原生播放、进度和全屏控制。没有实际文件时，保留 `src: ""` 与 `placeholder: true`，网页会显示待添加海报，不出现无效播放器。
+
+## AI 全生产流程的替换范围
+
+三张 AI 生成占位图只绑定 `ai-workflow` 项目。这个项目设置了 `home.category_only: true`，仅在 AI 分类中展示；普通首页、更多作品、其他项目的推荐图不使用 AI 占位素材。
+
+替换时按以下顺序操作：
+
+1. 将真实项目图放入 `static/assets/works/`，录屏放入 `static/assets/videos/`。
+2. 修改 `ai-workflow` 的 `cover` 和 `media` 路径、尺寸、说明。
+3. 替换对应项后将该媒体的 `placeholder` 设为 `false`。
+4. 按实际工作补全 `steps`，再修改或移除项目的 `status`、`status_note`。
+5. 如需在首页首批显示，完成真实素材替换后再调整 `home.category_only` 与 `home.selected`。
+
+具体文件对应关系见 [AI_PLACEHOLDERS.md](AI_PLACEHOLDERS.md)。
+
+## 生成、检查和提交
+
+```sh
+python scripts/build_portfolio.py
+python -m http.server 3000 --bind 0.0.0.0
+```
+
+本地浏览 `http://localhost:3000`。已具备 Playwright 和 Chromium 的环境可运行：
+
+```sh
+python scripts/check_portfolio.py
+```
+
+每轮完成后同步 `VERSION`、`CHANGELOG.md` 和 README 的版本，再重新生成 HTML。提交标题采用 `v版本号：本次改动概述`；提交正文写改动与验证结果。生成后的 HTML 也需要一起提交，GitHub Pages 才会显示新内容。

@@ -1,0 +1,18 @@
+$header
+$hero
+<main class="project-page content-width" id="main">
+  <!-- 06 项目标题、摘要、工具：contents/projects.json 对应项目。 -->
+  <a class="back-link" href="../index.html">← 返回作品</a>
+  <header class="project-heading"><h1>$project_title</h1><p class="project-subtitle">$subtitle</p><p class="project-summary">$summary</p></header>
+  $status
+  <!-- 07 主图/主视频：media 数组第一项。图片原比例；视频使用原生 controls。 -->
+  <div class="project-lead media-grid">$lead</div>
+  <!-- 08 技术说明：steps 每项对应一段；文档入口：source / extra。 -->
+  <div class="project-description"><div><h2>项目说明</h2><p>$focus</p><ul class="tool-list">$tools</ul>$source</div><div class="project-steps">$steps</div></div>
+  <!-- 09 后续图像与视频：media 数组余下内容；full 整行，half 双列。 -->
+  <div class="media-grid">$media</div>
+  <nav class="project-pagination" aria-label="相邻作品">$pagination</nav>
+  <section class="related"><h2>继续浏览</h2><div class="related-grid">$related</div></section>
+</main>
+$lightbox
+$footer

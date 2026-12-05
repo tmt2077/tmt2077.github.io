@@ -1,0 +1,108 @@
+{
+  "_说明": "站点通用文案：导航、顶部背景、关于我、联系与页脚都在本文件修改。颜色和字体在 static/css/portfolio.css 的 01/02 区。",
+  "name": "坨媽头",
+  "name_en": "tmt",
+  "full_name": "谭雯文",
+  "role": "渲染 / 技术美术",
+  "email": "1613552846@qq.com",
+  "location": "广东深圳",
+  "nav": [
+    {
+      "id": "home",
+      "label": "首页",
+      "href": "index.html"
+    },
+    {
+      "id": "resume",
+      "label": "简历",
+      "href": "cv-contact.html"
+    },
+    {
+      "id": "contact",
+      "label": "联系",
+      "href": "contact.html"
+    },
+    {
+      "id": "notes",
+      "label": "学习笔记",
+      "href": "notes.html"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "href": "https://github.com/tmt2077"
+    }
+  ],
+  "hero": {
+    "_说明": "图片仅在顶部横幅显示，使用 cover 局部裁切；不会铺在正文后面。",
+    "image": "static/assets/img/background.webp",
+    "title": "技术美术",
+    "subtitle": "坨媽头 · tmt",
+    "position": "center 47%"
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "全部作品"
+    },
+    {
+      "id": "environment",
+      "label": "场景渲染"
+    },
+    {
+      "id": "procedural",
+      "label": "程序化工具"
+    },
+    {
+      "id": "ai",
+      "label": "AI全生产流程",
+      "href": "projects/ai-workflow.html"
+    }
+  ],
+  "home": {
+    "_说明": "首屏只显示 projects.json 中 home.selected=true 的作品；其余通过更多作品展开。",
+    "eyebrow": "PORTFOLIO",
+    "title": "精选作品",
+    "more_label": "更多作品",
+    "less_label": "收起作品",
+    "about_title": "关于我",
+    "about": "谭雯文，技术美术。关注实时渲染、场景材质与程序化美术，探索 AIGC 在美术资产制作流程中的应用。",
+    "contact_title": "联系方式",
+    "contact_note": "更多经历与联系方式请查看简历。"
+  },
+  "resume": {
+    "pdf": "static/assets/resume-202612.pdf",
+    "pdf_label": "下载最新简历 · 2026.12"
+  },
+  "contact": {
+    "title": "聊聊作品与机会",
+    "intro": "欢迎交流渲染、材质、程序化美术与 AIGC 资产流程，也欢迎联系我讨论工作机会。",
+    "social": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/tmt2077"
+      },
+      {
+        "label": "知乎",
+        "href": "https://www.zhihu.com/people/xiao-wen-zi-ha-ha-45"
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© tmt 2025–2028. All rights reserved.",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/tmt2077"
+      },
+      {
+        "label": "渝ICP备2025070995号",
+        "href": "https://beian.miit.gov.cn/"
+      },
+      {
+        "label": "渝公网安备50022702001185号",
+        "href": "https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=50022702001185"
+      }
+    ]
+  }
+}
