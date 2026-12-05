@@ -42,7 +42,7 @@ def header(prefix='', active='home'):
 def hero(prefix='', full=False):
     source = SITE['hero']
     if full:
-        return template('partials/hero.html', saturation=esc(source['saturation']), title=esc(source['title']), subtitle=esc(source['subtitle']), description=esc(source['description']), topic_label=esc(source['topic_label']), topic_text=esc(source['topic_text']), tags=''.join(f'<span>{esc(tag)}</span>' for tag in source['tags']), characters=asset(source['characters'], prefix), characters_width=source['characters_width'], characters_height=source['characters_height'], preview_left=asset(source['previews'][0], prefix), preview_right=asset(source['previews'][1], prefix))
+        return template('partials/hero.html', saturation=esc(source['saturation']), title=esc(source['title']), subtitle=esc(source['subtitle']), topic_label=esc(source['topic_label']), topic_text=esc(source['topic_text']), characters=asset(source['characters'], prefix), characters_width=source['characters_width'], characters_height=source['characters_height'])
     return f'<div class="hero hero--compact" style="--hero-saturation:{esc(source["saturation"])}" aria-hidden="true"><img class="hero-compact-art" src="{asset(source["characters"], prefix)}" width="{source["characters_width"]}" height="{source["characters_height"]}" alt=""></div>'
 
 

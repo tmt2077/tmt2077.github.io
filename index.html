@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="谭雯文，技术美术。关注实时渲染、场景材质与程序化美术，探索 AIGC 在美术资产制作流程中的应用。">
   <meta name="author" content="谭雯文">
-  <meta name="version" content="1.2.0">
+  <meta name="version" content="1.2.1">
   <meta name="theme-color" content="#7f1769">
   <meta property="og:type" content="website">
   <meta property="og:title" content="坨媽头 tmt · 渲染 / 技术美术作品集">
@@ -28,17 +28,15 @@
 </header>
 
 <!-- 02 顶部背景：仅在此横幅显示，图片与文字在 site.json → hero。 -->
-<!-- 顶部人物分层区：所有文案、人物路径、画框预览、饱和度均在 site.json → hero。 -->
+<!-- 顶部人物分层区：文案、人物路径、饱和度均在 site.json → hero。 -->
 <section class="hero hero--home" style="--hero-saturation:0.75">
   <div class="hero-inner content-width">
     <div class="hero-topic"><span>PORTFOLIO</span><p>实时渲染、程序化美术与 AI 资产流程</p><span class="topic-flower" aria-hidden="true">✦</span></div>
     <div class="hero-stage">
-      <div class="hero-copy"><p class="hero-kicker">坨媽头 · tmt</p><h1>技术美术</h1><p class="hero-description">把美术想法，做成可交互的画面。</p><div class="hero-tags"><span>实时渲染</span><span>程序化工具</span><span>AIGC 探索</span></div></div>
-      <!-- 画框为装饰预览，不是操作按钮；使用原作品图，不使用 AI 占位素材。 -->
+      <div class="hero-copy"><p class="hero-kicker">坨媽头 · tmt</p><h1>技术美术</h1></div>
+      <!-- 保留完整人物原素材（含黑色手提包），只精简 HTML 装饰。 -->
       <div class="hero-art" aria-hidden="true">
         <span class="hero-orbit hero-orbit--one"></span><span class="hero-orbit hero-orbit--two"></span>
-        <div class="hero-window hero-window--left"><span class="window-bar"></span><img src="static/assets/works/ink-world-thumb.webp" width="400" height="300" alt=""></div>
-        <div class="hero-window hero-window--right"><span class="window-bar"></span><img src="static/assets/works/temple-wide-thumb.webp" width="500" height="320" alt=""></div>
         <span class="hero-spark hero-spark--one">✦</span><span class="hero-spark hero-spark--two">✧</span>
         <img class="hero-characters" src="static/assets/img/hero-characters.webp" width="1676" height="939" alt="" fetchpriority="high" decoding="async">
       </div>

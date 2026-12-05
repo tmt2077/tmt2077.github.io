@@ -34,7 +34,7 @@
     }
   ],
   "hero": {
-    "_说明": "Nanahira 参考构图：浅粉底、提示条、装饰画框与原人物透明前景分层；saturation 统一控制顶部图层饱和度。 original_image 仅记录原始素材，不用于页面铺底。",
+    "_说明": "浅粉底、提示条与完整人物透明前景分层；保留黑色手提包。saturation 控制顶部画面饱和度，original_image 仅记录原始素材。",
     "title": "技术美术",
     "subtitle": "坨媽头 · tmt",
     "characters": "static/assets/img/hero-characters.webp",
@@ -43,16 +43,6 @@
     "saturation": 0.75,
     "topic_label": "PORTFOLIO",
     "topic_text": "实时渲染、程序化美术与 AI 资产流程",
-    "description": "把美术想法，做成可交互的画面。",
-    "tags": [
-      "实时渲染",
-      "程序化工具",
-      "AIGC 探索"
-    ],
-    "previews": [
-      "static/assets/works/ink-world-thumb.webp",
-      "static/assets/works/temple-wide-thumb.webp"
-    ],
     "original_image": "static/assets/img/background.webp"
   },
   "categories": [

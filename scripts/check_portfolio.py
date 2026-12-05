@@ -68,6 +68,7 @@ with sync_playwright() as runtime:
     assert not page.locator('#portfolio img[src*="placeholders"]').count()
     assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
     expect(page.locator('.hero-characters')).to_be_visible()
+    expect(page.locator('.hero-window, .window-bar, .hero-description, .hero-tags')).to_have_count(0)
     assert page.locator('.hero-art').evaluate('(e)=>getComputedStyle(e).filter') == 'saturate(0.75)'
     decode_images()
     assert page.locator('.hero-characters').evaluate('im => { const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext("2d"); x.drawImage(im,0,0); const d=x.getImageData(0,0,c.width,c.height).data; return d[3]===0 && d.some((v,i)=>i%4===3 && v===255); }')
@@ -88,12 +89,12 @@ with sync_playwright() as runtime:
     assert page.evaluate('document.fonts.check("300 16px Mulish")')
     expect(page.locator('.load-more, .more-projects, .more-actions')).to_have_count(0)
     assert first.evaluate('(e)=>getComputedStyle(e).borderBottomWidth') == '2px'
-    assert title.evaluate('(e)=>getComputedStyle(e).fontWeight') == '700'
+    assert title.evaluate('(e)=>getComputedStyle(e).fontWeight') == '500'
     assert first.locator('.entry-summary').evaluate('(e)=>getComputedStyle(e).color') == 'rgb(127, 23, 105)'
     assert page.locator('body').evaluate('(e)=>getComputedStyle(e).color') != 'rgb(127, 23, 105)'
     page.locator('.work-entry').last.scroll_into_view_if_needed()
     expect(page.locator('.work-entry').last).to_be_visible()
-    print('PASS: 连续十项作品、无展开按钮、分隔线、卡片专属字体颜色/粗体与透明人物 75% 饱和度。', flush=True)
+    print('PASS: 连续十项作品、无展开按钮、分隔线、卡片字体层级与透明人物 75% 饱和度。', flush=True)
 
     page.locator('[data-filter="ai"]').click()
     expect(page.locator('.work-entry')).to_have_count(1)
