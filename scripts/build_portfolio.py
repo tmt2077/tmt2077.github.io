@@ -42,7 +42,7 @@ def header(prefix='', active='home'):
 def hero(prefix='', full=False):
     source = SITE['hero']
     if full:
-        return template('partials/hero.html', saturation=esc(source['saturation']), title=esc(source['title']), subtitle=esc(source['subtitle']), topic_label=esc(source['topic_label']), topic_text=esc(source['topic_text']), characters=asset(source['characters'], prefix), characters_width=source['characters_width'], characters_height=source['characters_height'])
+        return template('partials/hero.html', saturation=esc(source['saturation']), title=esc(source['title']), subtitle=esc(source['subtitle']), characters=asset(source['characters'], prefix), characters_width=source['characters_width'], characters_height=source['characters_height'])
     return f'<div class="hero hero--compact" style="--hero-saturation:{esc(source["saturation"])}" aria-hidden="true"><img class="hero-compact-art" src="{asset(source["characters"], prefix)}" width="{source["characters_width"]}" height="{source["characters_height"]}" alt=""></div>'
 
 
@@ -73,19 +73,19 @@ def write(path, title, content, prefix='', description=None):
 
 
 # ── 02 首页：紧凑卡片连续排列；AI 占位仍只在对应分类中显示 ──────────────────
-def home_entry(project, number):
+def home_entry(project):
     info = project['home']
     badge = '<span class="placeholder-badge">AI 占位 · 待替换</span>' if project.get('status') else ''
     cover = f'<a class="entry-media" href="projects/{esc(project["id"])}.html" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])}" aria-label="查看{esc(project["title"])}"><img src="{asset(project["cover"])}" width="1200" height="900" alt="{esc(project["title"])}" loading="lazy" decoding="async">{badge}<span class="entry-open" aria-hidden="true">↗</span></a>'
     # 首页文案按参考站层级：标题 → 副标题 → 简短介绍；技术细目留在详情页。
-    copy = f'<div class="entry-copy"><div class="entry-topline"><span class="entry-number">{number:02d}</span><span class="entry-category">{esc(project["label"])}</span></div><h3><a href="projects/{esc(project["id"])}.html">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p><p class="entry-summary">{esc(project["summary"])}</p><a class="text-link entry-link" href="projects/{esc(project["id"])}.html">查看项目 <span aria-hidden="true">↗</span></a></div>'
+    copy = f'<div class="entry-copy"><h3><a href="projects/{esc(project["id"])}.html">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p><p class="entry-summary">{esc(project["summary"])}</p><a class="text-link entry-link" href="projects/{esc(project["id"])}.html">查看项目 <span aria-hidden="true">↗</span></a></div>'
     cats = ' '.join(project['categories'])
     return f'<article class="work-entry" data-categories="{esc(cats)}" data-category-only="{str(info.get("category_only", False)).lower()}" data-project="{esc(project["id"])}">{cover}{copy}</article>'
 
 
 ordered = sorted(PROJECTS, key=lambda p: p['home']['order'])
-entries = ''.join(home_entry(p, i + 1) for i, p in enumerate(ordered) if not p['home'].get('category_only'))
-entries += '<div hidden id="category-storage">' + ''.join(home_entry(p, i + 1) for i, p in enumerate(ordered) if p['home'].get('category_only')) + '</div>'
+entries = ''.join(home_entry(p) for p in ordered if not p['home'].get('category_only'))
+entries += '<div hidden id="category-storage">' + ''.join(home_entry(p) for p in ordered if p['home'].get('category_only')) + '</div>'
 copy = SITE['home']
 home = template('home.html', header=header(), hero=hero(full=True), filters=filters(), entries=entries, footer=footer(), email=esc(SITE['email']), **{key: esc(copy[key]) for key in ['eyebrow', 'about_title', 'about', 'contact_title', 'contact_note']}, portfolio_title=esc(copy['title']))
 write('index.html', f'{SITE["name"]} {SITE["name_en"]} · {SITE["role"]}作品集', home)

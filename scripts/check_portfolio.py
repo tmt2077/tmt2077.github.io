@@ -67,8 +67,10 @@ with sync_playwright() as runtime:
     expect(page.locator('.work-entry')).to_have_count(10)
     assert not page.locator('#portfolio img[src*="placeholders"]').count()
     assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
+    for selector in ['body', '.site-header', '.category-bar', '.hero--home']:
+        assert page.locator(selector).evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(255, 248, 247)', selector
     expect(page.locator('.hero-characters')).to_be_visible()
-    expect(page.locator('.hero-window, .window-bar, .hero-description, .hero-tags')).to_have_count(0)
+    expect(page.locator('.hero-window, .window-bar, .hero-description, .hero-tags, .hero-topic, .entry-topline, .entry-number, .entry-category')).to_have_count(0)
     assert page.locator('.hero-art').evaluate('(e)=>getComputedStyle(e).filter') == 'saturate(0.75)'
     decode_images()
     assert page.locator('.hero-characters').evaluate('im => { const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext("2d"); x.drawImage(im,0,0); const d=x.getImageData(0,0,c.width,c.height).data; return d[3]===0 && d.some((v,i)=>i%4===3 && v===255); }')
@@ -154,6 +156,7 @@ with sync_playwright() as runtime:
         load(route)
         decode_images()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
+        assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(255, 248, 247)', route
     load('contact.html')
     assert not page.locator('.contact-form').evaluate('(f)=>f.checkValidity()')
     expect(page.locator('.form-note')).to_contain_text('打开你的邮件客户端')

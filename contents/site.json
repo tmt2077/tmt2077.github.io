@@ -34,15 +34,13 @@
     }
   ],
   "hero": {
-    "_说明": "浅粉底、提示条与完整人物透明前景分层；保留黑色手提包。saturation 控制顶部画面饱和度，original_image 仅记录原始素材。",
+    "_说明": "完整人物透明前景与浅粉底分层；保留黑色手提包，不显示画框、提示条、口号及标签。saturation 控制顶部画面饱和度，original_image 仅记录原素材。",
     "title": "技术美术",
     "subtitle": "坨媽头 · tmt",
     "characters": "static/assets/img/hero-characters.webp",
     "characters_width": 1676,
     "characters_height": 939,
     "saturation": 0.75,
-    "topic_label": "PORTFOLIO",
-    "topic_text": "实时渲染、程序化美术与 AI 资产流程",
     "original_image": "static/assets/img/background.webp"
   },
   "categories": [
