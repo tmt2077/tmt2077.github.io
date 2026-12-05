@@ -100,7 +100,8 @@ write('index.html', f'{SITE["name"]} {SITE["name_en"]} · {SITE["role"]}作品�
 def render_media(item, first=False):
     prefix = '../'
     caption = esc(item['caption'])
-    layout = 'media-full' if item.get('layout') == 'full' else 'media-half'
+    # 详情媒体统一整行，含视频占位；旧内容中的 half 配置也不会产生并排。
+    layout = 'media-full'
     placeholder = ' media-placeholder' if item.get('placeholder') else ''
     dimensions = f'width="{int(item.get("width", 1600))}" height="{int(item.get("height", 900))}"'
     if item['type'] == 'video':
@@ -129,14 +130,11 @@ for i, project in enumerate(PROJECTS):
     status = f'<aside class="project-status"><strong>{esc(project["status"])}</strong><p>{esc(project["status_note"])}</p></aside>' if project.get('status') else ''
     previous = PROJECTS[(i - 1) % len(PROJECTS)]
     following = PROJECTS[(i + 1) % len(PROJECTS)]
-    pagination = f'<a href="{previous["id"]}.html">← 上一件作品<span>{esc(previous["title"])}</span></a><a href="../index.html">全部作品</a><a href="{following["id"]}.html">下一件作品 →<span>{esc(following["title"])}</span></a>'
-    # AI 占位封面只用于 AI 栏目，不出现在其他作品的推荐缩略图里。
-    candidates = PROJECTS[i + 1:] + PROJECTS[:i]
-    related_projects = [p for p in candidates if 'ai' not in p['categories']][:2]
-    related = ''.join(f'<a href="{p["id"]}.html"><img src="{asset(p["cover"], "../")}" alt="{esc(p["title"])}" width="600" height="450" loading="lazy"><span>{esc(p["title"])} ↗</span></a>' for p in related_projects)
+    # 底部只显示切换文字，不显示相邻作品名称或推荐封面。
+    pagination = f'<a href="{previous["id"]}.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="{following["id"]}.html" rel="next">下一件作品 →</a>'
     lead_count = min(project.get('lead_count', 1), len(project['media']))
     lead = ''.join(render_media(item, first=n == 0) for n, item in enumerate(project['media'][:lead_count]))
-    content = template('project.html', header=header('../'), hero=hero('../'), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), tools=tools, status=status, lead=lead, focus=esc(project['focus']), source=source_link, steps=steps, media=''.join(render_media(item) for item in project['media'][lead_count:]), pagination=pagination, related=related, lightbox=LIGHTBOX, footer=footer())
+    content = template('project.html', header=header('../'), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), tools=tools, status=status, lead=lead, focus=esc(project['focus']), source=source_link, steps=steps, media=''.join(render_media(item) for item in project['media'][lead_count:]), pagination=pagination, lightbox=LIGHTBOX, footer=footer())
     write(f'projects/{project["id"]}.html', f'{project["title"]} · {SITE["name"]}', content, '../', project['summary'])
 
 

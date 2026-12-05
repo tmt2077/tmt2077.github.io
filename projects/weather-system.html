@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="用时间驱动光照和天空，联动雨天粒子、湿润材质与交互面板，组织场景的天气变化。">
   <meta name="author" content="谭雯文">
-  <meta name="version" content="1.2.3">
+  <meta name="version" content="1.2.4">
   <meta name="theme-color" content="#7f1769">
   <meta property="og:type" content="website">
   <meta property="og:title" content="昼夜与天气系统 · 坨媽头">
@@ -27,20 +27,17 @@
   <nav class="site-nav" id="site-menu" aria-label="主导航"><a href="../index.html" aria-current="page">首页</a><a href="../cv-contact.html">简历</a><a href="../contact.html">联系</a><a href="../notes.html">学习笔记</a><a href="https://github.com/tmt2077">GitHub</a></nav>
 </header>
 
-<div class="hero hero--compact" style="--hero-saturation:0.75" aria-hidden="true"><img class="hero-compact-art" src="../static/assets/img/hero-characters.webp" width="1676" height="939" alt=""></div>
 <main class="project-page content-width" id="main">
-  <!-- 06 项目标题、摘要、工具：contents/projects.json 对应项目。 -->
-  <a class="back-link" href="../index.html">← 返回作品</a>
-  <header class="project-heading"><h1>昼夜与天气系统</h1><p class="project-subtitle">Day &amp; Night / Weather System</p><p class="project-summary">用时间驱动光照和天空，联动雨天粒子、湿润材质与交互面板，组织场景的天气变化。</p></header>
+  <!-- 06 参考 Patreon 详情：左侧标题与副标题，右侧简介；内容来自 projects.json。 -->
+  <header class="project-heading"><div class="project-title"><h1>昼夜与天气系统</h1><p class="project-subtitle">Day &amp; Night / Weather System</p></div><p class="project-summary">用时间驱动光照和天空，联动雨天粒子、湿润材质与交互面板，组织场景的天气变化。</p></header>
 
-  <!-- 07 主图/主视频：media 数组第一项。图片原比例；视频使用原生 controls。 -->
-  <div class="project-lead media-grid"><figure class="project-figure media-half"><a href="../static/assets/works/weather-landscape.webp" data-lightbox data-caption="天空、光照与地形的整体表现" aria-label="放大：天空、光照与地形的整体表现"><img src="../static/assets/works/weather-landscape.webp" width="1540" height="868" alt="天空、光照与地形的整体表现" fetchpriority="high" decoding="async"></a><figcaption>天空、光照与地形的整体表现</figcaption></figure><figure class="project-figure media-half"><a href="../static/assets/works/weather-dry.webp" data-lightbox data-caption="街道场景的正常光照状态" aria-label="放大：街道场景的正常光照状态"><img src="../static/assets/works/weather-dry.webp" width="1537" height="865" alt="街道场景的正常光照状态" loading="lazy" decoding="async"></a><figcaption>街道场景的正常光照状态</figcaption></figure></div>
+  <!-- 07 主图/主视频：media 数组前 lead_count 项。每项独占整行，保留原比例。 -->
+  <div class="project-lead media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/weather-landscape.webp" data-lightbox data-caption="天空、光照与地形的整体表现" aria-label="放大：天空、光照与地形的整体表现"><img src="../static/assets/works/weather-landscape.webp" width="1540" height="868" alt="天空、光照与地形的整体表现" fetchpriority="high" decoding="async"></a><figcaption>天空、光照与地形的整体表现</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/weather-dry.webp" data-lightbox data-caption="街道场景的正常光照状态" aria-label="放大：街道场景的正常光照状态"><img src="../static/assets/works/weather-dry.webp" width="1537" height="865" alt="街道场景的正常光照状态" loading="lazy" decoding="async"></a><figcaption>街道场景的正常光照状态</figcaption></figure></div>
   <!-- 08 技术说明：steps 每项对应一段；文档入口：source / extra。 -->
   <div class="project-description"><div><h2>项目说明</h2><p>时间管理 · 天气联动 · 雨天材质</p><ul class="tool-list"><li>Unity URP</li><li>C#</li><li>Shader Graph</li></ul><a class="text-link arrow-link" href="../static/assets/portfolio.pdf#page=27" target="_blank" rel="noopener"><span class="link-label">查看作品集原文</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">作品集第 27–33 页</p></div><div class="project-steps"><section><h3>时间驱动光照</h3><p>建立 24 小时循环，按时间与速度控制定向光旋转；支持自动时间和手动时间调整。</p></section><section><h3>联动天气表现</h3><p>通过环境管理系统控制下雨粒子的播放与关闭，并在正常光照材质和雨天材质之间切换。</p></section><section><h3>材质与控制界面</h3><p>混合雨滴与波浪法线，通过 Flipbook 驱动动态细节；使用滑块、复选框与时间文本控制并反馈系统状态。</p></section></div></div>
-  <!-- 09 后续图像与视频：media 数组余下内容；full 整行，half 双列。 -->
-  <div class="media-grid"><figure class="project-figure media-half"><a href="../static/assets/works/weather-rain.webp" data-lightbox data-caption="雨天粒子与地面材质表现" aria-label="放大：雨天粒子与地面材质表现"><img src="../static/assets/works/weather-rain.webp" width="1554" height="870" alt="雨天粒子与地面材质表现" loading="lazy" decoding="async"></a><figcaption>雨天粒子与地面材质表现</figcaption></figure><figure class="project-figure media-half"><a href="../static/assets/works/weather-controls.webp" data-lightbox data-caption="天气控制界面对应的节点配置" aria-label="放大：天气控制界面对应的节点配置"><img src="../static/assets/works/weather-controls.webp" width="842" height="537" alt="天气控制界面对应的节点配置" loading="lazy" decoding="async"></a><figcaption>天气控制界面对应的节点配置</figcaption></figure></div>
-  <nav class="project-pagination" aria-label="相邻作品"><a href="interactive-grass.html">← 上一件作品<span>交互草地生成工具</span></a><a href="../index.html">全部作品</a><a href="shader-lab.html">下一件作品 →<span>Unity Shader 实验</span></a></nav>
-  <section class="related"><h2>继续浏览</h2><div class="related-grid"><a href="shader-lab.html"><img src="../static/assets/works/shader-fire-thumb.webp" alt="Unity Shader 实验" width="600" height="450" loading="lazy"><span>Unity Shader 实验 ↗</span></a><a href="city-night.html"><img src="../static/assets/works/city-night-thumb.webp" alt="城市夜景" width="600" height="450" loading="lazy"><span>城市夜景 ↗</span></a></div></section>
+  <!-- 09 后续图像与视频：media 数组余下内容，按顺序单列展示，视频不并排。 -->
+  <div class="media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/weather-rain.webp" data-lightbox data-caption="雨天粒子与地面材质表现" aria-label="放大：雨天粒子与地面材质表现"><img src="../static/assets/works/weather-rain.webp" width="1554" height="870" alt="雨天粒子与地面材质表现" loading="lazy" decoding="async"></a><figcaption>雨天粒子与地面材质表现</figcaption></figure><figure class="project-figure media-full"><a href="../static/assets/works/weather-controls.webp" data-lightbox data-caption="天气控制界面对应的节点配置" aria-label="放大：天气控制界面对应的节点配置"><img src="../static/assets/works/weather-controls.webp" width="842" height="537" alt="天气控制界面对应的节点配置" loading="lazy" decoding="async"></a><figcaption>天气控制界面对应的节点配置</figcaption></figure></div>
+  <nav class="project-pagination" aria-label="相邻作品"><a href="interactive-grass.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="shader-lab.html" rel="next">下一件作品 →</a></nav>
 </main>
 <dialog class="lightbox" aria-label="作品图片大图浏览"><button type="button" class="lightbox-close" autofocus aria-label="关闭大图">×</button><button type="button" class="lightbox-prev" aria-label="上一张图片">‹</button><figure><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-next" aria-label="下一张图片">›</button><p class="lightbox-count" aria-live="polite"></p></dialog>
 <footer class="site-footer content-width"><a href="#top">返回顶部 ↑</a><p>© tmt 2025–2028. All rights reserved.</p><div class="footer-links"><a href="https://github.com/tmt2077">GitHub</a><a href="https://beian.miit.gov.cn/">渝ICP备2025070995号</a><a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=50022702001185">渝公网安备50022702001185号</a></div></footer>

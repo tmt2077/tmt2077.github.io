@@ -6,12 +6,12 @@
     "home.aspect": "仅控制首页封面裁切比例，不改变详情图原比例。",
     "cover": "首页封面，可替换为自己的 WebP/JPG/PNG。",
     "media": "详情页图片与视频，按数组顺序显示；type 为 image 或 video。",
-    "media.layout": "full 为整行，half 为双列；手机自动单列。",
+    "media.layout": "统一为 full，每项图片或视频独占整行；旧 half 值也按整行展示。",
     "media.placeholder": "true 显示待替换标注。视频没有 src 时不会创建虚假的播放控件。",
     "media.source": "既有 PDF 图像的导出来源；新上传作品可以省略。",
     "steps": "技术说明，格式为 [小标题, 正文]；可直接增删。",
     "source": "项目原始文档或简历链接。",
-    "lead_count": "详情页第一组展示多少项媒体；2 可并排展示两张主图，AI 项目为 1 张主图。",
+    "lead_count": "技术说明之前展示的媒体数量，按顺序上下排列，不会并排。",
     "home.category_only": "true 仅在对应分类显示；AI 占位项目保留此设置。"
   },
   "projects": [
@@ -59,7 +59,7 @@
           "width": 1267,
           "height": 752,
           "caption": "水墨风格场景全景",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 4,
@@ -72,7 +72,7 @@
           "width": 1268,
           "height": 695,
           "caption": "建筑、山石与植被的水墨表现",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 5,
@@ -85,7 +85,7 @@
           "width": 674,
           "height": 551,
           "caption": "人物在水墨场景中的表现与动作设置",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 12,
@@ -139,7 +139,7 @@
           "width": 1118,
           "height": 595,
           "caption": "神庙花园整体画面",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 2,
@@ -152,7 +152,7 @@
           "width": 1125,
           "height": 626,
           "caption": "神庙入口与湖面光影",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 2,
@@ -165,7 +165,7 @@
           "width": 1126,
           "height": 594,
           "caption": "船只、花卉与湖面细节",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 2,
@@ -280,7 +280,7 @@
           "width": 1267,
           "height": 699,
           "caption": "草地在场景中的整体表现",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 13,
@@ -293,7 +293,7 @@
           "width": 1273,
           "height": 540,
           "caption": "草丛生成与参数面板",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 13,
@@ -306,7 +306,7 @@
           "width": 833,
           "height": 499,
           "caption": "Houdini 节点网络",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 13,
@@ -378,7 +378,7 @@
           "width": 1540,
           "height": 868,
           "caption": "天空、光照与地形的整体表现",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 29,
@@ -391,7 +391,7 @@
           "width": 1537,
           "height": 865,
           "caption": "街道场景的正常光照状态",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 30,
@@ -404,7 +404,7 @@
           "width": 1554,
           "height": 870,
           "caption": "雨天粒子与地面材质表现",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 31,
@@ -417,7 +417,7 @@
           "width": 842,
           "height": 537,
           "caption": "天气控制界面对应的节点配置",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 33,
@@ -474,7 +474,7 @@
           "width": 522,
           "height": 404,
           "caption": "火焰 Shader 效果",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 16,
@@ -487,7 +487,7 @@
           "width": 1079,
           "height": 839,
           "caption": "Raymarching 体积采样实验",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 16,
@@ -500,7 +500,7 @@
           "width": 554,
           "height": 453,
           "caption": "程序化图案与动态颜色实验",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 17,
@@ -513,7 +513,7 @@
           "width": 554,
           "height": 496,
           "caption": "银河风格体积与分形实验",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 18,
@@ -526,7 +526,7 @@
           "width": 548,
           "height": 454,
           "caption": "珍珠质感表面实验",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 18,
@@ -637,7 +637,7 @@
           "width": 412,
           "height": 375,
           "caption": "基础水墨材质效果",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 5,
@@ -650,7 +650,7 @@
           "width": 1267,
           "height": 583,
           "caption": "基础材质节点",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 6,
@@ -663,7 +663,7 @@
           "width": 1080,
           "height": 582,
           "caption": "皴法材质的节点变体",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 6,
@@ -676,7 +676,7 @@
           "width": 791,
           "height": 668,
           "caption": "植物材质效果",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 7,
@@ -689,7 +689,7 @@
           "width": 747,
           "height": 595,
           "caption": "石料材质效果",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 8,
@@ -702,7 +702,7 @@
           "width": 681,
           "height": 663,
           "caption": "人物材质效果",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 8,
@@ -755,7 +755,7 @@
           "width": 578,
           "height": 481,
           "caption": "技能粒子与场景结合的效果",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 10,
@@ -768,7 +768,7 @@
           "width": 511,
           "height": 360,
           "caption": "技能触发时的屏幕后处理",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 10,
@@ -781,7 +781,7 @@
           "width": 530,
           "height": 458,
           "caption": "技能爆发效果",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 10,
@@ -794,7 +794,7 @@
           "width": 1267,
           "height": 789,
           "caption": "技能效果相关的材质节点",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 10,
@@ -864,7 +864,7 @@
           "width": 1601,
           "height": 896,
           "caption": "第一人称视角与交互 UI",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 20,
@@ -877,7 +877,7 @@
           "width": 483,
           "height": 319,
           "caption": "目标信息与扫描界面",
-          "layout": "half",
+          "layout": "full",
           "source": {
             "pdf": "static/assets/portfolio.pdf",
             "page": 21,
@@ -953,7 +953,7 @@
           "src": "static/assets/placeholders/ai-material.webp",
           "width": 1672,
           "height": 941,
-          "layout": "half",
+          "layout": "full",
           "caption": "AI 生成占位：材质方案示意；待替换实际材质与引擎截图。",
           "placeholder": true
         },
@@ -962,7 +962,7 @@
           "src": "static/assets/placeholders/ai-review.webp",
           "width": 1672,
           "height": 941,
-          "layout": "half",
+          "layout": "full",
           "caption": "AI 生成占位：方案对比示意；待替换真实评估材料。",
           "placeholder": true
         },

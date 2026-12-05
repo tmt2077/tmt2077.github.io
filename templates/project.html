@@ -1,18 +1,15 @@
 $header
-$hero
 <main class="project-page content-width" id="main">
-  <!-- 06 项目标题、摘要、工具：contents/projects.json 对应项目。 -->
-  <a class="back-link" href="../index.html">← 返回作品</a>
-  <header class="project-heading"><h1>$project_title</h1><p class="project-subtitle">$subtitle</p><p class="project-summary">$summary</p></header>
+  <!-- 06 参考 Patreon 详情：左侧标题与副标题，右侧简介；内容来自 projects.json。 -->
+  <header class="project-heading"><div class="project-title"><h1>$project_title</h1><p class="project-subtitle">$subtitle</p></div><p class="project-summary">$summary</p></header>
   $status
-  <!-- 07 主图/主视频：media 数组第一项。图片原比例；视频使用原生 controls。 -->
+  <!-- 07 主图/主视频：media 数组前 lead_count 项。每项独占整行，保留原比例。 -->
   <div class="project-lead media-grid">$lead</div>
   <!-- 08 技术说明：steps 每项对应一段；文档入口：source / extra。 -->
   <div class="project-description"><div><h2>项目说明</h2><p>$focus</p><ul class="tool-list">$tools</ul>$source</div><div class="project-steps">$steps</div></div>
-  <!-- 09 后续图像与视频：media 数组余下内容；full 整行，half 双列。 -->
+  <!-- 09 后续图像与视频：media 数组余下内容，按顺序单列展示，视频不并排。 -->
   <div class="media-grid">$media</div>
   <nav class="project-pagination" aria-label="相邻作品">$pagination</nav>
-  <section class="related"><h2>继续浏览</h2><div class="related-grid">$related</div></section>
 </main>
 $lightbox
 $footer

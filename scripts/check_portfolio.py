@@ -90,8 +90,10 @@ with sync_playwright() as runtime:
     first.locator('.entry-media').hover()
     expect(page.locator('.entry-open')).to_have_count(0)
     assert first.locator('.entry-link').evaluate('(e)=>getComputedStyle(e).textDecorationLine') == 'none'
-    assert first.locator('.link-label').evaluate('(e)=>getComputedStyle(e).textDecorationLine') == 'underline'
+    label_style = first.locator('.link-label').evaluate('(e)=>({line:getComputedStyle(e).borderBottomStyle,width:getComputedStyle(e).borderBottomWidth})')
+    assert label_style == {'line': 'solid', 'width': '1px'}
     assert first.locator('.link-arrow').evaluate('(e)=>getComputedStyle(e).textDecorationLine') == 'none'
+    assert first.locator('.link-arrow').evaluate('(e)=>getComputedStyle(e).borderBottomWidth') == '0px'
     page.evaluate('document.fonts.ready')
     assert page.evaluate('document.fonts.check("300 16px Mulish")')
     expect(page.locator('.load-more, .more-projects, .more-actions')).to_have_count(0)
@@ -138,6 +140,18 @@ with sync_playwright() as runtime:
         expect(page.locator('h1')).to_have_text(project['title'])
         text = page.locator('.project-heading').inner_text()
         assert text.index(project['title']) < text.index(project['subtitle']) < text.index(project['summary'])
+        title_box = page.locator('.project-title').bounding_box()
+        summary_box = page.locator('.project-summary').bounding_box()
+        assert summary_box['x'] > title_box['x'] + title_box['width'], project['id']
+        assert abs(summary_box['y'] - title_box['y']) < 10, project['id']
+        expect(page.locator('.related, .related-grid')).to_have_count(0)
+        expect(page.locator('.project-pagination a')).to_have_text(['← 上一件作品', '全部作品', '下一件作品 →'])
+        expect(page.locator('.project-pagination span, .project-pagination img')).to_have_count(0)
+        figures = page.locator('.project-figure')
+        for figure in figures.all():
+            box = figure.bounding_box()
+            parent_box = figure.locator('..').bounding_box()
+            assert abs(box['width'] - parent_box['width']) < 1, project['id']
         image_count = sum(item['type'] == 'image' for item in project['media'])
         expect(page.locator('[data-lightbox]')).to_have_count(image_count)
         picture = page.locator('[data-lightbox]').first
@@ -154,7 +168,11 @@ with sync_playwright() as runtime:
     expect(page.locator('.project-status')).to_contain_text('不代表实际项目成果')
     expect(page.locator('.video-placeholder')).to_contain_text('演示视频待添加')
     assert not page.locator('video').count(), '无实际视频文件时不创建虚假播放器'
-    print('PASS: 11 项目页、标题顺序、并排主图、大图键盘操作、AI 与视频占位标注。', flush=True)
+    page.locator('.project-pagination a[rel="next"]').click()
+    page.wait_for_url('**/projects/ink-world.html')
+    page.locator('.project-pagination a[rel="prev"]').click()
+    page.wait_for_url('**/projects/ai-workflow.html')
+    print('PASS: 11 项目页标题简介分栏、媒体整行、简化导航实际切换、大图键盘操作、AI 与视频占位标注。', flush=True)
 
     for route in ['cv-contact.html', 'contact.html', 'notes.html', 'projects/ai-workflow.html', 'projects/ink-world.html']:
         page.set_viewport_size({'width': 390, 'height': 844})
@@ -162,6 +180,10 @@ with sync_playwright() as runtime:
         decode_images()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
         assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(255, 252, 254)', route
+        if route.startswith('projects/'):
+            title_box = page.locator('.project-title').bounding_box()
+            summary_box = page.locator('.project-summary').bounding_box()
+            assert summary_box['y'] > title_box['y'] + title_box['height'], route
     load('contact.html')
     expect(page.locator('form, input, textarea, button[type=submit]')).to_have_count(0)
     expect(page.locator('.contact-details a[href="mailto:1613552846@qq.com"]')).to_be_visible()
