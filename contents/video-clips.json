@@ -1,0 +1,259 @@
+{
+  "_说明": "原视频剪辑清单；时间单位为秒。首页 preview 固定输出 5 秒，详情 detail_ranges 拼接相关完整内容。每个作品独立目录，方便直接替换 MP4 和封面。",
+  "source": {
+    "name": "2025作品集.mp4",
+    "sha256": "4990bf378fad16dd2c83802d946aa010133a5a86f8d297156bd4064e6636df57",
+    "duration": 138.933567,
+    "public_path": "static/assets/videos/source/portfolio-2025.mp4"
+  },
+  "batches": {
+    "tools": "程序化工具",
+    "rendering": "渲染与材质",
+    "interaction": "交互系统"
+  },
+  "clips": [
+    {
+      "project": "houdini-terrain",
+      "title": "程序化地形生成",
+      "batch": "tools",
+      "preview": [
+        0.2,
+        3.5
+      ],
+      "detail_ranges": [
+        [
+          0.1,
+          3.6
+        ]
+      ],
+      "poster_time": 1.2,
+      "fit": "contain",
+      "selection": "地形起伏变化。演示不足 5 秒，首页原速重复补足；详情保留原段长度。"
+    },
+    {
+      "project": "interactive-grass",
+      "title": "交互草地生成工具",
+      "batch": "tools",
+      "preview": [
+        5.9,
+        10.9
+      ],
+      "detail_ranges": [
+        [
+          3.7,
+          19.55
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "contain",
+      "selection": "草叶数量、弯曲与形态调整；详情同时保留参数操作和 UE5 场景应用。",
+      "home_consumers": [
+        "scene-art-tools"
+      ]
+    },
+    {
+      "project": "ink-materials",
+      "title": "水墨材质库",
+      "batch": "rendering",
+      "preview": [
+        19.8,
+        24.8
+      ],
+      "detail_ranges": [
+        [
+          19.65,
+          25.15
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "contain",
+      "selection": "基础水墨边缘、笔触变化与双面植物材质的节点和效果拆解。"
+    },
+    {
+      "project": "ink-character",
+      "title": "水墨角色与动作",
+      "batch": "rendering",
+      "preview": [
+        31.2,
+        36.2
+      ],
+      "detail_ranges": [
+        [
+          25.25,
+          43.6
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "cover",
+      "selection": "持剑角色转身与动作表现；详情保留多角度、行走和奔跑展示。"
+    },
+    {
+      "project": "ink-world",
+      "title": "水墨山林",
+      "batch": "rendering",
+      "preview": [
+        50.4,
+        55.4
+      ],
+      "detail_ranges": [
+        [
+          44.72,
+          56.3
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "cover",
+      "selection": "山林、建筑与雾气的连贯镜头，保留场景全景和行进视角。"
+    },
+    {
+      "project": "niagara-vfx",
+      "title": "水墨技能特效",
+      "batch": "rendering",
+      "preview": [
+        59,
+        64
+      ],
+      "detail_ranges": [
+        [
+          56.4,
+          71.35
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "cover",
+      "selection": "技能触发、粒子爆发和径向模糊；详情保留连续技能演示。"
+    },
+    {
+      "project": "temple",
+      "title": "神庙花园",
+      "batch": "rendering",
+      "preview": [
+        77.64,
+        82.64
+      ],
+      "detail_ranges": [
+        [
+          71.45,
+          82.64
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "cover",
+      "selection": "神庙、花卉与湖面的场景镜头；详情保留场景搭建和资产制作片段。"
+    },
+    {
+      "project": "temple-lighting",
+      "title": "神庙光照切换",
+      "batch": "rendering",
+      "preview": [
+        82.75,
+        86.65
+      ],
+      "detail_ranges": [
+        [
+          82.7,
+          86.7
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "cover",
+      "selection": "同一视角下的光照切换对照。不足 5 秒的首页预览原速重复，详情保留完整原段。"
+    },
+    {
+      "project": "first-person-ui",
+      "title": "第一人称交互系统",
+      "batch": "interaction",
+      "preview": [
+        89.8,
+        94.8
+      ],
+      "detail_ranges": [
+        [
+          86.82,
+          95.15
+        ],
+        [
+          98.35,
+          107.75
+        ],
+        [
+          121.15,
+          122.5
+        ],
+        [
+          125.6,
+          128.45
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "contain",
+      "selection": "跳跃与镜头反馈；详情拼接移动、射击、瞄准以及手部晃动的实现说明。"
+    },
+    {
+      "project": "target-scanning",
+      "title": "目标扫描与状态反馈",
+      "batch": "interaction",
+      "preview": [
+        107.85,
+        110.95
+      ],
+      "detail_ranges": [
+        [
+          95.25,
+          98.3
+        ],
+        [
+          107.85,
+          110.95
+        ],
+        [
+          122.63,
+          125.5
+        ]
+      ],
+      "poster_time": 0.6,
+      "fit": "contain",
+      "selection": "扫描模式与任务状态变化。首页原速重复补足 5 秒，详情保留两次扫描和代码拆解。"
+    },
+    {
+      "project": "weather-system",
+      "title": "昼夜与天气系统",
+      "batch": "interaction",
+      "preview": [
+        113.7,
+        118.7
+      ],
+      "detail_ranges": [
+        [
+          111.08,
+          121.05
+        ],
+        [
+          132.57,
+          138.88
+        ]
+      ],
+      "poster_time": 2,
+      "fit": "contain",
+      "selection": "天气与材质切换；详情追加时间控制、天气管理和 UI 参数说明。"
+    },
+    {
+      "project": "billboard-shader",
+      "title": "动态广告牌材质",
+      "batch": "rendering",
+      "preview": [
+        128.57,
+        132.5
+      ],
+      "detail_ranges": [
+        [
+          128.57,
+          132.5
+        ]
+      ],
+      "poster_time": 1,
+      "fit": "contain",
+      "selection": "Billboard、LED、失真和 Glitch 节点拆解。首页原速重复到 5 秒，详情保留原视频内容。"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "_说明": "最新作品集 PDF 截图与图表来源。topic 为项目或工具分区；page 从 1 开始，image_index 按嵌入图片顺序；clip 使用 PDF 坐标。",
+  "source": {
+    "name": "作品集202608.pdf",
+    "sha256": "8e371b9a35f2a6826249e360ca3c760c7a4ebbcdc6700a99f86281010f21b953",
+    "public_path": "static/assets/portfolio-202608.pdf"
+  },
+  "items": [
+    {
+      "name": "workflow",
+      "page": 3,
+      "clip": [
+        25,
+        85,
+        935,
+        432
+      ],
+      "caption": "资产规范、LookDev、清理与验收流程",
+      "topic": "resource-cleanup"
+    },
+    {
+      "name": "problems",
+      "page": 2,
+      "clip": [
+        25,
+        65,
+        935,
+        455
+      ],
+      "caption": "原作品集中的资源问题分布",
+      "topic": "resource-cleanup"
+    },
+    {
+      "name": "review",
+      "page": 4,
+      "clip": [
+        20,
+        70,
+        940,
+        465
+      ],
+      "caption": "原作品集中的清理、复用与工时图表",
+      "topic": "resource-cleanup"
+    },
+    {
+      "name": "editor",
+      "page": 7,
+      "image_index": 0,
+      "caption": "Water 地形烘焙工具与地形编辑界面",
+      "topic": "water-landscape-baking"
+    },
+    {
+      "name": "controls",
+      "page": 7,
+      "image_index": 1,
+      "caption": "地形数据捕获与烘焙操作面板",
+      "topic": "water-landscape-baking"
+    },
+    {
+      "name": "output",
+      "page": 7,
+      "image_index": 2,
+      "caption": "Layer Info 资源输出",
+      "topic": "water-landscape-baking"
+    },
+    {
+      "name": "material-preview",
+      "page": 8,
+      "image_index": 1,
+      "caption": "材质实例窗口中的贴图编辑与实时反馈",
+      "topic": "texture-pixel-editor"
+    },
+    {
+      "name": "pixel-controls",
+      "page": 8,
+      "image_index": 0,
+      "caption": "贴图像素颜色与透明度编辑界面",
+      "topic": "texture-pixel-editor"
+    },
+    {
+      "name": "comparison",
+      "page": 9,
+      "image_index": 0,
+      "caption": "材质与贴图烘焙前后的场景对照",
+      "topic": "material-texture-baking"
+    },
+    {
+      "name": "baking-options",
+      "page": 9,
+      "clip": [
+        650,
+        70,
+        940,
+        450
+      ],
+      "caption": "烘焙属性、输出与日志相关设置",
+      "topic": "material-texture-baking"
+    },
+    {
+      "name": "channels",
+      "page": 10,
+      "image_index": 0,
+      "caption": "RGBA 通道组合、反转和输出参数",
+      "topic": "texture-channel-tools"
+    },
+    {
+      "name": "arrays",
+      "page": 10,
+      "image_index": 2,
+      "caption": "纹理数组合成与属性配置",
+      "topic": "texture-channel-tools"
+    },
+    {
+      "name": "batch",
+      "page": 10,
+      "image_index": 1,
+      "caption": "贴图通道批量编辑界面",
+      "topic": "texture-channel-tools"
+    },
+    {
+      "name": "layered-surface",
+      "page": 13,
+      "image_index": 0,
+      "caption": "道具与建筑的多层材质效果",
+      "topic": "scene-material-system"
+    },
+    {
+      "name": "complexity",
+      "page": 13,
+      "image_index": 1,
+      "caption": "材质优化前后的复杂度对照",
+      "topic": "scene-material-system"
+    },
+    {
+      "name": "architecture",
+      "page": 12,
+      "clip": [
+        25,
+        210,
+        935,
+        465
+      ],
+      "caption": "参数化迭代与标准化材质流程",
+      "topic": "scene-material-system"
+    },
+    {
+      "topic": "water-landscape-baking",
+      "name": "overview",
+      "page": 7,
+      "clip": [
+        15,
+        65,
+        945,
+        465
+      ],
+      "caption": "工具界面与操作展示 · 作品集第 7 页"
+    },
+    {
+      "topic": "texture-pixel-editor",
+      "name": "overview",
+      "page": 8,
+      "clip": [
+        15,
+        65,
+        945,
+        465
+      ],
+      "caption": "工具界面与操作展示 · 作品集第 8 页"
+    },
+    {
+      "topic": "material-texture-baking",
+      "name": "overview",
+      "page": 9,
+      "clip": [
+        15,
+        65,
+        945,
+        465
+      ],
+      "caption": "工具界面与操作展示 · 作品集第 9 页"
+    },
+    {
+      "topic": "texture-channel-tools",
+      "name": "overview",
+      "page": 10,
+      "clip": [
+        15,
+        65,
+        945,
+        465
+      ],
+      "caption": "工具界面与操作展示 · 作品集第 10 页"
+    }
+  ]
+}

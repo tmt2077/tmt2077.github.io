@@ -1,12 +1,12 @@
 $header
 <!-- 02 顶部背景：仅在此横幅显示，图片与文字在 site.json → hero。 -->
 $hero
-<!-- 03 作品分类：site.json → categories；红叉栏目已移除。 -->
+<!-- 03 作品分类：site.json → categories。 -->
 $filters
 <main id="main">
   <section class="portfolio-section content-width" aria-labelledby="portfolio-title">
     <div class="section-heading"><div><p class="eyebrow">$eyebrow</p><h2 id="portfolio-title">$portfolio_title</h2></div><p class="filter-status" id="filter-status" role="status" aria-live="polite">精选作品</p></div>
-    <!-- 04 作品封面与介绍：projects.json → cover / home / summary。 -->
+    <!-- 04 作品封面、5 秒视频与介绍：projects.json → cover / home.preview / summary。 -->
     <div class="work-list" id="portfolio">$entries</div>
   </section>
   <!-- 05 关于与联系方式：site.json → home。 -->

@@ -1,6 +1,6 @@
 # 坨媽头 tmt · 渲染 / 技术美术作品集
 
-[访问网站](https://tmt2077.github.io/) · **v1.2.5** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
+[访问网站](https://tmt2077.github.io/) · **v1.3.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
 
 ![网站预览](screenshot_full.png)
 
@@ -12,13 +12,17 @@
 | --- | --- |
 | `contents/site.json` | 导航、顶部背景、分类、关于我、联系、简历下载和页脚 |
 | `contents/projects.json` | 每个作品的标题、封面、排序、简介、技术说明、图片与视频 |
+| `contents/video-clips.json` | 原视频时间段、剪辑批次、首页 5 秒片段与详情完整片段 |
+| `contents/document-media.json` | 最新作品 PDF 的图片、图表页码与工具分区来源 |
 | `contents/notes.json` | 学习笔记文字、缩略图和 PDF |
 | `contents/resume.html` | 简历正文 |
 | `templates/` | 页面结构，已按内容区加中文注释 |
 | `static/css/portfolio.css` | 统一字体、粉色、字号、间距、分隔线、手机与打印样式，按 01–10 分区 |
-| `static/js/portfolio.js` | 手机菜单、连续作品分类、大图、打印，按 01–04 分区 |
+| `static/js/portfolio.js` | 手机菜单、视频预览、连续作品分类、大图、打印，按 01–05 分区 |
 
 JSON 内的 `_说明` 和 `_字段说明` 是编辑提示，不会显示在网页。具体更新与视频接入方法见 [编辑指南](docs/EDITING.md)。
+
+宝塔上传包可用 `python scripts/package_site.py --base-url https://tmt2077.cn --output /path/to/site.zip` 生成，操作方法见 [部署说明](docs/DEPLOYMENT.md)。
 
 详情页左侧为标题、副标题，右侧集中简介、项目说明、工具、制作步骤和文档入口；文字自然撑高顶部，平板和手机改为上下排列。媒体在说明之后按原比例逐项整行展示，视频不并排。底部只保留上一件、全部作品、下一件的切换文字。首页“查看项目”仅文字下方显示横线，箭头无横线。
 
@@ -37,11 +41,26 @@ python -m http.server 3000 --bind 0.0.0.0
 
 ```sh
 python scripts/check_portfolio.py
+python scripts/check_video_previews.py
 ```
 
 原有作品图来自仓库已有的 `portfolio.pdf`，保留原比例详情及 PDF 链接。需要重新导出时，在具备 PyMuPDF 与 Pillow 的环境中运行 `python scripts/export_media.py`。
 
-## AI 与视频占位
+## 作品视频
+
+首页展示 11 张普通作品卡片，其中 8 张使用 5 秒静音循环预览。视频成功播放后显示，加载中、失败或自动播放受限时保留静态封面。离屏、后台、减少动态和省流量设置会暂停或避免自动加载。详情页展示原视频中对应的完整相关片段。
+
+最新 PDF 的资源清理、场景材质系统与四类编辑器工具已整理到首页。四类编辑器工具和交互草地合并为“场景美术工具集”，首页封面以五条局部竖图并排，详情按五个分区展示视频或截图，内容映射见 [来源说明](docs/CONTENT_SOURCES.md)。
+
+视频按 `static/assets/videos/tools/`（程序化工具）、`rendering/`（渲染与材质）、`interaction/`（交互系统）分类，每个作品单独保存 `preview.mp4`、`detail.mp4`、`poster.webp`。源视频在 `source/`，剪辑时间与替换方法见 [视频清单](docs/VIDEO_CLIPS.md)。
+
+```sh
+python scripts/export_videos.py --source /path/to/2025作品集.mp4 --batch tools
+```
+
+批次可选 `tools`、`rendering`、`interaction`，省略 `--batch` 则处理全部。已移出首页或合并的独立作品由 `home.hidden` 标记，旧详情地址和资料保留。
+
+## AI 占位
 
 三张 AI 生成图仅用于“AI全生产流程”的封面与详情，均已标注占位状态。普通作品列表、顶部人物区和其他项目不使用这些图片。[素材与替换说明](docs/AI_PLACEHOLDERS.md)
 

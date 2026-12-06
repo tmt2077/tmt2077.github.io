@@ -12,12 +12,14 @@
 | 首页四个分类 | `contents/site.json` → `categories` |
 | 关于我、联系方式文字 | `contents/site.json` → `home` |
 | 作品标题、封面、简介、图像、视频 | `contents/projects.json` → `projects` 中的对应项目 |
+| 视频剪辑时间、分类与批次 | `contents/video-clips.json`，对应 [视频清单](VIDEO_CLIPS.md) |
+| 最新 PDF 的截图与图表来源 | `contents/document-media.json`，对应 [来源说明](CONTENT_SOURCES.md) |
 | 简历正文 | `contents/resume.html` |
 | 最新简历 PDF 下载路径 | `contents/site.json` → `resume` |
 | 学习笔记的文字、小图、PDF | `contents/notes.json` |
 | 页面结构 | `templates/`，已按区域加中文注释 |
 | 字体、粉色、间距、字号 | `static/css/portfolio.css`，按 01–10 分区 |
-| 菜单、分类、大图、打印 | `static/js/portfolio.js`，按 01–04 分区 |
+| 菜单、视频预览、分类、大图、打印 | `static/js/portfolio.js`，按 01–05 分区 |
 
 JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释，不会显示到网站。请保留 JSON 的双引号与逗号，不添加 `//` 注释。
 
@@ -27,15 +29,43 @@ JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释�
 2. 修改 `title`、`subtitle`、`summary`、`focus`、`tools` 和 `steps`。
 3. 替换 `cover` 为首页封面路径。首页图片比例与焦点在 `home.aspect`、`home.position` 中设置；详情图保留原比例。
 4. 在 `media` 中增删图片与视频，数组顺序就是展示顺序。
-5. `home.order` 控制连续排列顺序，普通作品不分批、不分页。`home.category_only: true` 代表仅在对应分类中显示；AI 占位项目保留此设置。
+5. 首页先排有 `home.preview` 的作品，再排静态作品；同组内由 `home.order` 控制顺序，分类和详情导航保持一致。`home.category_only: true` 代表仅在对应分类中显示；AI 占位项目保留此设置。
+6. `home.hidden: true` 从首页、分类、相邻作品导航移除该作品，保留原资料与旧详情网址。恢复展示时设为 `false` 或移除该字段。
 
 首页使用左图右文、左文右图交错排列。标题在图片旁边，文字层级为主标题、副标题、短介绍、项目入口；不显示序号和分类标签。卡片介绍使用紫粉色、中等字重标题与轻字重正文，其他正文保留深色。要调整卡片间距与横线，修改 CSS 第 04 区的 `.work-entry`；封面最高 300px，避免卡片过高。“查看项目”的横线由 `.entry-link .link-label` 的底边框绘制，箭头不加线。
+
+## 首页 5 秒视频与详情完整片段
+
+视频分为 `tools`（程序化工具）、`rendering`（渲染与材质）、`interaction`（交互系统）三批。每个作品都有自己的文件夹，内含 `preview.mp4`、`detail.mp4`、`poster.webp`；原始素材在 `static/assets/videos/source/`。首页与详情使用独立文件，替换时不会相互影响。
+
+```json
+"preview": {
+  "src": "static/assets/videos/rendering/ink-world/preview.mp4",
+  "duration": 5,
+  "fit": "cover"
+}
+```
+
+这段配置位于作品的 `home` 对象中。`fit: contain` 完整保留参数界面与字幕，`cover` 填满卡片，适合场景与角色镜头。`cover` 字段仍是静态封面，视频加载中、失败或不能自动播放时显示该封面。不配置 `home.preview` 即仅显示图片。
+
+首页预览固定 5 秒、无音轨，进入视口后加载并静音循环。离屏、分类移除或切换到后台会暂停；减少动态、省流量或无 JavaScript 时使用静态封面。详情视频位于 `media` 数组第一项，保留原音轨、播放、拖动与全屏控制，不截成 5 秒。
+
+原片时间段与选择依据在 `contents/video-clips.json`，完整文件对应关系见 [VIDEO_CLIPS.md](VIDEO_CLIPS.md)。修改时间段后运行：
+
+```sh
+python scripts/export_videos.py --source /path/to/2025作品集.mp4 --batch rendering
+python scripts/build_portfolio.py
+```
+
+导出依赖本机 FFmpeg / ffprobe。短于 5 秒的首页演示原速重复补足，详情保留原长度；输出为 H.264 / yuv420p / faststart MP4。直接替换文件时，请保持相同路径，并确保首页 MP4 长度为 5 秒。
 
 ## 作品详情页结构
 
 电脑端左侧主标题、副标题，右侧集中简介、项目说明、工具、制作步骤和文档入口；平板和手机依次上下排列。右侧文字不设固定高度，不截断内容；长文自然撑高顶部，主图跟随其后。段落间距在 CSS 第 05 区的 `.project-description`、`.project-steps`、`.project-sources` 调整。
 
 标题文案对应 `title`、`subtitle`、`summary`；项目说明对应 `focus`、`tools`、`steps`、`source`、`extra`。结构在 `templates/project.html`，顶部只显示一份说明。下面所有媒体按 `media` 数组顺序连续展示，每项独占整行并保持原始比例。
+
+“场景美术工具集”使用 `media_sections` 定义分区标题、简介与顺序，`media[].section` 指定每个视频或截图的归属。当前为交互草地、Water 地形烘焙、材质实例贴图编辑、贴图合并与材质烘焙、通道与纹理数组五区。首页 `home.collage` 将五张原截图裁成竖向窄图，从左到右并排，保持卡片原尺寸；`position` 控制裁切焦点。`home.summary` 为首页短介绍，不显示工具名称列表；详情顶部逐项功能说明在 `steps` 中。上传新的工具演示后，将对应分区的图片媒体改为 `type: video` 并填写 `src`、`poster` 与尺寸即可；首页 5 秒预览仍由 `home.preview` 独立配置。
 
 底部只显示“上一件作品 / 全部作品 / 下一件作品”，不显示相邻作品名称、图片或“继续浏览”推荐区。相邻链接按 `projects` 数组顺序循环生成。
 
@@ -113,6 +143,7 @@ python -m http.server 3000 --bind 0.0.0.0
 
 ```sh
 python scripts/check_portfolio.py
+python scripts/check_video_previews.py
 ```
 
 每轮完成后同步 `VERSION`、`CHANGELOG.md` 和 README 的版本，再重新生成 HTML。提交标题采用 `v版本号：本次改动概述`；提交正文写改动与验证结果。生成后的 HTML 也需要一起提交，GitHub Pages 才会显示新内容。

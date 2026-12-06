@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get('PORTFOLIO_URL', 'http://127.0.0.1:3000').rstrip('/')
 CHROMIUM = os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
 PROJECTS = json.loads((ROOT / 'contents/projects.json').read_text())['projects']
+ACTIVE_PROJECTS = sorted([p for p in PROJECTS if not p['home'].get('hidden')], key=lambda p: (not bool(p['home'].get('preview')), p['home']['order']))
+NORMAL_PROJECTS = [p for p in ACTIVE_PROJECTS if not p['home'].get('category_only')]
+HIDDEN_IDS = {p['id'] for p in PROJECTS if p['home'].get('hidden')}
 SITE = json.loads((ROOT / 'contents/site.json').read_text())
 PAGES = [ROOT / name for name in ['index.html', 'cv-contact.html', 'contact.html', 'notes.html']]
 PAGES += sorted((ROOT / 'projects').glob('*.html'))
@@ -25,7 +28,7 @@ class Links(HTMLParser):
         self.references = []
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        for key in ['src', 'href', 'poster']:
+        for key in ['src', 'href', 'poster', 'data-preview-src']:
             if values.get(key):
                 self.references.append(values[key])
         if tag == 'img':
@@ -64,7 +67,15 @@ with sync_playwright() as runtime:
         page.evaluate('Promise.all(Array.from(document.images).filter(i=>i.src).map(i=>i.decode()))')
 
     load()
-    expect(page.locator('.work-entry')).to_have_count(10)
+    expect(page.locator('.work-entry')).to_have_count(len(NORMAL_PROJECTS))
+    assert page.locator('.work-entry').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)') == [p['id'] for p in NORMAL_PROJECTS]
+    assert not set(page.locator('.work-entry').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)')) & HIDDEN_IDS
+    collage = page.locator('.entry-media--collage')
+    expect(collage.locator('img')).to_have_count(5)
+    boxes = [item.bounding_box() for item in collage.locator('img').all()]
+    assert all(boxes[i]['x'] < boxes[i+1]['x'] for i in range(4))
+    assert max(box['y'] for box in boxes) - min(box['y'] for box in boxes) < 1
+    assert collage.bounding_box()['height'] <= 301
     assert not page.locator('#portfolio img[src*="placeholders"]').count()
     assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
     for selector in ['body', '.site-header', '.category-bar', '.hero--home']:
@@ -103,20 +114,20 @@ with sync_playwright() as runtime:
     assert page.locator('body').evaluate('(e)=>getComputedStyle(e).color') != 'rgb(127, 23, 105)'
     page.locator('.work-entry').last.scroll_into_view_if_needed()
     expect(page.locator('.work-entry').last).to_be_visible()
-    print('PASS: 连续十项作品、无展开按钮、分隔线、卡片字体层级与透明人物 75% 饱和度。', flush=True)
+    print(f'PASS: 连续 {len(NORMAL_PROJECTS)} 项作品、无展开按钮、分隔线、卡片字体层级与透明人物 75% 饱和度。', flush=True)
 
     page.locator('[data-filter="ai"]').click()
     expect(page.locator('.work-entry')).to_have_count(1)
     expect(page.locator('.work-entry')).to_have_attribute('data-project', 'ai-workflow')
     expect(page.locator('.placeholder-badge')).to_contain_text('待替换')
     page.locator('[data-filter="procedural"]').click()
-    expect(page.locator('.work-entry')).to_have_count(2)
+    expect(page.locator('.work-entry')).to_have_count(sum('procedural' in p['categories'] for p in PROJECTS if not p['home'].get('hidden')))
     page.go_back(wait_until='networkidle')
     expect(page.locator('.work-entry')).to_have_attribute('data-project', 'ai-workflow')
     page.reload(wait_until='networkidle')
     expect(page.locator('.work-entry')).to_have_count(1)
     page.locator('[data-filter="environment"]').click()
-    expect(page.locator('.work-entry')).to_have_count(4)
+    expect(page.locator('.work-entry')).to_have_count(sum('environment' in p['categories'] for p in PROJECTS if not p['home'].get('hidden')))
     print('PASS: AI 独立分类、其他分类、地址刷新和浏览器返回。', flush=True)
 
     for width in [360, 390, 600, 768, 1024, 1440, 2048]:
@@ -155,8 +166,10 @@ with sync_playwright() as runtime:
         media_box = page.locator('.project-media').bounding_box()
         assert media_box['y'] >= intro_box['y'] + intro_box['height'] + 40, project['id']
         expect(page.locator('.related, .related-grid')).to_have_count(0)
-        expect(page.locator('.project-pagination a')).to_have_text(['← 上一件作品', '全部作品', '下一件作品 →'])
+        expected_navigation = ['全部作品'] if project['home'].get('hidden') else ['← 上一件作品', '全部作品', '下一件作品 →']
+        expect(page.locator('.project-pagination a')).to_have_text(expected_navigation)
         expect(page.locator('.project-pagination span, .project-pagination img')).to_have_count(0)
+        assert not any(page.locator(f'.project-pagination a[href="{project_id}.html"]').count() for project_id in HIDDEN_IDS)
         figures = page.locator('.project-figure')
         for figure in figures.all():
             box = figure.bounding_box()
@@ -164,25 +177,33 @@ with sync_playwright() as runtime:
             assert abs(box['width'] - parent_box['width']) < 1, project['id']
         image_count = sum(item['type'] == 'image' for item in project['media'])
         expect(page.locator('[data-lightbox]')).to_have_count(image_count)
-        picture = page.locator('[data-lightbox]').first
-        picture.click()
-        expect(page.locator('.lightbox')).to_be_visible()
-        if image_count > 1:
-            page.keyboard.press('ArrowRight')
-            expect(page.locator('.lightbox-count')).to_have_text(f'2 / {image_count}')
-        page.keyboard.press('Escape')
-        expect(page.locator('.lightbox')).not_to_be_visible()
-        expect(picture).to_be_focused()
-        page.wait_for_function('!document.body.classList.contains("has-lightbox")')
+        if image_count:
+            picture = page.locator('[data-lightbox]').first
+            picture.click()
+            expect(page.locator('.lightbox')).to_be_visible()
+            if image_count > 1:
+                page.keyboard.press('ArrowRight')
+                expect(page.locator('.lightbox-count')).to_have_text(f'2 / {image_count}')
+            page.keyboard.press('Escape')
+            expect(page.locator('.lightbox')).not_to_be_visible()
+            expect(picture).to_be_focused()
+            page.wait_for_function('!document.body.classList.contains("has-lightbox")')
+        video_count = sum(item['type'] == 'video' and bool(item.get('src')) and not item.get('placeholder') for item in project['media'])
+        expect(page.locator('.project-media video')).to_have_count(video_count)
+        for video in page.locator('.project-media video').all():
+            expect(video).to_have_attribute('controls', '')
+        if project.get('media_sections'):
+            expect(page.locator('.project-media-section > h2')).to_have_text([section['title'] for section in project['media_sections']])
     load('projects/ai-workflow.html')
     expect(page.locator('.project-status')).to_contain_text('不代表实际项目成果')
     expect(page.locator('.video-placeholder')).to_contain_text('演示视频待添加')
     assert not page.locator('video').count(), '无实际视频文件时不创建虚假播放器'
     page.locator('.project-pagination a[rel="next"]').click()
-    page.wait_for_url('**/projects/ink-world.html')
+    first_project = ACTIVE_PROJECTS[0]
+    page.wait_for_url(f'**/projects/{first_project["id"]}.html')
     page.locator('.project-pagination a[rel="prev"]').click()
     page.wait_for_url('**/projects/ai-workflow.html')
-    print('PASS: 11 项目页标题简介分栏、媒体整行、简化导航实际切换、大图键盘操作、AI 与视频占位标注。', flush=True)
+    print(f'PASS: {len(PROJECTS)} 项目页说明、完整视频、媒体整行、导航切换、大图和 AI 占位。', flush=True)
 
     for route in ['cv-contact.html', 'contact.html', 'notes.html', 'projects/ai-workflow.html', 'projects/ink-world.html']:
         page.set_viewport_size({'width': 390, 'height': 844})
@@ -208,7 +229,7 @@ with sync_playwright() as runtime:
     no_js = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
     fallback = no_js.new_page()
     fallback.goto(BASE, wait_until='networkidle')
-    expect(fallback.locator('.work-entry:visible')).to_have_count(10)
+    expect(fallback.locator('.work-entry:visible')).to_have_count(len(NORMAL_PROJECTS))
     expect(fallback.locator('.more-projects, .load-more')).to_have_count(0)
     expect(fallback.locator('[data-filter="ai"]')).to_have_attribute('href', 'projects/ai-workflow.html')
     no_js.close()

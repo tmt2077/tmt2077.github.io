@@ -2,7 +2,7 @@
   "_说明": "作品集唯一内容源；每个项目生成 projects/id.html。更多字段、替换视频方法见 docs/EDITING.md。",
   "_字段说明": {
     "categories": "栏目 id，仅 environment / procedural / ai；空数组表示只在全部作品中出现。",
-    "home.order": "首页连续排列顺序，数字越小越靠前。",
+    "home.order": "首页先排有 preview 的作品，再排静态作品；同组内数字越小越靠前。",
     "home.aspect": "仅控制首页封面裁切比例，不改变详情图原比例。",
     "cover": "首页封面，可替换为自己的 WebP/JPG/PNG。",
     "media": "详情页图片与视频，按数组顺序显示；type 为 image 或 video。",
@@ -11,9 +11,370 @@
     "media.source": "既有 PDF 图像的导出来源；新上传作品可以省略。",
     "steps": "技术说明，格式为 [小标题, 正文]；可直接增删。",
     "source": "项目原始文档或简历链接。",
-    "home.category_only": "true 仅在对应分类显示；AI 占位项目保留此设置。"
+    "home.category_only": "true 仅在对应分类显示；AI 占位项目保留此设置。",
+    "home.preview": "首页视频预览：src 指向固定 5 秒 MP4，duration 为 5，fit 为 contain / cover；不配置时仅显示静态封面。",
+    "media.source_clip": "对应 contents/video-clips.json 中的 project，查找详情剪辑时间。",
+    "extra_video_source": "完整原作品视频入口，独立于既有 PDF source / extra。",
+    "home.hidden": "true 从首页、分类、相邻作品导航排除；原资料和详情网址保留。",
+    "home.image_fit": "静态封面 contain 保留完整工具界面，cover 填满卡片。",
+    "media_sections": "工具集详情分区；每项 id/title/summary 决定分区标题，media[].section 指定归属。",
+    "media.section": "工具集媒体的分区 id，可在同一分区放视频和图像，按数组顺序展示。",
+    "home.summary": "可单独设置首页简介；未填写时沿用项目 summary。",
+    "home.collage": "首页图片合集，五条局部竖图从左到右并排；每项包含 src、width、height、alt、position。"
   },
   "projects": [
+    {
+      "id": "resource-cleanup",
+      "title": "资源清理与资产规范",
+      "subtitle": "Asset Cleanup & Standards",
+      "category": "procedural",
+      "label": "资产流程",
+      "categories": [
+        "procedural"
+      ],
+      "tools": [
+        "Unreal Engine",
+        "资产审查",
+        "LookDev",
+        "CPD"
+      ],
+      "summary": "围绕命名、贴图规格、无效引用与母材质冗余，建立资产扫描、清理和验收流程，配套规范与工具落地。",
+      "focus": "资产规范 · 引用清理 · 材质归并 · 提交校验",
+      "steps": [
+        [
+          "资产扫描与规范",
+          "整理资产目录、命名、资源大小与使用范围；导出资产数据，和美术确认规范与 LookDev 标准。"
+        ],
+        [
+          "清理与材质整合",
+          "核对清理列表，整合母材质功能模块与冗余实例，并通过 CPD 调整参数，统一不同材质的纹理规则。"
+        ],
+        [
+          "验收与交付",
+          "设置正式资产的验收和提交拦截规则；批量迁移时核对引用关系，控制资源丢失带来的影响。"
+        ]
+      ],
+      "cover": "static/assets/works/202608/resource-cleanup/workflow.webp",
+      "home": {
+        "aspect": "16 / 9",
+        "position": "center",
+        "image_fit": "contain",
+        "order": 1
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/resource-cleanup/workflow.webp",
+          "width": 1800,
+          "height": 686,
+          "caption": "资产规范、LookDev、清理与验收流程",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 3
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/resource-cleanup/problems.webp",
+          "width": 1800,
+          "height": 771,
+          "caption": "原作品集中的资源问题分布",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 2
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/resource-cleanup/review.webp",
+          "width": 1800,
+          "height": 773,
+          "caption": "原作品集中的清理、复用与工时图表",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 4
+          }
+        }
+      ],
+      "source": {
+        "href": "static/assets/portfolio-202608.pdf",
+        "label": "查看最新作品集 · PDF",
+        "note": "作品集202608 · 第 2–4 页。"
+      }
+    },
+    {
+      "id": "scene-material-system",
+      "title": "场景材质系统",
+      "subtitle": "Scene Material System",
+      "category": "rendering",
+      "label": "材质系统",
+      "categories": [
+        "environment"
+      ],
+      "tools": [
+        "Unreal Engine",
+        "Material Editor",
+        "CPD",
+        "纹理数组",
+        "HLOD"
+      ],
+      "summary": "以主材质、材质实例和 CPD 构建场景材质系统，结合多层混合、纹理数组与分组策略，兼顾效果迭代和性能约束。",
+      "focus": "模块化材质 · 多层混合 · 参数化迭代 · 性能控制",
+      "steps": [
+        [
+          "三层材质架构",
+          "使用主材质、材质实例和 CPD 复用逻辑；结合材质层、参数集合与 VT 选择，减少空引用和冗余贴图。"
+        ],
+        [
+          "多层混合与动态表现",
+          "保留 Mask 逻辑，加入法线增强边缘、Crack 层和纹理数组；用多层噪声驱动顶点动画，展示旗帜与纸张等形变。"
+        ],
+        [
+          "复杂度与资源分组",
+          "控制复杂功能的使用范围、Shader Pass 和冗余计算；通过 TextureGroup 分组与 HLOD 替换策略组织场景资源。"
+        ]
+      ],
+      "cover": "static/assets/works/202608/scene-material-system/layered-surface.webp",
+      "home": {
+        "aspect": "16 / 9",
+        "position": "center",
+        "order": 2
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/scene-material-system/layered-surface.webp",
+          "width": 996,
+          "height": 927,
+          "caption": "道具与建筑的多层材质效果",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 13
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/scene-material-system/complexity.webp",
+          "width": 1737,
+          "height": 1153,
+          "caption": "材质优化前后的复杂度对照",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 13
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/scene-material-system/architecture.webp",
+          "width": 1800,
+          "height": 504,
+          "caption": "参数化迭代与标准化材质流程",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 12
+          }
+        }
+      ],
+      "source": {
+        "href": "static/assets/portfolio-202608.pdf",
+        "label": "查看最新作品集 · PDF",
+        "note": "作品集202608 · 第 12–13 页。"
+      }
+    },
+    {
+      "id": "scene-art-tools",
+      "title": "场景美术工具集",
+      "subtitle": "Environment Art Toolset",
+      "category": "procedural",
+      "label": "编辑器工具",
+      "categories": [
+        "procedural"
+      ],
+      "tools": [
+        "Unreal Engine",
+        "Houdini HDA",
+        "Landscape",
+        "材质烘焙",
+        "纹理数组"
+      ],
+      "summary": "包含交互草地生成、Water 地形烘焙、材质实例贴图编辑、贴图合并与材质烘焙、通道与纹理数组五项工具。",
+      "focus": "草地生成 · 地形烘焙 · 贴图编辑 · 材质烘焙 · 通道与数组",
+      "steps": [
+        [
+          "交互草地生成工具",
+          "Houdini HDA 参数化生成草叶与草丛，并展示 UE5 场景中的应用。"
+        ],
+        [
+          "Water 地形烘焙工具",
+          "捕获 Water 对地形的修改，导出 Layer Info，并批量写回原生地形层数据。"
+        ],
+        [
+          "材质实例贴图编辑工具",
+          "在材质实例窗口读取并编辑指定像素区域的颜色与透明度，实时查看反馈。"
+        ],
+        [
+          "贴图合并与材质烘焙",
+          "扩展 UE 原生烘焙流程，支持命名、属性选择、Displacement、ORMD 合并与静态网格材质批量转换。"
+        ],
+        [
+          "贴图通道与纹理数组工具",
+          "自定义 RGBA 属性、输出尺寸与通道反转，支持批量属性切换及纹理数组生成。"
+        ]
+      ],
+      "cover": "static/assets/works/202608/water-landscape-baking/editor.webp",
+      "home": {
+        "aspect": "16 / 9",
+        "position": "center",
+        "image_fit": "contain",
+        "order": 3,
+        "summary": "面向场景美术的资产制作与编辑器工具，集中展示操作界面和实际工作流。",
+        "collage": [
+          {
+            "src": "static/assets/videos/tools/interactive-grass/poster.webp",
+            "width": 960,
+            "height": 540,
+            "alt": "交互草地工具操作截图",
+            "position": "35% center"
+          },
+          {
+            "src": "static/assets/works/202608/water-landscape-baking/editor.webp",
+            "width": 1728,
+            "height": 1080,
+            "alt": "Water 地形烘焙工具操作截图",
+            "position": "45% center"
+          },
+          {
+            "src": "static/assets/works/202608/texture-pixel-editor/material-preview.webp",
+            "width": 1800,
+            "height": 965,
+            "alt": "材质实例贴图编辑工具操作截图",
+            "position": "52% center"
+          },
+          {
+            "src": "static/assets/works/202608/material-texture-baking/comparison.webp",
+            "width": 1295,
+            "height": 1027,
+            "alt": "贴图合并与材质烘焙工具操作截图",
+            "position": "35% center"
+          },
+          {
+            "src": "static/assets/works/202608/texture-channel-tools/channels.webp",
+            "width": 989,
+            "height": 916,
+            "alt": "通道与纹理数组工具操作截图",
+            "position": "left center"
+          }
+        ]
+      },
+      "media_sections": [
+        {
+          "id": "interactive-grass",
+          "title": "交互草地生成工具",
+          "summary": "Houdini HDA 参数化生成草叶与草丛，并展示 UE5 场景中的应用。"
+        },
+        {
+          "id": "water-landscape-baking",
+          "title": "Water 地形烘焙工具",
+          "summary": "捕获 Water 对地形的修改，导出 Layer Info，并批量写回原生地形层数据。"
+        },
+        {
+          "id": "texture-pixel-editor",
+          "title": "材质实例贴图编辑工具",
+          "summary": "在材质实例窗口读取并编辑指定像素区域的颜色与透明度，实时查看反馈。"
+        },
+        {
+          "id": "material-texture-baking",
+          "title": "贴图合并与材质烘焙",
+          "summary": "扩展 UE 原生烘焙流程，支持命名、属性选择、Displacement、ORMD 合并与静态网格材质批量转换。"
+        },
+        {
+          "id": "texture-channel-tools",
+          "title": "贴图通道与纹理数组工具",
+          "summary": "自定义 RGBA 属性、输出尺寸与通道反转，支持批量属性切换及纹理数组生成。"
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/tools/interactive-grass/detail.mp4",
+          "poster": "static/assets/videos/tools/interactive-grass/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "交互草地生成工具 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "interactive-grass",
+          "section": "interactive-grass"
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/water-landscape-baking/overview.webp",
+          "width": 1800,
+          "height": 774,
+          "caption": "工具界面与操作展示 · 作品集第 7 页",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 7
+          },
+          "section": "water-landscape-baking"
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/texture-pixel-editor/overview.webp",
+          "width": 1800,
+          "height": 774,
+          "caption": "工具界面与操作展示 · 作品集第 8 页",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 8
+          },
+          "section": "texture-pixel-editor"
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/material-texture-baking/overview.webp",
+          "width": 1800,
+          "height": 774,
+          "caption": "工具界面与操作展示 · 作品集第 9 页",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 9
+          },
+          "section": "material-texture-baking"
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/202608/texture-channel-tools/overview.webp",
+          "width": 1800,
+          "height": 774,
+          "caption": "工具界面与操作展示 · 作品集第 10 页",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio-202608.pdf",
+            "page": 10
+          },
+          "section": "texture-channel-tools"
+        }
+      ],
+      "source": {
+        "href": "static/assets/portfolio-202608.pdf",
+        "label": "查看最新作品集 · PDF",
+        "note": "作品集202608 · 第 6–10 页。"
+      },
+      "extra_video_source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看草地演示原视频"
+      }
+    },
     {
       "id": "ink-world",
       "title": "水墨山林",
@@ -46,12 +407,29 @@
         "environment"
       ],
       "home": {
-        "order": 1,
+        "order": 4,
         "aspect": "4 / 3",
-        "position": "center"
+        "position": "center",
+        "preview": {
+          "src": "static/assets/videos/rendering/ink-world/preview.mp4",
+          "duration": 5,
+          "fit": "cover",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        }
       },
       "cover": "static/assets/works/ink-world-thumb.webp",
       "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/rendering/ink-world/detail.mp4",
+          "poster": "static/assets/videos/rendering/ink-world/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "水墨山林 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "ink-world"
+        },
         {
           "type": "image",
           "src": "static/assets/works/ink-world.webp",
@@ -96,6 +474,121 @@
         "href": "static/assets/portfolio.pdf#page=4",
         "label": "查看作品集原文",
         "note": "作品集第 4–12 页"
+      },
+      "extra_video_source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频"
+      }
+    },
+    {
+      "id": "houdini-terrain",
+      "title": "程序化地形生成",
+      "subtitle": "Procedural Terrain Generation",
+      "category": "procedural",
+      "label": "程序化工具",
+      "categories": [
+        "procedural"
+      ],
+      "tools": [
+        "Houdini",
+        "程序化地形"
+      ],
+      "summary": "通过程序化节点调整山体起伏，在视口中预览地形形态的连续变化。",
+      "focus": "山体起伏 · 形态迭代 · 视口预览",
+      "steps": [
+        [
+          "地形形态",
+          "视频展示了山体从较平缓到明显起伏的形态变化，保留完整的视口过程。"
+        ],
+        [
+          "快速预览",
+          "在同一视口中观察轮廓、表面和整体起伏，便于比较不同形态。"
+        ]
+      ],
+      "home": {
+        "aspect": "16 / 9",
+        "position": "center",
+        "order": 5,
+        "preview": {
+          "src": "static/assets/videos/tools/houdini-terrain/preview.mp4",
+          "duration": 5,
+          "fit": "contain",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        }
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/tools/houdini-terrain/detail.mp4",
+          "poster": "static/assets/videos/tools/houdini-terrain/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "程序化地形生成 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "houdini-terrain"
+        }
+      ],
+      "cover": "static/assets/videos/tools/houdini-terrain/poster.webp",
+      "source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频",
+        "note": "2025作品集 · 相关片段的原片时间见视频剪辑清单。"
+      }
+    },
+    {
+      "id": "ink-character",
+      "title": "水墨角色与动作",
+      "subtitle": "Ink Character & Motion",
+      "category": "rendering",
+      "label": "角色表现",
+      "categories": [],
+      "tools": [
+        "Unreal Engine 5",
+        "角色材质",
+        "动作展示"
+      ],
+      "summary": "在 UE5 中展示水墨角色的持剑姿态、转身、行走与奔跑，观察材质在动态下的表现。",
+      "focus": "角色水墨化 · 多角度观察 · 行走与奔跑",
+      "steps": [
+        [
+          "多角度展示",
+          "从角色侧面、正面与背面观察服装、持剑姿态和水墨化表面。"
+        ],
+        [
+          "动态表现",
+          "保留行走与奔跑片段，展示角色轮廓和材质随动作产生的变化。"
+        ]
+      ],
+      "home": {
+        "aspect": "16 / 9",
+        "position": "center",
+        "order": 6,
+        "preview": {
+          "src": "static/assets/videos/rendering/ink-character/preview.mp4",
+          "duration": 5,
+          "fit": "cover",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        }
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/rendering/ink-character/detail.mp4",
+          "poster": "static/assets/videos/rendering/ink-character/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "水墨角色与动作 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "ink-character"
+        }
+      ],
+      "cover": "static/assets/videos/rendering/ink-character/poster.webp",
+      "source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频",
+        "note": "2025作品集 · 相关片段的原片时间见视频剪辑清单。"
       }
     },
     {
@@ -125,12 +618,29 @@
         "environment"
       ],
       "home": {
-        "order": 5,
+        "order": 7,
         "aspect": "4 / 3",
-        "position": "center"
+        "position": "center",
+        "preview": {
+          "src": "static/assets/videos/rendering/temple/preview.mp4",
+          "duration": 5,
+          "fit": "cover",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        }
       },
       "cover": "static/assets/works/temple-wide-thumb.webp",
       "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/rendering/temple/detail.mp4",
+          "poster": "static/assets/videos/rendering/temple/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "神庙花园 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "temple"
+        },
         {
           "type": "image",
           "src": "static/assets/works/temple-wide.webp",
@@ -175,158 +685,66 @@
         "href": "static/assets/portfolio.pdf#page=2",
         "label": "查看作品集原文",
         "note": "作品集第 2 页"
+      },
+      "extra_video_source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频"
       }
     },
     {
-      "id": "lake-water",
-      "title": "湖面水体材质",
-      "subtitle": "Water Material Study",
-      "category": "shaders",
-      "label": "材质研究",
+      "id": "temple-lighting",
+      "title": "神庙光照切换",
+      "subtitle": "Temple Lighting Transition",
+      "category": "rendering",
+      "label": "光照表现",
+      "categories": [
+        "environment"
+      ],
       "tools": [
         "Unreal Engine 5",
-        "Material Editor"
+        "实时光照"
       ],
-      "summary": "湖面材质效果展示，附水体模块的学习记录：法线、焦散、泡沫与距离场交互。",
-      "focus": "水面法线 · 焦散 · 边缘泡沫",
-      "extra": {
-        "title": "水材质模块功能记录",
-        "href": "static/assets/learningwatermat.pdf"
-      },
+      "summary": "在相同视角下对照场景光照，观察船只、湖面与植被的明暗关系变化。",
+      "focus": "光照切换 · 明暗对照 · 场景氛围",
       "steps": [
         [
-          "湖面表现",
-          "作品集中的湖面效果展示。完整图像保留原始比例，便于查看水面颜色、透明感与表面细节。"
+          "固定视角对照",
+          "视频在相同场景与机位下展示光照变化，便于观察照明对画面的影响。"
         ],
         [
-          "水体模块学习记录",
-          "另附水材质学习文档，记录远近法线混合、水深计算、焦散 UV 扰动、距离场泡沫和菲涅尔边缘色等模块。"
+          "观察材质响应",
+          "对照船只、石阶、湖面与花叶在不同光照下的明暗和色彩表现。"
         ]
       ],
-      "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
-      "categories": [],
       "home": {
-        "order": 3,
-        "aspect": "4 / 3",
-        "position": "center"
+        "aspect": "16 / 9",
+        "position": "center",
+        "order": 8,
+        "preview": {
+          "src": "static/assets/videos/rendering/temple-lighting/preview.mp4",
+          "duration": 5,
+          "fit": "cover",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        }
       },
-      "cover": "static/assets/works/lake-water-thumb.webp",
       "media": [
         {
-          "type": "image",
-          "src": "static/assets/works/lake-water.webp",
-          "width": 1265,
-          "height": 581,
-          "caption": "湖面水材质效果",
+          "type": "video",
+          "src": "static/assets/videos/rendering/temple-lighting/detail.mp4",
+          "poster": "static/assets/videos/rendering/temple-lighting/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "神庙光照切换 · 原视频相关片段",
           "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 3,
-            "xref": 38
-          }
+          "placeholder": false,
+          "source_clip": "temple-lighting"
         }
       ],
+      "cover": "static/assets/videos/rendering/temple-lighting/poster.webp",
       "source": {
-        "href": "static/assets/portfolio.pdf#page=3",
-        "label": "查看作品集原文",
-        "note": "作品集第 3 页"
-      }
-    },
-    {
-      "id": "interactive-grass",
-      "title": "交互草地生成工具",
-      "subtitle": "Procedural Grass HDA",
-      "category": "procedural",
-      "label": "程序化工具",
-      "tools": [
-        "Houdini",
-        "HDA",
-        "Unreal Engine 5"
-      ],
-      "summary": "将草叶形状、草丛面积与数量暴露为参数，用 HDA 生成可受角色和风力影响的草地。",
-      "focus": "HDA 参数化 · 草地生成 · 角色交互",
-      "steps": [
-        [
-          "参数化草丛",
-          "在 Houdini 中制作单簇草丛，再扩展数量。将叶片形状、草丛面积和数量等设置暴露为参数。"
-        ],
-        [
-          "连接引擎工作流",
-          "通过 HDA 在 Houdini 或 UE5 界面修改参数，减少反复手工调整草丛的操作。"
-        ],
-        [
-          "交互与风力",
-          "草丛随人物产生交互反应，并受到风力影响。原始文档包含参数面板与节点设置。"
-        ]
-      ],
-      "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
-      "categories": [
-        "procedural"
-      ],
-      "home": {
-        "order": 2,
-        "aspect": "1 / 1",
-        "position": "center"
-      },
-      "cover": "static/assets/works/grass-scene-thumb.webp",
-      "media": [
-        {
-          "type": "image",
-          "src": "static/assets/works/grass-scene.webp",
-          "width": 1267,
-          "height": 699,
-          "caption": "草地在场景中的整体表现",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 13,
-            "xref": 94
-          }
-        },
-        {
-          "type": "image",
-          "src": "static/assets/works/grass-tool.webp",
-          "width": 1273,
-          "height": 540,
-          "caption": "草丛生成与参数面板",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 13,
-            "xref": 95
-          }
-        },
-        {
-          "type": "image",
-          "src": "static/assets/works/grass-nodes.webp",
-          "width": 833,
-          "height": 499,
-          "caption": "Houdini 节点网络",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 13,
-            "xref": 96
-          }
-        },
-        {
-          "type": "image",
-          "src": "static/assets/works/grass-interaction.webp",
-          "width": 1265,
-          "height": 594,
-          "caption": "人物交互相关的参数配置",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 15,
-            "xref": 105
-          }
-        }
-      ],
-      "source": {
-        "href": "static/assets/portfolio.pdf#page=13",
-        "label": "查看作品集原文",
-        "note": "作品集第 13–15 页"
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频",
+        "note": "2025作品集 · 相关片段的原片时间见视频剪辑清单。"
       }
     },
     {
@@ -361,12 +779,29 @@
         "environment"
       ],
       "home": {
-        "order": 6,
+        "order": 9,
         "aspect": "4 / 3",
-        "position": "center"
+        "position": "center",
+        "preview": {
+          "src": "static/assets/videos/interaction/weather-system/preview.mp4",
+          "duration": 5,
+          "fit": "contain",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        }
       },
       "cover": "static/assets/works/weather-landscape-thumb.webp",
       "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/interaction/weather-system/detail.mp4",
+          "poster": "static/assets/videos/interaction/weather-system/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "昼夜与天气系统 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "weather-system"
+        },
         {
           "type": "image",
           "src": "static/assets/works/weather-landscape.webp",
@@ -424,6 +859,390 @@
         "href": "static/assets/portfolio.pdf#page=27",
         "label": "查看作品集原文",
         "note": "作品集第 27–33 页"
+      },
+      "extra_video_source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频"
+      }
+    },
+    {
+      "id": "target-scanning",
+      "title": "目标扫描与状态反馈",
+      "subtitle": "Target Scanning & State Feedback",
+      "category": "interaction",
+      "label": "扫描交互",
+      "categories": [],
+      "tools": [
+        "Unity URP",
+        "C#",
+        "Post Processing"
+      ],
+      "summary": "用扫描后处理、目标轮廓和信息面板连接场景目标与任务状态，展示模式切换及反馈。",
+      "focus": "扫描模式 · 轮廓标记 · 任务状态",
+      "steps": [
+        [
+          "切换扫描模式",
+          "按 Tab 切换扫描系统，使用全局后处理改变场景显示，并用外轮廓标记目标人物。"
+        ],
+        [
+          "信息与任务反馈",
+          "扫描面板展示人物信息，任务图标随交互状态改变；详情包含两段演示与代码说明。"
+        ]
+      ],
+      "home": {
+        "aspect": "16 / 9",
+        "position": "center",
+        "order": 10,
+        "preview": {
+          "src": "static/assets/videos/interaction/target-scanning/preview.mp4",
+          "duration": 5,
+          "fit": "contain",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        }
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/interaction/target-scanning/detail.mp4",
+          "poster": "static/assets/videos/interaction/target-scanning/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "目标扫描与状态反馈 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "target-scanning"
+        }
+      ],
+      "cover": "static/assets/videos/interaction/target-scanning/poster.webp",
+      "source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频",
+        "note": "2025作品集 · 相关片段的原片时间见视频剪辑清单。"
+      }
+    },
+    {
+      "id": "niagara-vfx",
+      "title": "水墨技能特效",
+      "subtitle": "Niagara & Post Processing",
+      "category": "vfx",
+      "label": "实时特效",
+      "tools": [
+        "Unreal Engine 5",
+        "Niagara",
+        "Post Process"
+      ],
+      "summary": "通过 Niagara 粒子与屏幕后处理配合，让按键触发的技能具备更完整的视觉反馈。",
+      "focus": "粒子系统 · 屏幕后处理 · 触发时序",
+      "steps": [
+        [
+          "组合粒子与后处理",
+          "由按键触发 Niagara 粒子，结合屏幕后处理增强技能氛围。"
+        ],
+        [
+          "安排视觉时序",
+          "通过按键触发与两组后处理之间的时间差配合粒子表现；使用晕映构建暗角，用模糊折射材质扰动屏幕。"
+        ]
+      ],
+      "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
+      "categories": [],
+      "home": {
+        "order": 11,
+        "aspect": "4 / 3",
+        "position": "center",
+        "preview": {
+          "src": "static/assets/videos/rendering/niagara-vfx/preview.mp4",
+          "duration": 5,
+          "fit": "cover",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        }
+      },
+      "cover": "static/assets/works/niagara-effect-thumb.webp",
+      "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/rendering/niagara-vfx/detail.mp4",
+          "poster": "static/assets/videos/rendering/niagara-vfx/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "水墨技能特效 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "niagara-vfx"
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/niagara-effect.webp",
+          "width": 578,
+          "height": 481,
+          "caption": "技能粒子与场景结合的效果",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 10,
+            "xref": 77
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/niagara-distortion.webp",
+          "width": 511,
+          "height": 360,
+          "caption": "技能触发时的屏幕后处理",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 10,
+            "xref": 78
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/niagara-burst.webp",
+          "width": 530,
+          "height": 458,
+          "caption": "技能爆发效果",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 10,
+            "xref": 79
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/niagara-graph.webp",
+          "width": 1267,
+          "height": 789,
+          "caption": "技能效果相关的材质节点",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 10,
+            "xref": 75
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/post-process-graph.webp",
+          "width": 1268,
+          "height": 577,
+          "caption": "屏幕后处理时序与设置",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 11,
+            "xref": 82
+          }
+        }
+      ],
+      "source": {
+        "href": "static/assets/portfolio.pdf#page=10",
+        "label": "查看作品集原文",
+        "note": "作品集第 10–11 页"
+      },
+      "extra_video_source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频"
+      }
+    },
+    {
+      "_说明": "本项目是按 2026 年 12 月简历中 AIGC 接入、技术预研与成本对比方向搭建的展示占位。替换素材后再修改状态和说明；不要把占位图标记为真实项目成果。",
+      "id": "ai-workflow",
+      "title": "AI 全生产流程",
+      "subtitle": "AIGC Asset Production Workflow",
+      "label": "AIGC 流程预研",
+      "category": "ai",
+      "categories": [
+        "ai"
+      ],
+      "tools": [
+        "AIGC 资产流程",
+        "技术方案预研",
+        "成本对比"
+      ],
+      "summary": "探索 AIGC 资产从美术制作流程接入的提效路径，围绕资产方案、材质表现与流程评估整理展示。",
+      "focus": "资产接入 · 流程预研 · 方案与成本对比",
+      "home": {
+        "order": 12,
+        "aspect": "4 / 3",
+        "position": "center",
+        "category_only": true
+      },
+      "cover": "static/assets/placeholders/ai-concept.webp",
+      "status": "AI 生成占位 · 待替换真实项目素材",
+      "status_note": "本页图片为展示结构用的 AI 生成占位图，不代表实际项目成果。后续替换为工作流截图、实际资产、引擎录屏和成本对比记录。",
+      "steps": [
+        [
+          "资产概念与流程接入",
+          "待补充：实际资产需求、AIGC 接入环节、输入输出规范及本人负责的工作。"
+        ],
+        [
+          "材质方案与引擎验证",
+          "待补充：生成资产的筛选修正、材质处理、引擎接入与视觉一致性验证。"
+        ],
+        [
+          "方案评估与成本对比",
+          "待补充：对比条件、人工耗时、产出质量、失败案例与最终结论；此处不预填性能或效率数据。"
+        ]
+      ],
+      "source": {
+        "href": "static/assets/resume-202612.pdf",
+        "label": "查看 2026 年 12 月简历",
+        "note": "选题依据：简历中 AIGC 资产接入、方案预研与成本对比职责。"
+      },
+      "media": [
+        {
+          "_说明": "替换本路径为你的真实效果图，并同步修改 caption、status。",
+          "type": "image",
+          "src": "static/assets/placeholders/ai-concept.webp",
+          "width": 1672,
+          "height": 941,
+          "layout": "full",
+          "caption": "AI 生成占位：资产概念与流程接入；待替换真实项目图。",
+          "placeholder": true
+        },
+        {
+          "type": "image",
+          "src": "static/assets/placeholders/ai-material.webp",
+          "width": 1672,
+          "height": 941,
+          "layout": "full",
+          "caption": "AI 生成占位：材质方案示意；待替换实际材质与引擎截图。",
+          "placeholder": true
+        },
+        {
+          "type": "image",
+          "src": "static/assets/placeholders/ai-review.webp",
+          "width": 1672,
+          "height": 941,
+          "layout": "full",
+          "caption": "AI 生成占位：方案对比示意；待替换真实评估材料。",
+          "placeholder": true
+        },
+        {
+          "_说明": "视频接入：将 src 改为 static/assets/videos/你的文件.mp4，并将 placeholder 设为 false。海报可继续保留或替换。",
+          "type": "video",
+          "src": "",
+          "poster": "static/assets/placeholders/ai-review.webp",
+          "width": 1920,
+          "height": 1080,
+          "layout": "full",
+          "caption": "视频演示待添加：建议展示从资产输入到引擎验证的完整流程。",
+          "placeholder": true
+        }
+      ]
+    },
+    {
+      "id": "city-night",
+      "title": "城市夜景",
+      "subtitle": "Procedural City Skyline",
+      "category": "procedural",
+      "label": "程序化场景",
+      "tools": [
+        "Blender",
+        "Procedural Modeling"
+      ],
+      "summary": "在 Blender 中程序化生成城市建筑，结合灯光快速搭建城市远景。",
+      "focus": "建筑生成 · 城市远景 · 灯光氛围",
+      "steps": [
+        [
+          "程序化建筑",
+          "使用 Blender 程序化生成城市建筑，快速建立远景所需的建筑体量与分布。"
+        ],
+        [
+          "夜景氛围",
+          "结合灯光搭建城市夜景，通过建筑剪影与冷色调组织远景层次。"
+        ]
+      ],
+      "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
+      "categories": [
+        "environment",
+        "procedural"
+      ],
+      "home": {
+        "order": 13,
+        "aspect": "4 / 3",
+        "position": "center",
+        "hidden": true,
+        "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
+      },
+      "cover": "static/assets/works/city-night-thumb.webp",
+      "media": [
+        {
+          "type": "image",
+          "src": "static/assets/works/city-night.webp",
+          "width": 1032,
+          "height": 571,
+          "caption": "程序化城市夜景远景",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 3,
+            "xref": 39
+          }
+        }
+      ],
+      "source": {
+        "href": "static/assets/portfolio.pdf#page=3",
+        "label": "查看作品集原文",
+        "note": "作品集第 3 页"
+      }
+    },
+    {
+      "id": "lake-water",
+      "title": "湖面水体材质",
+      "subtitle": "Water Material Study",
+      "category": "shaders",
+      "label": "材质研究",
+      "tools": [
+        "Unreal Engine 5",
+        "Material Editor"
+      ],
+      "summary": "湖面材质效果展示，附水体模块的学习记录：法线、焦散、泡沫与距离场交互。",
+      "focus": "水面法线 · 焦散 · 边缘泡沫",
+      "extra": {
+        "title": "水材质模块功能记录",
+        "href": "static/assets/learningwatermat.pdf"
+      },
+      "steps": [
+        [
+          "湖面表现",
+          "作品集中的湖面效果展示。完整图像保留原始比例，便于查看水面颜色、透明感与表面细节。"
+        ],
+        [
+          "水体模块学习记录",
+          "另附水材质学习文档，记录远近法线混合、水深计算、焦散 UV 扰动、距离场泡沫和菲涅尔边缘色等模块。"
+        ]
+      ],
+      "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
+      "categories": [],
+      "home": {
+        "order": 14,
+        "aspect": "4 / 3",
+        "position": "center",
+        "hidden": true,
+        "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
+      },
+      "cover": "static/assets/works/lake-water-thumb.webp",
+      "media": [
+        {
+          "type": "image",
+          "src": "static/assets/works/lake-water.webp",
+          "width": 1265,
+          "height": 581,
+          "caption": "湖面水材质效果",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 3,
+            "xref": 38
+          }
+        }
+      ],
+      "source": {
+        "href": "static/assets/portfolio.pdf#page=3",
+        "label": "查看作品集原文",
+        "note": "作品集第 3 页"
       }
     },
     {
@@ -456,9 +1275,11 @@
       "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
       "categories": [],
       "home": {
-        "order": 7,
+        "order": 15,
         "aspect": "4 / 3",
-        "position": "center"
+        "position": "center",
+        "hidden": true,
+        "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
       },
       "cover": "static/assets/works/shader-fire-thumb.webp",
       "media": [
@@ -535,60 +1356,6 @@
       }
     },
     {
-      "id": "city-night",
-      "title": "城市夜景",
-      "subtitle": "Procedural City Skyline",
-      "category": "procedural",
-      "label": "程序化场景",
-      "tools": [
-        "Blender",
-        "Procedural Modeling"
-      ],
-      "summary": "在 Blender 中程序化生成城市建筑，结合灯光快速搭建城市远景。",
-      "focus": "建筑生成 · 城市远景 · 灯光氛围",
-      "steps": [
-        [
-          "程序化建筑",
-          "使用 Blender 程序化生成城市建筑，快速建立远景所需的建筑体量与分布。"
-        ],
-        [
-          "夜景氛围",
-          "结合灯光搭建城市夜景，通过建筑剪影与冷色调组织远景层次。"
-        ]
-      ],
-      "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
-      "categories": [
-        "environment",
-        "procedural"
-      ],
-      "home": {
-        "order": 8,
-        "aspect": "4 / 3",
-        "position": "center"
-      },
-      "cover": "static/assets/works/city-night-thumb.webp",
-      "media": [
-        {
-          "type": "image",
-          "src": "static/assets/works/city-night.webp",
-          "width": 1032,
-          "height": 571,
-          "caption": "程序化城市夜景远景",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 3,
-            "xref": 39
-          }
-        }
-      ],
-      "source": {
-        "href": "static/assets/portfolio.pdf#page=3",
-        "label": "查看作品集原文",
-        "note": "作品集第 3 页"
-      }
-    },
-    {
       "id": "ink-materials",
       "title": "水墨材质库",
       "subtitle": "Ink Wash Material Library",
@@ -617,12 +1384,31 @@
       "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
       "categories": [],
       "home": {
-        "order": 9,
+        "order": 16,
         "aspect": "4 / 3",
-        "position": "center"
+        "position": "center",
+        "preview": {
+          "src": "static/assets/videos/rendering/ink-materials/preview.mp4",
+          "duration": 5,
+          "fit": "contain",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        },
+        "hidden": true,
+        "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
       },
       "cover": "static/assets/works/ink-material-thumb.webp",
       "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/rendering/ink-materials/detail.mp4",
+          "poster": "static/assets/videos/rendering/ink-materials/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "水墨材质库 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "ink-materials"
+        },
         {
           "type": "image",
           "src": "static/assets/works/ink-material.webp",
@@ -706,110 +1492,10 @@
         "href": "static/assets/portfolio.pdf#page=5",
         "label": "查看作品集原文",
         "note": "作品集第 5–8 页"
-      }
-    },
-    {
-      "id": "niagara-vfx",
-      "title": "水墨技能特效",
-      "subtitle": "Niagara & Post Processing",
-      "category": "vfx",
-      "label": "实时特效",
-      "tools": [
-        "Unreal Engine 5",
-        "Niagara",
-        "Post Process"
-      ],
-      "summary": "通过 Niagara 粒子与屏幕后处理配合，让按键触发的技能具备更完整的视觉反馈。",
-      "focus": "粒子系统 · 屏幕后处理 · 触发时序",
-      "steps": [
-        [
-          "组合粒子与后处理",
-          "由按键触发 Niagara 粒子，结合屏幕后处理增强技能氛围。"
-        ],
-        [
-          "安排视觉时序",
-          "通过按键触发与两组后处理之间的时间差配合粒子表现；使用晕映构建暗角，用模糊折射材质扰动屏幕。"
-        ]
-      ],
-      "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
-      "categories": [],
-      "home": {
-        "order": 10,
-        "aspect": "4 / 3",
-        "position": "center"
       },
-      "cover": "static/assets/works/niagara-effect-thumb.webp",
-      "media": [
-        {
-          "type": "image",
-          "src": "static/assets/works/niagara-effect.webp",
-          "width": 578,
-          "height": 481,
-          "caption": "技能粒子与场景结合的效果",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 10,
-            "xref": 77
-          }
-        },
-        {
-          "type": "image",
-          "src": "static/assets/works/niagara-distortion.webp",
-          "width": 511,
-          "height": 360,
-          "caption": "技能触发时的屏幕后处理",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 10,
-            "xref": 78
-          }
-        },
-        {
-          "type": "image",
-          "src": "static/assets/works/niagara-burst.webp",
-          "width": 530,
-          "height": 458,
-          "caption": "技能爆发效果",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 10,
-            "xref": 79
-          }
-        },
-        {
-          "type": "image",
-          "src": "static/assets/works/niagara-graph.webp",
-          "width": 1267,
-          "height": 789,
-          "caption": "技能效果相关的材质节点",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 10,
-            "xref": 75
-          }
-        },
-        {
-          "type": "image",
-          "src": "static/assets/works/post-process-graph.webp",
-          "width": 1268,
-          "height": 577,
-          "caption": "屏幕后处理时序与设置",
-          "layout": "full",
-          "source": {
-            "pdf": "static/assets/portfolio.pdf",
-            "page": 11,
-            "xref": 82
-          }
-        }
-      ],
-      "source": {
-        "href": "static/assets/portfolio.pdf#page=10",
-        "label": "查看作品集原文",
-        "note": "作品集第 10–11 页"
+      "extra_video_source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频"
       }
     },
     {
@@ -842,12 +1528,31 @@
       "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
       "categories": [],
       "home": {
-        "order": 11,
+        "order": 17,
         "aspect": "4 / 3",
-        "position": "center"
+        "position": "center",
+        "preview": {
+          "src": "static/assets/videos/interaction/first-person-ui/preview.mp4",
+          "duration": 5,
+          "fit": "contain",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        },
+        "hidden": true,
+        "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
       },
       "cover": "static/assets/works/first-person-thumb.webp",
       "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/interaction/first-person-ui/detail.mp4",
+          "poster": "static/assets/videos/interaction/first-person-ui/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "第一人称交互系统 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "first-person-ui"
+        },
         {
           "type": "image",
           "src": "static/assets/works/first-person.webp",
@@ -879,94 +1584,187 @@
         "href": "static/assets/portfolio.pdf#page=19",
         "label": "查看作品集原文",
         "note": "作品集第 19–23 页"
+      },
+      "extra_video_source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频"
       }
     },
     {
-      "_说明": "本项目是按 2026 年 12 月简历中 AIGC 接入、技术预研与成本对比方向搭建的展示占位。替换素材后再修改状态和说明；不要把占位图标记为真实项目成果。",
-      "id": "ai-workflow",
-      "title": "AI 全生产流程",
-      "subtitle": "AIGC Asset Production Workflow",
-      "label": "AIGC 流程预研",
-      "category": "ai",
-      "categories": [
-        "ai"
-      ],
+      "id": "billboard-shader",
+      "title": "动态广告牌材质",
+      "subtitle": "Billboard, LED & Glitch",
+      "category": "rendering",
+      "label": "材质拆解",
+      "categories": [],
       "tools": [
-        "AIGC 资产流程",
-        "技术方案预研",
-        "成本对比"
+        "Unity",
+        "Shader Graph",
+        "Billboard"
       ],
-      "summary": "探索 AIGC 资产从美术制作流程接入的提效路径，围绕资产方案、材质表现与流程评估整理展示。",
-      "focus": "资产接入 · 流程预研 · 方案与成本对比",
-      "home": {
-        "order": 4,
-        "aspect": "4 / 3",
-        "position": "center",
-        "category_only": true
-      },
-      "cover": "static/assets/placeholders/ai-concept.webp",
-      "status": "AI 生成占位 · 待替换真实项目素材",
-      "status_note": "本页图片为展示结构用的 AI 生成占位图，不代表实际项目成果。后续替换为工作流截图、实际资产、引擎录屏和成本对比记录。",
+      "summary": "拆解广告牌材质中的 Billboard、LED 闪烁、背景失真与文字 Glitch 效果。",
+      "focus": "Billboard · LED 闪烁 · 失真与 Glitch",
       "steps": [
         [
-          "资产概念与流程接入",
-          "待补充：实际资产需求、AIGC 接入环节、输入输出规范及本人负责的工作。"
+          "广告牌材质",
+          "原视频展示 Billboard 广告牌的材质节点及对应效果分类。"
         ],
         [
-          "材质方案与引擎验证",
-          "待补充：生成资产的筛选修正、材质处理、引擎接入与视觉一致性验证。"
-        ],
-        [
-          "方案评估与成本对比",
-          "待补充：对比条件、人工耗时、产出质量、失败案例与最终结论；此处不预填性能或效率数据。"
+          "效果模块",
+          "结合 LED、失真和 Glitch 节点拆解，说明背景与文字的动态表现。"
         ]
       ],
-      "source": {
-        "href": "static/assets/resume-202612.pdf",
-        "label": "查看 2026 年 12 月简历",
-        "note": "选题依据：简历中 AIGC 资产接入、方案预研与成本对比职责。"
+      "home": {
+        "aspect": "16 / 9",
+        "position": "center",
+        "order": 18,
+        "preview": {
+          "src": "static/assets/videos/rendering/billboard-shader/preview.mp4",
+          "duration": 5,
+          "fit": "contain",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        },
+        "hidden": true
       },
       "media": [
         {
-          "_说明": "替换本路径为你的真实效果图，并同步修改 caption、status。",
-          "type": "image",
-          "src": "static/assets/placeholders/ai-concept.webp",
-          "width": 1672,
-          "height": 941,
-          "layout": "full",
-          "caption": "AI 生成占位：资产概念与流程接入；待替换真实项目图。",
-          "placeholder": true
-        },
-        {
-          "type": "image",
-          "src": "static/assets/placeholders/ai-material.webp",
-          "width": 1672,
-          "height": 941,
-          "layout": "full",
-          "caption": "AI 生成占位：材质方案示意；待替换实际材质与引擎截图。",
-          "placeholder": true
-        },
-        {
-          "type": "image",
-          "src": "static/assets/placeholders/ai-review.webp",
-          "width": 1672,
-          "height": 941,
-          "layout": "full",
-          "caption": "AI 生成占位：方案对比示意；待替换真实评估材料。",
-          "placeholder": true
-        },
-        {
-          "_说明": "视频接入：将 src 改为 static/assets/videos/你的文件.mp4，并将 placeholder 设为 false。海报可继续保留或替换。",
           "type": "video",
-          "src": "",
-          "poster": "static/assets/placeholders/ai-review.webp",
-          "width": 1920,
-          "height": 1080,
+          "src": "static/assets/videos/rendering/billboard-shader/detail.mp4",
+          "poster": "static/assets/videos/rendering/billboard-shader/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "动态广告牌材质 · 原视频相关片段",
           "layout": "full",
-          "caption": "视频演示待添加：建议展示从资产输入到引擎验证的完整流程。",
-          "placeholder": true
+          "placeholder": false,
+          "source_clip": "billboard-shader"
         }
-      ]
+      ],
+      "cover": "static/assets/videos/rendering/billboard-shader/poster.webp",
+      "source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频",
+        "note": "2025作品集 · 相关片段的原片时间见视频剪辑清单。"
+      }
+    },
+    {
+      "id": "interactive-grass",
+      "title": "交互草地生成工具",
+      "subtitle": "Procedural Grass HDA",
+      "category": "procedural",
+      "label": "程序化工具",
+      "tools": [
+        "Houdini",
+        "HDA",
+        "Unreal Engine 5"
+      ],
+      "summary": "将草叶形状、草丛面积与数量暴露为参数，用 HDA 生成可受角色和风力影响的草地。",
+      "focus": "HDA 参数化 · 草地生成 · 角色交互",
+      "steps": [
+        [
+          "参数化草丛",
+          "在 Houdini 中制作单簇草丛，再扩展数量。将叶片形状、草丛面积和数量等设置暴露为参数。"
+        ],
+        [
+          "连接引擎工作流",
+          "通过 HDA 在 Houdini 或 UE5 界面修改参数，减少反复手工调整草丛的操作。"
+        ],
+        [
+          "交互与风力",
+          "草丛随人物产生交互反应，并受到风力影响。原始文档包含参数面板与节点设置。"
+        ]
+      ],
+      "_说明": "修改本项即可更新对应作品；id 是永久网址，已发布后建议保留。categories 仅填写保留的栏目 id。",
+      "categories": [
+        "procedural"
+      ],
+      "home": {
+        "order": 19,
+        "aspect": "1 / 1",
+        "position": "center",
+        "preview": {
+          "src": "static/assets/videos/tools/interactive-grass/preview.mp4",
+          "duration": 5,
+          "fit": "contain",
+          "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
+        },
+        "hidden": true,
+        "_说明": "已合并到 scene-art-tools，不再独立展示。原详情与素材保留。"
+      },
+      "cover": "static/assets/works/grass-scene-thumb.webp",
+      "media": [
+        {
+          "type": "video",
+          "src": "static/assets/videos/tools/interactive-grass/detail.mp4",
+          "poster": "static/assets/videos/tools/interactive-grass/poster.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": "交互草地生成工具 · 原视频相关片段",
+          "layout": "full",
+          "placeholder": false,
+          "source_clip": "interactive-grass"
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/grass-scene.webp",
+          "width": 1267,
+          "height": 699,
+          "caption": "草地在场景中的整体表现",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 13,
+            "xref": 94
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/grass-tool.webp",
+          "width": 1273,
+          "height": 540,
+          "caption": "草丛生成与参数面板",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 13,
+            "xref": 95
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/grass-nodes.webp",
+          "width": 833,
+          "height": 499,
+          "caption": "Houdini 节点网络",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 13,
+            "xref": 96
+          }
+        },
+        {
+          "type": "image",
+          "src": "static/assets/works/grass-interaction.webp",
+          "width": 1265,
+          "height": 594,
+          "caption": "人物交互相关的参数配置",
+          "layout": "full",
+          "source": {
+            "pdf": "static/assets/portfolio.pdf",
+            "page": 15,
+            "xref": 105
+          }
+        }
+      ],
+      "source": {
+        "href": "static/assets/portfolio.pdf#page=13",
+        "label": "查看作品集原文",
+        "note": "作品集第 13–15 页"
+      },
+      "extra_video_source": {
+        "href": "static/assets/videos/source/portfolio-2025.mp4",
+        "label": "查看完整作品视频"
+      }
     }
   ]
 }

@@ -81,14 +81,32 @@ def write(path, title, content, prefix='', description=None):
 def home_entry(project):
     info = project['home']
     badge = '<span class="placeholder-badge">AI 占位 · 待替换</span>' if project.get('status') else ''
-    cover = f'<a class="entry-media" href="projects/{esc(project["id"])}.html" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])}" aria-label="查看{esc(project["title"])}"><img src="{asset(project["cover"])}" width="1200" height="900" alt="{esc(project["title"])}" loading="lazy" decoding="async">{badge}</a>'
+    # 静态封面始终保留在视频下方；视频成功播放后再显示，失败或无 JS 时仍可浏览。
+    preview = info.get('preview')
+    video = ''
+    if preview:
+        fit = preview.get('fit', 'contain')
+        if fit not in ('contain', 'cover'):
+            raise ValueError(f'无效的预览 fit: {project["id"]}')
+        video = f'<video class="entry-video" data-preview-src="{asset(preview["src"])}" data-duration="{esc(preview["duration"])}" style="--preview-fit:{fit}" width="960" height="540" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>'
+    image_fit = info.get('image_fit', 'cover')
+    if image_fit not in ('contain', 'cover'):
+        raise ValueError(f'无效的封面 image_fit: {project["id"]}')
+    media_class = 'entry-media'
+    visual = f'<img src="{asset(project["cover"])}" width="1200" height="900" alt="{esc(project["title"])}" loading="lazy" decoding="async">{video}'
+    if info.get('collage'):
+        media_class += ' entry-media--collage'
+        visual = ''.join(f'<img class="entry-collage-image" src="{asset(item["src"])}" width="{int(item["width"])}" height="{int(item["height"])}" alt="{esc(item["alt"])}" style="object-position:{esc(item.get("position", "center"))}" loading="lazy" decoding="async">' for item in info['collage'])
+    cover = f'<a class="{media_class}" href="projects/{esc(project["id"])}.html" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])};--cover-fit:{image_fit}" aria-label="查看{esc(project["title"])}">{visual}{badge}</a>'
     # 首页文字层级：标题 → 副标题 → 简短介绍；技术细目留在详情页。
-    copy = f'<div class="entry-copy"><h3><a href="projects/{esc(project["id"])}.html">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p><p class="entry-summary">{esc(project["summary"])}</p><a class="text-link entry-link arrow-link" href="projects/{esc(project["id"])}.html">{arrow_text("查看项目")}</a></div>'
+    summary = f'<p class="entry-summary">{esc(info.get("summary", project["summary"]))}</p>'
+    copy = f'<div class="entry-copy"><h3><a href="projects/{esc(project["id"])}.html">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p>{summary}<a class="text-link entry-link arrow-link" href="projects/{esc(project["id"])}.html">{arrow_text("查看项目")}</a></div>'
     cats = ' '.join(project['categories'])
     return f'<article class="work-entry" data-categories="{esc(cats)}" data-category-only="{str(info.get("category_only", False)).lower()}" data-project="{esc(project["id"])}">{cover}{copy}</article>'
 
 
-ordered = sorted(PROJECTS, key=lambda p: p['home']['order'])
+# 有 5 秒预览的作品优先，同组内再按 home.order 排列；分类与详情导航复用该顺序。
+ordered = [p for p in sorted(PROJECTS, key=lambda p: (not bool(p['home'].get('preview')), p['home']['order'])) if not p['home'].get('hidden')]
 entries = ''.join(home_entry(p) for p in ordered if not p['home'].get('category_only'))
 entries += '<div hidden id="category-storage">' + ''.join(home_entry(p) for p in ordered if p['home'].get('category_only')) + '</div>'
 copy = SITE['home']
@@ -118,8 +136,22 @@ def render_media(item, first=False):
     return f'<figure class="project-figure {layout}{placeholder}">{body}<figcaption>{caption}</figcaption></figure>'
 
 
+def project_media(project):
+    """工具集按分区排列视频或截图；普通项目继续按 media 数组排列。"""
+    sections = project.get('media_sections')
+    if not sections:
+        return ''.join(render_media(item, first=n == 0) for n, item in enumerate(project['media']))
+    rendered = []
+    for section in sections:
+        items = [item for item in project['media'] if item.get('section') == section['id']]
+        figures = ''.join(render_media(item) for item in items)
+        rendered.append(f'<section class="project-media-section" id="{esc(section["id"])}"><h2>{esc(section["title"])}</h2><p>{esc(section["summary"])}</p><div class="media-grid">{figures}</div></section>')
+    return ''.join(rendered)
+
+
 LIGHTBOX = '''<dialog class="lightbox" aria-label="作品图片大图浏览"><button type="button" class="lightbox-close" autofocus aria-label="关闭大图">×</button><button type="button" class="lightbox-prev" aria-label="上一张图片">‹</button><figure><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-next" aria-label="下一张图片">›</button><p class="lightbox-count" aria-live="polite"></p></dialog>'''
-for i, project in enumerate(PROJECTS):
+BROWSABLE = ordered
+for project in PROJECTS:
     tools = ''.join(f'<li>{esc(tool)}</li>' for tool in project['tools'])
     steps = ''.join(f'<section><h3>{esc(title)}</h3><p>{esc(body)}</p></section>' for title, body in project['steps'])
     source = project['source']
@@ -127,13 +159,20 @@ for i, project in enumerate(PROJECTS):
     if project.get('extra'):
         extra = project['extra']
         source_link += f'<a class="text-link arrow-link" href="{asset(extra["href"], "../")}" target="_blank" rel="noopener">{arrow_text(extra["title"])}</a>'
+    if project.get('extra_video_source'):
+        original = project['extra_video_source']
+        source_link += f'<a class="text-link arrow-link" href="{asset(original["href"], "../")}" target="_blank" rel="noopener">{arrow_text(original["label"])}</a>'
     status = f'<aside class="project-status"><strong>{esc(project["status"])}</strong><p>{esc(project["status_note"])}</p></aside>' if project.get('status') else ''
-    previous = PROJECTS[(i - 1) % len(PROJECTS)]
-    following = PROJECTS[(i + 1) % len(PROJECTS)]
     # 底部只显示切换文字，不显示相邻作品名称或推荐封面。
-    pagination = f'<a href="{previous["id"]}.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="{following["id"]}.html" rel="next">下一件作品 →</a>'
+    if project['home'].get('hidden'):
+        pagination = '<a href="../index.html">全部作品</a>'
+    else:
+        current = BROWSABLE.index(project)
+        previous = BROWSABLE[(current - 1) % len(BROWSABLE)]
+        following = BROWSABLE[(current + 1) % len(BROWSABLE)]
+        pagination = f'<a href="{previous["id"]}.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="{following["id"]}.html" rel="next">下一件作品 →</a>'
     # 项目说明集中在顶部，全部媒体在其下连续展示，第一项图片优先加载。
-    media = ''.join(render_media(item, first=n == 0) for n, item in enumerate(project['media']))
+    media = project_media(project)
     content = template('project.html', header=header('../'), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), tools=tools, status=status, focus=esc(project['focus']), source=source_link, steps=steps, media=media, pagination=pagination, lightbox=LIGHTBOX, footer=footer())
     write(f'projects/{project["id"]}.html', f'{project["title"]} · {SITE["name"]}', content, '../', project['summary'])
 
