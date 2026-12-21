@@ -3,19 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="探索 AIGC 资产从美术制作流程接入的提效路径，围绕资产方案、材质表现与流程评估整理展示。">
+  <meta name="description" content="砂岩悬崖从 400 万面减至 5 万面。拖动分隔线，对比轮廓和岩层细节。">
   <meta name="author" content="谭雯文">
-  <meta name="version" content="1.6.0">
+  <meta name="version" content="1.7.0">
   <meta name="theme-color" content="#7f1769">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AI 全生产流程 · 坨媽头">
-  <meta property="og:description" content="探索 AIGC 资产从美术制作流程接入的提效路径，围绕资产方案、材质表现与流程评估整理展示。">
-  <meta property="og:image" content="https://tmt2077.github.io/static/assets/works/temple-wide.webp">
+  <meta property="og:title" content="岩石减面与烘焙 · 坨媽头">
+  <meta property="og:description" content="砂岩悬崖从 400 万面减至 5 万面。拖动分隔线，对比轮廓和岩层细节。">
+  <meta property="og:image" content="https://tmt2077.github.io/static/assets/works/rock/cliff/ground-50k.webp">
   <link rel="canonical" href="https://tmt2077.github.io/projects/ai-workflow.html">
   <link rel="icon" href="../static/assets/favicon.ico">
   <link rel="stylesheet" href="../static/css/portfolio.css">
   <script src="../static/js/portfolio.js" defer></script>
-  <title>AI 全生产流程 · 坨媽头</title>
+  <link rel="stylesheet" href="../static/css/comparison.css">
+  <script src="../static/js/comparison.js" defer></script>
+  <title>岩石减面与烘焙 · 坨媽头</title>
 </head>
 <body>
 <!-- 自动生成页面：内容请改 contents/；本模板只负责公共外壳。 -->
@@ -30,16 +32,82 @@
 <main class="project-page content-width" id="main">
   <!-- 06 左侧标题；右侧集中简介、项目说明、工具、制作步骤和文档。文字自然撑高顶部。 -->
   <header class="project-heading">
-    <div class="project-title"><h1>AI 全生产流程</h1><p class="project-subtitle">AIGC Asset Production Workflow</p></div>
+    <div class="project-title"><h1>岩石减面与烘焙</h1><p class="project-subtitle">Rock Mesh Reduction &amp; AO Baking</p></div>
     <div class="project-intro">
-      <p class="project-summary">探索 AIGC 资产从美术制作流程接入的提效路径，围绕资产方案、材质表现与流程评估整理展示。</p>
+      <p class="project-summary">砂岩悬崖从 400 万面减至 5 万面。拖动分隔线，对比轮廓和岩层细节。</p>
       <!-- 07 右侧项目说明：focus / tools / steps / source / extra 均来自 projects.json。 -->
-      <section class="project-description" aria-label="项目说明"><h2>项目说明</h2><p class="project-focus">资产接入 · 流程预研 · 方案与成本对比</p><ul class="tool-list"><li>AIGC 资产流程</li><li>技术方案预研</li><li>成本对比</li></ul><div class="project-steps"><section><h3>资产概念与流程接入</h3><p>待补充：实际资产需求、AIGC 接入环节、输入输出规范及本人负责的工作。</p></section><section><h3>材质方案与引擎验证</h3><p>待补充：生成资产的筛选修正、材质处理、引擎接入与视觉一致性验证。</p></section><section><h3>方案评估与成本对比</h3><p>待补充：对比条件、人工耗时、产出质量、失败案例与最终结论；此处不预填性能或效率数据。</p></section></div><div class="project-sources"><a class="text-link arrow-link" href="../static/assets/resume-202612.pdf" target="_blank" rel="noopener"><span class="link-label">查看 2026 年 12 月简历</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">选题依据：简历中 AIGC 资产接入、方案预研与成本对比职责。</p></div></section>
+      <ul class="tool-list"><li>Megascans</li><li>Houdini</li><li>Unreal Engine 5</li></ul>
     </div>
   </header>
-  <aside class="project-status"><strong>AI 生成占位 · 待替换真实项目素材</strong><p>本页图片为展示结构用的 AI 生成占位图，不代表实际项目成果。后续替换为工作流截图、实际资产、引擎录屏和成本对比记录。</p></aside>
+
   <!-- 08 图像与视频：media 数组连续展示，首项优先加载，每项独占整行。 -->
-  <div class="project-media media-grid"><figure class="project-figure media-full media-placeholder"><a href="../static/assets/placeholders/ai-concept.webp" data-lightbox data-caption="AI 生成占位：资产概念与流程接入；待替换真实项目图。" aria-label="放大：AI 生成占位：资产概念与流程接入；待替换真实项目图。"><img src="../static/assets/placeholders/ai-concept.webp" width="1672" height="941" alt="AI 生成占位：资产概念与流程接入；待替换真实项目图。" fetchpriority="high" decoding="async"></a><span class="media-placeholder-label">AI 生成占位 · 待替换</span><figcaption>AI 生成占位：资产概念与流程接入；待替换真实项目图。</figcaption></figure><figure class="project-figure media-full media-placeholder"><a href="../static/assets/placeholders/ai-material.webp" data-lightbox data-caption="AI 生成占位：材质方案示意；待替换实际材质与引擎截图。" aria-label="放大：AI 生成占位：材质方案示意；待替换实际材质与引擎截图。"><img src="../static/assets/placeholders/ai-material.webp" width="1672" height="941" alt="AI 生成占位：材质方案示意；待替换实际材质与引擎截图。" loading="lazy" decoding="async"></a><span class="media-placeholder-label">AI 生成占位 · 待替换</span><figcaption>AI 生成占位：材质方案示意；待替换实际材质与引擎截图。</figcaption></figure><figure class="project-figure media-full media-placeholder"><a href="../static/assets/placeholders/ai-review.webp" data-lightbox data-caption="AI 生成占位：方案对比示意；待替换真实评估材料。" aria-label="放大：AI 生成占位：方案对比示意；待替换真实评估材料。"><img src="../static/assets/placeholders/ai-review.webp" width="1672" height="941" alt="AI 生成占位：方案对比示意；待替换真实评估材料。" loading="lazy" decoding="async"></a><span class="media-placeholder-label">AI 生成占位 · 待替换</span><figcaption>AI 生成占位：方案对比示意；待替换真实评估材料。</figcaption></figure><figure class="project-figure media-full media-placeholder"><div class="video-placeholder"><img src="../static/assets/placeholders/ai-review.webp" width="1920" height="1080" alt="视频占位海报" loading="lazy"><div><span>VIDEO / 待替换</span><p>演示视频待添加</p></div></div><figcaption>视频演示待添加：建议展示从资产输入到引擎验证的完整流程。</figcaption></figure></div>
+  <div class="project-media media-grid"><figure class="project-figure comparison" data-folder="../static/assets/works/rock/cliff">
+  <figcaption>
+    <h2>砂岩悬崖</h2>
+    <div class="compare-camera">
+      <button type="button" class="compare-prev" aria-label="上一视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="compare-view" aria-live="polite">近地仰视</span>
+      <button type="button" class="compare-next" aria-label="下一视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="compare-tools">
+      <button type="button" class="compare-zoom" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-in" d="M10 7v6"/></svg>
+        <span>放大</span>
+      </button>
+      <button type="button" class="compare-full" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </figcaption>
+  <div class="compare-frame">
+    <div class="compare-stage">
+      <div class="compare-side compare-left"><img src="../static/assets/works/rock/cliff/ground-high.webp" width="1600" height="900" alt="砂岩悬崖 · 近地仰视 · 原始 · 400 万面" fetchpriority="high" draggable="false"></div>
+      <div class="compare-side compare-right"><img src="../static/assets/works/rock/cliff/ground-50k.webp" width="1600" height="900" alt="砂岩悬崖 · 近地仰视 · 减面 · 5 万面" fetchpriority="high" draggable="false"></div>
+      <input class="compare-range" type="range" min="0" max="100" step="0.1" value="50" aria-label="砂岩悬崖 对比分隔线">
+      <div class="compare-line" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="m12 11-5 5 5 5m8-10 5 5-5 5"/></svg>
+      </div>
+    </div>
+    <div class="compare-labels"><label><span>原始 · 400 万面</span><select aria-label="砂岩悬崖左图" disabled><option value="high" selected>原始 · 400 万面</option><option value="50k">减面 · 5 万面</option><option value="86400">减面 · 86,400 面</option></select></label><label><span>减面 · 5 万面</span><select aria-label="砂岩悬崖右图" disabled><option value="high">原始 · 400 万面</option><option value="50k" selected>减面 · 5 万面</option><option value="86400">减面 · 86,400 面</option></select></label></div>
+    <span class="compare-status" role="status" hidden></span>
+  </div>
+  <div class="compare-views" role="group" aria-label="砂岩悬崖 视角" style="--count:9"><a href="../static/assets/works/rock/cliff/front-50k-4k.webp" data-view="front"><img src="../static/assets/works/rock/cliff/front-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>正面全貌</span></a><a href="../static/assets/works/rock/cliff/oblique-50k-4k.webp" data-view="oblique"><img src="../static/assets/works/rock/cliff/oblique-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>斜侧轮廓</span></a><a href="../static/assets/works/rock/cliff/elevated-50k-4k.webp" data-view="elevated"><img src="../static/assets/works/rock/cliff/elevated-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>高位俯视</span></a><a href="../static/assets/works/rock/cliff/ground-50k-4k.webp" data-view="ground" aria-current="true"><img src="../static/assets/works/rock/cliff/ground-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>近地仰视</span></a><a href="../static/assets/works/rock/cliff/edgewest-50k-4k.webp" data-view="edgewest"><img src="../static/assets/works/rock/cliff/edgewest-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>岩层近景</span></a><a href="../static/assets/works/rock/cliff/edgeeast-50k-4k.webp" data-view="edgeeast"><img src="../static/assets/works/rock/cliff/edgeeast-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>接地凹槽</span></a><a href="../static/assets/works/rock/cliff/ridge-50k-4k.webp" data-view="ridge"><img src="../static/assets/works/rock/cliff/ridge-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>崖顶剪影</span></a><a href="../static/assets/works/rock/cliff/grazing-50k-4k.webp" data-view="grazing"><img src="../static/assets/works/rock/cliff/grazing-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>侧向近景</span></a><a href="../static/assets/works/rock/cliff/silhouette-50k-4k.webp" data-view="silhouette"><img src="../static/assets/works/rock/cliff/silhouette-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>逆光侧壁</span></a></div>
+</figure>
+<figure class="project-figure comparison" data-folder="../static/assets/works/rock/stone">
+  <figcaption>
+    <h2>独立砂岩</h2>
+    <div class="compare-camera">
+      <button type="button" class="compare-prev" aria-label="上一视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="compare-view" aria-live="polite">斜侧</span>
+      <button type="button" class="compare-next" aria-label="下一视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="compare-tools">
+      <button type="button" class="compare-zoom" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-in" d="M10 7v6"/></svg>
+        <span>放大</span>
+      </button>
+      <button type="button" class="compare-full" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </figcaption>
+  <div class="compare-frame">
+    <div class="compare-stage">
+      <div class="compare-side compare-left"><img src="../static/assets/works/rock/stone/oblique-high.webp" width="1600" height="900" alt="独立砂岩 · 斜侧 · 原始 · 1,999,996 面" loading="lazy" draggable="false"></div>
+      <div class="compare-side compare-right"><img src="../static/assets/works/rock/stone/oblique-4712.webp" width="1600" height="900" alt="独立砂岩 · 斜侧 · 4,712 面 · 烘焙 AO" loading="lazy" draggable="false"></div>
+      <input class="compare-range" type="range" min="0" max="100" step="0.1" value="50" aria-label="独立砂岩 对比分隔线">
+      <div class="compare-line" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="m12 11-5 5 5 5m8-10 5 5-5 5"/></svg>
+      </div>
+    </div>
+    <div class="compare-labels"><label><span>原始 · 1,999,996 面</span><select aria-label="独立砂岩左图" disabled><option value="high" selected>原始 · 1,999,996 面</option><option value="4712">4,712 面 · 烘焙 AO</option><option value="2944">2,944 面 · 烘焙 AO</option><option value="4712-white">4,712 面 · 纯白 AO</option><option value="2944-white">2,944 面 · 纯白 AO</option></select></label><label><span>4,712 面 · 烘焙 AO</span><select aria-label="独立砂岩右图" disabled><option value="high">原始 · 1,999,996 面</option><option value="4712" selected>4,712 面 · 烘焙 AO</option><option value="2944">2,944 面 · 烘焙 AO</option><option value="4712-white">4,712 面 · 纯白 AO</option><option value="2944-white">2,944 面 · 纯白 AO</option></select></label></div>
+    <span class="compare-status" role="status" hidden></span>
+  </div>
+  <div class="compare-views" role="group" aria-label="独立砂岩 视角" style="--count:8"><a href="../static/assets/works/rock/stone/front-4712-4k.webp" data-view="front"><img src="../static/assets/works/rock/stone/front-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>正面</span></a><a href="../static/assets/works/rock/stone/oblique-4712-4k.webp" data-view="oblique" aria-current="true"><img src="../static/assets/works/rock/stone/oblique-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>斜侧</span></a><a href="../static/assets/works/rock/stone/end-4712-4k.webp" data-view="end"><img src="../static/assets/works/rock/stone/end-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>端面</span></a><a href="../static/assets/works/rock/stone/back-4712-4k.webp" data-view="back"><img src="../static/assets/works/rock/stone/back-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>背面</span></a><a href="../static/assets/works/rock/stone/top-4712-4k.webp" data-view="top"><img src="../static/assets/works/rock/stone/top-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>俯视</span></a><a href="../static/assets/works/rock/stone/detail-4712-4k.webp" data-view="detail"><img src="../static/assets/works/rock/stone/detail-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>切面近景</span></a><a href="../static/assets/works/rock/stone/edge-4712-4k.webp" data-view="edge"><img src="../static/assets/works/rock/stone/edge-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>边缘</span></a><a href="../static/assets/works/rock/stone/ground-4712-4k.webp" data-view="ground"><img src="../static/assets/works/rock/stone/ground-thumb.webp" width="320" height="180" loading="lazy" alt=""><span>贴地</span></a></div>
+</figure>
+<section class="compare-pairs"><h2>灰模对比</h2><div><figure><a href="../static/assets/works/rock/geometry/0-1997822.webp" data-lightbox data-caption="开口厚岩 · 原始高模（1,997,822 → 3,072 面）"><img src="../static/assets/works/rock/geometry/0-1997822.webp" width="480" height="480" alt="开口厚岩 · 原始高模（1,997,822 → 3,072 面）" loading="lazy"></a><a href="../static/assets/works/rock/geometry/0-3072.webp" data-lightbox data-caption="开口厚岩 · 减面后（1,997,822 → 3,072 面）"><img src="../static/assets/works/rock/geometry/0-3072.webp" width="480" height="480" alt="开口厚岩 · 减面后（1,997,822 → 3,072 面）" loading="lazy"></a><figcaption>开口厚岩<span>1,997,822 → 3,072 面</span></figcaption></figure><figure><a href="../static/assets/works/rock/geometry/1-1021346.webp" data-lightbox data-caption="单面薄片 · 原始高模（1,021,346 → 3,072 面）"><img src="../static/assets/works/rock/geometry/1-1021346.webp" width="480" height="480" alt="单面薄片 · 原始高模（1,021,346 → 3,072 面）" loading="lazy"></a><a href="../static/assets/works/rock/geometry/1-3072.webp" data-lightbox data-caption="单面薄片 · 减面后（1,021,346 → 3,072 面）"><img src="../static/assets/works/rock/geometry/1-3072.webp" width="480" height="480" alt="单面薄片 · 减面后（1,021,346 → 3,072 面）" loading="lazy"></a><figcaption>单面薄片<span>1,021,346 → 3,072 面</span></figcaption></figure><figure><a href="../static/assets/works/rock/geometry/2-999994.webp" data-lightbox data-caption="小石块 · 原始高模（999,994 → 767 面）"><img src="../static/assets/works/rock/geometry/2-999994.webp" width="480" height="480" alt="小石块 · 原始高模（999,994 → 767 面）" loading="lazy"></a><a href="../static/assets/works/rock/geometry/2-767.webp" data-lightbox data-caption="小石块 · 减面后（999,994 → 767 面）"><img src="../static/assets/works/rock/geometry/2-767.webp" width="480" height="480" alt="小石块 · 减面后（999,994 → 767 面）" loading="lazy"></a><figcaption>小石块<span>999,994 → 767 面</span></figcaption></figure><figure><a href="../static/assets/works/rock/geometry/3-1997095.webp" data-lightbox data-caption="浅表岩 · 原始高模（1,997,095 → 1,535 面）"><img src="../static/assets/works/rock/geometry/3-1997095.webp" width="480" height="480" alt="浅表岩 · 原始高模（1,997,095 → 1,535 面）" loading="lazy"></a><a href="../static/assets/works/rock/geometry/3-1535.webp" data-lightbox data-caption="浅表岩 · 减面后（1,997,095 → 1,535 面）"><img src="../static/assets/works/rock/geometry/3-1535.webp" width="480" height="480" alt="浅表岩 · 减面后（1,997,095 → 1,535 面）" loading="lazy"></a><figcaption>浅表岩<span>1,997,095 → 1,535 面</span></figcaption></figure><figure><a href="../static/assets/works/rock/geometry/4-1999996.webp" data-lightbox data-caption="封闭整石 · 原始高模（1,999,996 → 3,072 面）"><img src="../static/assets/works/rock/geometry/4-1999996.webp" width="480" height="480" alt="封闭整石 · 原始高模（1,999,996 → 3,072 面）" loading="lazy"></a><a href="../static/assets/works/rock/geometry/4-3072.webp" data-lightbox data-caption="封闭整石 · 减面后（1,999,996 → 3,072 面）"><img src="../static/assets/works/rock/geometry/4-3072.webp" width="480" height="480" alt="封闭整石 · 减面后（1,999,996 → 3,072 面）" loading="lazy"></a><figcaption>封闭整石<span>1,999,996 → 3,072 面</span></figcaption></figure></div></section></div>
   <!-- 09 仅保留上一件、全部作品、下一件切换。 -->
   <nav class="project-pagination" aria-label="相邻作品"><a href="scene-art-tools.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="arc-071.html" rel="next">下一件作品 →</a></nav>
 </main>

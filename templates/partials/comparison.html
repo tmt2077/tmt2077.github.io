@@ -1,0 +1,33 @@
+<figure class="project-figure comparison" data-folder="$folder">
+  <figcaption>
+    <h2>$title</h2>
+    <div class="compare-camera">
+      <button type="button" class="compare-prev" aria-label="上一视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="compare-view" aria-live="polite">$view</span>
+      <button type="button" class="compare-next" aria-label="下一视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="compare-tools">
+      <button type="button" class="compare-zoom" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-in" d="M10 7v6"/></svg>
+        <span>放大</span>
+      </button>
+      <button type="button" class="compare-full" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </figcaption>
+  <div class="compare-frame">
+    <div class="compare-stage">
+      <div class="compare-side compare-left"><img src="$left_src" width="1600" height="900" alt="$title · $view · $left_label" $loading draggable="false"></div>
+      <div class="compare-side compare-right"><img src="$right_src" width="1600" height="900" alt="$title · $view · $right_label" $loading draggable="false"></div>
+      <input class="compare-range" type="range" min="0" max="100" step="0.1" value="50" aria-label="$title 对比分隔线">
+      <div class="compare-line" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="m12 11-5 5 5 5m8-10 5 5-5 5"/></svg>
+      </div>
+    </div>
+    <div class="compare-labels">$selectors</div>
+    <span class="compare-status" role="status" hidden></span>
+  </div>
+  <div class="compare-views" role="group" aria-label="$title 视角" style="--count:$count">$thumbs</div>
+</figure>

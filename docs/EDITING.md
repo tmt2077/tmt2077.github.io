@@ -120,19 +120,15 @@ python scripts/build_portfolio.py
 
 视频使用浏览器原生播放、进度和全屏控制。没有实际文件时，保留 `src: ""` 与 `placeholder: true`，网页会显示待添加海报，不出现无效播放器。
 
-## AI 全生产流程的替换范围
+## 岩石减面与烘焙
 
-三张 AI 生成占位图只绑定 `ai-workflow` 项目。这个项目设置了 `ai-workflow = "仅分类"`，仅在 AI 分类中展示；普通作品列表、顶部人物区和其他项目不使用 AI 占位素材。
+`ai-workflow` 继续设为“仅分类”。编辑 `contents/projects.json` 的 `cover`、`summary` 与 `media`，素材目录为 `static/assets/works/rock/`。
 
-替换时按以下顺序操作：
+- `comparison` 用于同机位对比。每组的 `folder` 指向图片目录，`views` 指定机位，`initial` 指定初始视角，`models` 的前两项分别为默认左图和右图。
+- 每个机位提供 `机位-thumb.webp`，每个模型分别提供 `机位-模型.webp` 和 `机位-模型-4k.webp`。构建时检查模型图片是否齐全。
+- `pairs` 逐组显示灰模的 `before`、`after` 和面数标签。点击图片可放大。
 
-1. 将真实项目图放入 `static/assets/works/`，录屏放入 `static/assets/videos/`。
-2. 修改 `ai-workflow` 的 `cover` 和 `media` 路径、尺寸、说明。
-3. 替换对应项后将该媒体的 `placeholder` 设为 `false`。
-4. 按实际工作补全 `steps`，再修改或移除项目的 `status`、`status_note`。
-5. 如需放入首页普通列表，完成真实素材替换后再调整 `contents/visibility.toml` 与 `home.order`。
-
-具体文件对应关系见 [AI_PLACEHOLDERS.md](AI_PLACEHOLDERS.md)。
+悬崖截图来自 RockView 4K 的 High、F、A 三版。独立砂岩截图来自 Rock04 AO 实测页，比较 AO 时应选择同面数的纯白与烘焙版本。五组灰模来自减面实测页。
 
 ## 生成、检查和提交
 

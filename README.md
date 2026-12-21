@@ -1,6 +1,6 @@
 # 坨媽头 tmt · 渲染 / 技术美术作品集
 
-[访问网站](https://tmt2077.github.io/) · **v1.6.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
+[访问网站](https://tmt2077.github.io/) · **v1.7.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
 
 ![网站预览](screenshot_full.png)
 
@@ -68,11 +68,11 @@ python scripts/export_videos.py --source /path/to/2025作品集.mp4 --batch tool
 
 批次可选 `tools`、`rendering`、`interaction`，省略 `--batch` 则处理全部。已移出首页或合并的独立作品在 `contents/visibility.toml` 中设为「隐藏」，旧详情地址和资料保留。
 
-## AI 占位
+## 岩石减面与烘焙
 
-三张 AI 生成图仅用于“AI全生产流程”的封面与详情，均已标注占位状态。普通作品列表、顶部人物区和其他项目不使用这些图片。[素材与替换说明](docs/AI_PLACEHOLDERS.md)
+[查看对比](https://tmt2077.github.io/projects/ai-workflow.html) · [更新图片](docs/EDITING.md#岩石减面与烘焙)
 
-尚无真实视频文件的区域显示待添加海报。填写实际 MP4 路径后启用原生播放与全屏。联系页只展示联系方式，不包含留言或发送功能。
+“AI全生产流程”分类展示砂岩悬崖、独立砂岩和五组灰模。拖动分隔线对比同一视角的模型，放大或全屏时加载 4K 图片。
 
 每轮提交更新 `VERSION` 与 `CHANGELOG.md`，提交备注同时写明版本、改动与验证结果。
 

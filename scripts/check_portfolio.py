@@ -47,12 +47,10 @@ for path in PAGES:
         assert target.is_relative_to(ROOT), (path, reference)
         assert target.exists(), f'缺少资源：{path}: {reference}'
 for project in PROJECTS:
-    if project['id'] != 'ai-workflow':
-        assert all('placeholders/' not in str(item) for item in project['media'])
-        assert 'placeholders/' not in project['cover']
-        assert 'placeholders/' not in (ROOT / f'projects/{project["id"]}.html').read_text()
+    assert 'placeholders/' not in project['cover']
+    assert 'placeholders/' not in (ROOT / f'projects/{project["id"]}.html').read_text()
 assert [item['id'] for item in SITE['categories']] == ['all', 'environment', 'procedural', 'ai']
-print(f'PASS: {len(PAGES)} 页面资源、四个分类、AI 占位仅绑定 AI 项目。', flush=True)
+print(f'PASS: {len(PAGES)} 页面资源、四个分类、无旧版占位图引用。', flush=True)
 
 with sync_playwright() as runtime:
     browser = runtime.chromium.launch(executable_path=CHROMIUM, headless=True, args=['--no-sandbox'])
@@ -124,7 +122,9 @@ with sync_playwright() as runtime:
     page.locator('[data-filter="ai"]').click()
     expect(page.locator('.work-entry')).to_have_count(1)
     expect(page.locator('.work-entry')).to_have_attribute('data-project', 'ai-workflow')
-    expect(page.locator('.placeholder-badge')).to_contain_text('待替换')
+    expect(page.locator('.placeholder-badge')).to_have_count(0)
+    ai = next(p for p in PROJECTS if p['id'] == 'ai-workflow')
+    expect(page.locator('.work-entry img')).to_have_attribute('src', ai['cover'])
     page.locator('[data-filter="procedural"]').click()
     expect(page.locator('.work-entry')).to_have_count(sum('procedural' in p['categories'] for p in PROJECTS if not p['home'].get('hidden')))
     page.go_back(wait_until='networkidle')
@@ -160,16 +160,20 @@ with sync_playwright() as runtime:
         summary_box = page.locator('.project-summary').bounding_box()
         assert summary_box['x'] > title_box['x'] + title_box['width'], project['id']
         assert abs(summary_box['y'] - title_box['y']) < 10, project['id']
-        description = page.locator('.project-intro .project-description')
-        expect(description).to_have_count(1)
-        expect(page.locator('.project-description')).to_have_count(1)
-        expect(description.locator('.project-focus')).to_have_text(project['focus'])
-        expect(description.locator('.tool-list li')).to_have_text(project['tools'])
-        expect(description.locator('.project-steps h3')).to_have_text([step[0] for step in project['steps']])
-        expect(description.locator('.project-steps p')).to_have_text([step[1] for step in project['steps']])
+        expect(page.locator('.project-intro .tool-list li')).to_have_text(project['tools'])
+        if project.get('focus') or project.get('steps') or project.get('source'):
+            description = page.locator('.project-intro .project-description')
+            expect(description).to_have_count(1)
+            expect(page.locator('.project-description')).to_have_count(1)
+            expect(description.locator('.project-focus')).to_have_text(project.get('focus', ''))
+            expect(description.locator('.project-steps h3')).to_have_text([step[0] for step in project.get('steps', [])])
+            expect(description.locator('.project-steps p')).to_have_text([step[1] for step in project.get('steps', [])])
+        else:
+            expect(page.locator('.project-description')).to_have_count(0)
         intro_box = page.locator('.project-intro').bounding_box()
         media_box = page.locator('.project-media').bounding_box()
-        assert media_box['y'] >= intro_box['y'] + intro_box['height'] + 40, project['id']
+        gap = 40 if project.get('focus') else 22
+        assert media_box['y'] >= intro_box['y'] + intro_box['height'] + gap, project['id']
         expect(page.locator('.related, .related-grid')).to_have_count(0)
         expected_navigation = ['全部作品'] if project['home'].get('hidden') else ['← 上一件作品', '全部作品', '下一件作品 →']
         expect(page.locator('.project-pagination a')).to_have_text(expected_navigation)
@@ -181,6 +185,7 @@ with sync_playwright() as runtime:
             parent_box = figure.locator('..').bounding_box()
             assert abs(box['width'] - parent_box['width']) < 1, project['id']
         image_count = sum(item['type'] == 'image' for item in project['media'])
+        image_count += sum(2 * len(item['items']) for item in project['media'] if item['type'] == 'pairs')
         expect(page.locator('[data-lightbox]')).to_have_count(image_count)
         if image_count:
             picture = page.locator('[data-lightbox]').first
@@ -200,15 +205,33 @@ with sync_playwright() as runtime:
         if project.get('media_sections'):
             expect(page.locator('.project-media-section > h2')).to_have_text([section['title'] for section in project['media_sections']])
     load('projects/ai-workflow.html')
-    expect(page.locator('.project-status')).to_contain_text('不代表实际项目成果')
-    expect(page.locator('.video-placeholder')).to_contain_text('演示视频待添加')
-    assert not page.locator('video').count(), '无实际视频文件时不创建虚假播放器'
+    expect(page.locator('.project-status, .video-placeholder, .media-placeholder')).to_have_count(0)
+    expect(page.locator('.comparison')).to_have_count(2)
+    expect(page.locator('.compare-pairs figure')).to_have_count(5)
+    assert not page.locator('img[src*="-4k"]').count()
+    for figure, count in zip(page.locator('.comparison').all(), (9, 8)):
+        expect(figure.locator('[data-view]')).to_have_count(count)
+        figure.locator('[data-view="front"]').click()
+        expect(figure.locator('[aria-current]')).to_have_attribute('data-view', 'front')
+        assert all('/front-' in url for url in figure.locator('.compare-side img').evaluate_all('(imgs)=>imgs.map(i=>i.src)'))
+        slider = figure.locator('.compare-range')
+        slider.press('ArrowRight')
+        expect(slider).to_have_value('51')
+        figure.locator('.compare-zoom').click()
+        expect(figure.locator('.compare-left img')).to_have_js_property('naturalWidth', 3840)
+        expect(figure.locator('.compare-right img')).to_have_js_property('naturalWidth', 3840)
+        figure.locator('.compare-zoom').click()
+        expect(figure.locator('.compare-left img')).to_have_js_property('naturalWidth', 1600)
+    stone = page.locator('.comparison').last
+    stone.locator('select').first.select_option('4712-white')
+    expect(stone.locator('.compare-left img')).to_have_attribute('src', '../static/assets/works/rock/stone/front-4712-white.webp')
+    expect(stone.locator('.compare-right img')).to_have_attribute('src', '../static/assets/works/rock/stone/front-4712.webp')
     page.locator('.project-pagination a[rel="next"]').click()
     first_project = ACTIVE_PROJECTS[0]
     page.wait_for_url(f'**/projects/{first_project["id"]}.html')
     page.locator('.project-pagination a[rel="prev"]').click()
     page.wait_for_url('**/projects/ai-workflow.html')
-    print(f'PASS: {len(PROJECTS)} 项目页说明、完整视频、媒体整行、导航切换、大图和 AI 占位。', flush=True)
+    print(f'PASS: {len(PROJECTS)} 项目页说明、完整视频、媒体整行、导航切换、大图和岩石减面对比。', flush=True)
 
     for route in ['cv-contact.html', 'contact.html', 'notes.html', 'projects/ai-workflow.html', 'projects/ink-world.html']:
         page.set_viewport_size({'width': 390, 'height': 844})
@@ -237,6 +260,9 @@ with sync_playwright() as runtime:
     expect(fallback.locator('.work-entry:visible')).to_have_count(len(NORMAL_PROJECTS))
     expect(fallback.locator('.more-projects, .load-more')).to_have_count(0)
     expect(fallback.locator('[data-filter="ai"]')).to_have_attribute('href', 'projects/ai-workflow.html')
+    fallback.goto(f'{BASE}/projects/ai-workflow.html', wait_until='networkidle')
+    expect(fallback.locator('.compare-side img:visible')).to_have_count(4)
+    expect(fallback.locator('.compare-tools:visible')).to_have_count(0)
     no_js.close()
     assert not errors, errors
     assert not failed, failed

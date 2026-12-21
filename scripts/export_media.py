@@ -1,4 +1,4 @@
-"""仅重新提取既有 PDF 的作品图；不会生成或覆盖 AI 占位图。
+"""仅重新提取既有 PDF 的作品图；不会生成或覆盖 岩石对比图。
 
 来源：contents/projects.json → media[].source。需要 PyMuPDF 与 Pillow。
 新增自己的图片或视频直接修改 media 路径，不需要运行本脚本。
@@ -41,4 +41,4 @@ for original, name, dimensions in [('photo.png', 'avatar.webp', (160, 160)), ('b
     picture.thumbnail(dimensions)
     picture.save(ROOT / 'static/assets/img' / name, 'WEBP', quality=88, method=6)
 (ROOT / 'contents/media.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-print(f'Exported {len(manifest)} original work images. AI placeholders were left unchanged.')
+print(f'Exported {len(manifest)} original work images.')

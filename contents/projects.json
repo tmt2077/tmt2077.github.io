@@ -5,7 +5,7 @@
     "home.order": "首页先排有 preview 的作品，再排静态作品；同组内数字越小越靠前。",
     "home.aspect": "仅控制首页封面裁切比例，不改变详情图原比例。",
     "cover": "首页封面，可替换为自己的 WebP/JPG/PNG。",
-    "media": "详情页图片与视频，按数组顺序显示；type 为 image 或 video。",
+    "media": "详情页图片与视频，按数组顺序显示；type 为 image、video、comparison（同机位拉线对比）或 pairs（成对静帧）。",
     "media.layout": "统一为 full，每项图片或视频独占整行；旧 half 值也按整行展示。",
     "media.placeholder": "true 显示待替换标注。视频没有 src 时不会创建虚假的播放控件。",
     "media.source": "既有 PDF 图像的导出来源；新上传作品可以省略。",
@@ -1222,88 +1222,108 @@
       }
     },
     {
-      "_说明": "本项目是按 2026 年 12 月简历中 AIGC 接入、技术预研与成本对比方向搭建的展示占位。替换素材后再修改状态和说明；不要把占位图标记为真实项目成果。",
       "id": "ai-workflow",
-      "title": "AI 全生产流程",
-      "subtitle": "AIGC Asset Production Workflow",
-      "label": "AIGC 流程预研",
+      "title": "岩石减面与烘焙",
+      "subtitle": "Rock Mesh Reduction & AO Baking",
+      "label": "AI 全生产流程",
       "category": "ai",
       "categories": [
         "ai"
       ],
       "tools": [
-        "AIGC 资产流程",
-        "技术方案预研",
-        "成本对比"
+        "Megascans",
+        "Houdini",
+        "Unreal Engine 5"
       ],
-      "summary": "探索 AIGC 资产从美术制作流程接入的提效路径，围绕资产方案、材质表现与流程评估整理展示。",
-      "focus": "资产接入 · 流程预研 · 方案与成本对比",
+      "summary": "砂岩悬崖从 400 万面减至 5 万面。拖动分隔线，对比轮廓和岩层细节。",
       "home": {
         "order": 12,
-        "aspect": "4 / 3",
-        "position": "center"
+        "aspect": "16 / 9",
+        "position": "center",
+        "summary": "悬崖的三角面数减少了 98.75%。从九个视角对比原始高模与减面后的岩层细节。"
       },
-      "cover": "static/assets/placeholders/ai-concept.webp",
-      "status": "AI 生成占位 · 待替换真实项目素材",
-      "status_note": "本页图片为展示结构用的 AI 生成占位图，不代表实际项目成果。后续替换为工作流截图、实际资产、引擎录屏和成本对比记录。",
-      "steps": [
-        [
-          "资产概念与流程接入",
-          "待补充：实际资产需求、AIGC 接入环节、输入输出规范及本人负责的工作。"
-        ],
-        [
-          "材质方案与引擎验证",
-          "待补充：生成资产的筛选修正、材质处理、引擎接入与视觉一致性验证。"
-        ],
-        [
-          "方案评估与成本对比",
-          "待补充：对比条件、人工耗时、产出质量、失败案例与最终结论；此处不预填性能或效率数据。"
-        ]
-      ],
-      "source": {
-        "href": "static/assets/resume-202612.pdf",
-        "label": "查看 2026 年 12 月简历",
-        "note": "选题依据：简历中 AIGC 资产接入、方案预研与成本对比职责。"
-      },
+      "cover": "static/assets/works/rock/cliff/ground-50k.webp",
       "media": [
         {
-          "_说明": "替换本路径为你的真实效果图，并同步修改 caption、status。",
-          "type": "image",
-          "src": "static/assets/placeholders/ai-concept.webp",
-          "width": 1672,
-          "height": 941,
-          "layout": "full",
-          "caption": "AI 生成占位：资产概念与流程接入；待替换真实项目图。",
-          "placeholder": true
+          "type": "comparison",
+          "caption": "砂岩悬崖",
+          "folder": "static/assets/works/rock/cliff",
+          "initial": "ground",
+          "models": {
+            "high": "原始 · 400 万面",
+            "50k": "减面 · 5 万面",
+            "86400": "减面 · 86,400 面"
+          },
+          "views": {
+            "front": "正面全貌",
+            "oblique": "斜侧轮廓",
+            "elevated": "高位俯视",
+            "ground": "近地仰视",
+            "edgewest": "岩层近景",
+            "edgeeast": "接地凹槽",
+            "ridge": "崖顶剪影",
+            "grazing": "侧向近景",
+            "silhouette": "逆光侧壁"
+          }
         },
         {
-          "type": "image",
-          "src": "static/assets/placeholders/ai-material.webp",
-          "width": 1672,
-          "height": 941,
-          "layout": "full",
-          "caption": "AI 生成占位：材质方案示意；待替换实际材质与引擎截图。",
-          "placeholder": true
+          "type": "comparison",
+          "caption": "独立砂岩",
+          "folder": "static/assets/works/rock/stone",
+          "initial": "oblique",
+          "models": {
+            "high": "原始 · 1,999,996 面",
+            "4712": "4,712 面 · 烘焙 AO",
+            "2944": "2,944 面 · 烘焙 AO",
+            "4712-white": "4,712 面 · 纯白 AO",
+            "2944-white": "2,944 面 · 纯白 AO"
+          },
+          "views": {
+            "front": "正面",
+            "oblique": "斜侧",
+            "end": "端面",
+            "back": "背面",
+            "top": "俯视",
+            "detail": "切面近景",
+            "edge": "边缘",
+            "ground": "贴地"
+          }
         },
         {
-          "type": "image",
-          "src": "static/assets/placeholders/ai-review.webp",
-          "width": 1672,
-          "height": 941,
-          "layout": "full",
-          "caption": "AI 生成占位：方案对比示意；待替换真实评估材料。",
-          "placeholder": true
-        },
-        {
-          "_说明": "视频接入：将 src 改为 static/assets/videos/你的文件.mp4，并将 placeholder 设为 false。海报可继续保留或替换。",
-          "type": "video",
-          "src": "",
-          "poster": "static/assets/placeholders/ai-review.webp",
-          "width": 1920,
-          "height": 1080,
-          "layout": "full",
-          "caption": "视频演示待添加：建议展示从资产输入到引擎验证的完整流程。",
-          "placeholder": true
+          "type": "pairs",
+          "caption": "灰模对比",
+          "items": [
+            {
+              "name": "开口厚岩",
+              "before": "static/assets/works/rock/geometry/0-1997822.webp",
+              "after": "static/assets/works/rock/geometry/0-3072.webp",
+              "label": "1,997,822 → 3,072 面"
+            },
+            {
+              "name": "单面薄片",
+              "before": "static/assets/works/rock/geometry/1-1021346.webp",
+              "after": "static/assets/works/rock/geometry/1-3072.webp",
+              "label": "1,021,346 → 3,072 面"
+            },
+            {
+              "name": "小石块",
+              "before": "static/assets/works/rock/geometry/2-999994.webp",
+              "after": "static/assets/works/rock/geometry/2-767.webp",
+              "label": "999,994 → 767 面"
+            },
+            {
+              "name": "浅表岩",
+              "before": "static/assets/works/rock/geometry/3-1997095.webp",
+              "after": "static/assets/works/rock/geometry/3-1535.webp",
+              "label": "1,997,095 → 1,535 面"
+            },
+            {
+              "name": "封闭整石",
+              "before": "static/assets/works/rock/geometry/4-1999996.webp",
+              "after": "static/assets/works/rock/geometry/4-3072.webp",
+              "label": "1,999,996 → 3,072 面"
+            }
+          ]
         }
       ]
     },

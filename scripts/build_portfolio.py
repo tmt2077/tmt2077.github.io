@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from string import Template
 
+from comparison import comparison, pairs
 from project_data import load_projects, project_order
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,18 +75,22 @@ def footer():
     return f'<footer class="site-footer content-width"><a href="#top">返回顶部 ↑</a><p>{esc(SITE["footer"]["copyright"])}</p><div class="footer-links">{links}</div></footer>'
 
 
-def document(title, content, prefix='', path='', description=None):
-    rendered = template('base.html', title=esc(title), description=esc(description or SITE['home']['about']), author=esc(SITE['full_name']), version=esc(VERSION), prefix=prefix, path=esc(path), content=content)
+def document(title, content, prefix='', path='', description=None, comparison_cover=None):
+    page_assets = ''
+    if comparison_cover:
+        page_assets = (f'\n  <link rel="stylesheet" href="{prefix}static/css/comparison.css">'
+                       f'\n  <script src="{prefix}static/js/comparison.js" defer></script>')
+    rendered = template('base.html', page_assets=page_assets, share_image=esc(comparison_cover or 'static/assets/works/temple-wide.webp'), title=esc(title), description=esc(description or SITE['home']['about']), author=esc(SITE['full_name']), version=esc(VERSION), prefix=prefix, path=esc(path), content=content)
     return '\n'.join(line.rstrip() for line in rendered.splitlines()) + '\n'
 
 
-def write(path, title, content, prefix='', description=None):
+def write(path, title, content, prefix='', description=None, comparison_cover=None):
     target = ROOT / path
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(document(title, content, prefix, '' if path == 'index.html' else path, description))
+    target.write_text(document(title, content, prefix, '' if path == 'index.html' else path, description, comparison_cover))
 
 
-# ── 02 首页：紧凑卡片连续排列；AI 占位仍只在对应分类中显示 ──────────────────
+# ── 02 首页：紧凑卡片连续排列；仅分类的作品通过筛选显示 ──────────────────
 def home_entry(project):
     info = project['home']
     badge = '<span class="placeholder-badge">AI 占位 · 待替换</span>' if project.get('status') else ''
@@ -128,6 +133,10 @@ write('index.html', f'{SITE["name"]} {SITE["name_en"]} · {SITE["role"]}作品�
 
 # ── 03 项目媒体：图片 / 视频 / 待替换占位，均由 media 数组配置 ───────────────
 def render_media(item, first=False):
+    if item['type'] == 'comparison':
+        return comparison(item, first)
+    if item['type'] == 'pairs':
+        return pairs(item)
     prefix = '../'
     caption = esc(item['caption'])
     # 详情媒体统一整行，含视频占位；旧内容中的 half 配置也不会产生并排。
@@ -165,9 +174,10 @@ LIGHTBOX = '''<dialog class="lightbox" aria-label="作品图片大图浏览"><bu
 BROWSABLE = ordered
 for project in PROJECTS:
     tools = ''.join(f'<li>{esc(tool)}</li>' for tool in project['tools'])
-    steps = ''.join(f'<section><h3>{esc(title)}</h3><p>{esc(body)}</p></section>' for title, body in project['steps'])
-    source = project['source']
-    source_link = f'<a class="text-link arrow-link" href="{asset(source["href"], "../")}" target="_blank" rel="noopener">{arrow_text(source["label"])}</a><p class="source-note">{esc(source["note"])}</p>'
+    steps = ''.join(f'<section><h3>{esc(title)}</h3><p>{esc(body)}</p></section>' for title, body in project.get('steps', []))
+    source_link = ''
+    if source := project.get('source'):
+        source_link = f'<a class="text-link arrow-link" href="{asset(source["href"], "../")}" target="_blank" rel="noopener">{arrow_text(source["label"])}</a><p class="source-note">{esc(source["note"])}</p>'
     if project.get('extra'):
         extra = project['extra']
         source_link += f'<a class="text-link arrow-link" href="{asset(extra["href"], "../")}" target="_blank" rel="noopener">{arrow_text(extra["title"])}</a>'
@@ -185,8 +195,13 @@ for project in PROJECTS:
         pagination = f'<a href="{previous["id"]}.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="{following["id"]}.html" rel="next">下一件作品 →</a>'
     # 项目说明集中在顶部，全部媒体在其下连续展示，第一项图片优先加载。
     media = project_media(project)
-    content = template('project.html', header=header('../'), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), tools=tools, status=status, focus=esc(project['focus']), source=source_link, steps=steps, media=media, pagination=pagination, lightbox=LIGHTBOX, footer=footer())
-    write(f'projects/{project["id"]}.html', f'{project["title"]} · {SITE["name"]}', content, '../', project['summary'])
+    comparison_cover = project['cover'] if any(item['type'] in ('comparison', 'pairs') for item in project['media']) else None
+    if project.get('focus') or steps or source_link:
+        description = template('partials/description.html', focus=esc(project.get('focus', '')), tools=tools, steps=steps, source=source_link).strip()
+    else:
+        description = f'<ul class="tool-list">{tools}</ul>'
+    content = template('project.html', header=header('../'), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), status=status, description=description, media=media, pagination=pagination, lightbox=LIGHTBOX, footer=footer())
+    write(f'projects/{project["id"]}.html', f'{project["title"]} · {SITE["name"]}', content, '../', project['summary'], comparison_cover)
 
 
 # ── 04 简历：HTML 正文独立保存；最新版 PDF 按原文件提供下载 ─────────────────
