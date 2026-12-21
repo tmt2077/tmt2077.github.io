@@ -173,7 +173,11 @@ def project_media(project):
 LIGHTBOX = '''<dialog class="lightbox" aria-label="作品图片大图浏览"><button type="button" class="lightbox-close" autofocus aria-label="关闭大图">×</button><button type="button" class="lightbox-prev" aria-label="上一张图片">‹</button><figure><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-next" aria-label="下一张图片">›</button><p class="lightbox-count" aria-live="polite"></p></dialog>'''
 BROWSABLE = ordered
 for project in PROJECTS:
-    tools = ''.join(f'<li>{esc(tool)}</li>' for tool in project['tools'])
+    focus = f'<p class="project-focus">{esc(project["focus"])}</p>' if project.get('focus') else ''
+    tools = ''
+    if project.get('show_tools', True) and project.get('tools'):
+        items = ''.join(f'<li>{esc(tool)}</li>' for tool in project['tools'])
+        tools = f'<ul class="tool-list">{items}</ul>'
     steps = ''.join(f'<section><h3>{esc(title)}</h3><p>{esc(body)}</p></section>' for title, body in project.get('steps', []))
     source_link = ''
     if source := project.get('source'):
@@ -197,9 +201,9 @@ for project in PROJECTS:
     media = project_media(project)
     comparison_cover = project['cover'] if any(item['type'] in ('comparison', 'pairs') for item in project['media']) else None
     if project.get('focus') or steps or source_link:
-        description = template('partials/description.html', focus=esc(project.get('focus', '')), tools=tools, steps=steps, source=source_link).strip()
+        description = template('partials/description.html', focus=focus, tools=tools, steps=steps, source=source_link).strip()
     else:
-        description = f'<ul class="tool-list">{tools}</ul>'
+        description = tools
     content = template('project.html', header=header('../'), project_id=esc(project['id']), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), status=status, description=description, media=media, pagination=pagination, lightbox=LIGHTBOX, footer=footer())
     write(f'projects/{project["id"]}.html', f'{project["title"]} · {SITE["name"]}', content, '../', project['summary'], comparison_cover)
 

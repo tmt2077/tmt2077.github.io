@@ -160,12 +160,18 @@ with sync_playwright() as runtime:
         summary_box = page.locator('.project-summary').bounding_box()
         assert summary_box['x'] > title_box['x'] + title_box['width'], project['id']
         assert abs(summary_box['y'] - title_box['y']) < 10, project['id']
-        expect(page.locator('.project-intro .tool-list li')).to_have_text(project['tools'])
+        if project.get('show_tools', True) and project.get('tools'):
+            expect(page.locator('.project-intro .tool-list li')).to_have_text(project['tools'])
+        else:
+            expect(page.locator('.project-intro .tool-list')).to_have_count(0)
         if project.get('focus') or project.get('steps') or project.get('source'):
             description = page.locator('.project-intro .project-description')
             expect(description).to_have_count(1)
             expect(page.locator('.project-description')).to_have_count(1)
-            expect(description.locator('.project-focus')).to_have_text(project.get('focus', ''))
+            if project.get('focus'):
+                expect(description.locator('.project-focus')).to_have_text(project['focus'])
+            else:
+                expect(description.locator('.project-focus')).to_have_count(0)
             expect(description.locator('.project-steps h3')).to_have_text([step[0] for step in project.get('steps', [])])
             expect(description.locator('.project-steps p')).to_have_text([step[1] for step in project.get('steps', [])])
         else:

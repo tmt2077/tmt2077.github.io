@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="我从《黑神话：悟空》的原始数据出发，在 UE5 中重建小雷音寺，还原杨戬与怒目金刚的殿前交锋，并制作了网页试玩版。">
+  <meta name="description" content="从《黑神话：悟空》的原始数据重建小雷音寺，还原杨戬与怒目金刚的殿前交锋。">
   <meta name="author" content="谭雯文">
-  <meta name="version" content="1.7.1">
+  <meta name="version" content="1.7.2">
   <meta name="theme-color" content="#7f1769">
   <meta property="og:type" content="website">
   <meta property="og:title" content="黑神话·小雷音寺逆向 · 坨媽头">
-  <meta property="og:description" content="我从《黑神话：悟空》的原始数据出发，在 UE5 中重建小雷音寺，还原杨戬与怒目金刚的殿前交锋，并制作了网页试玩版。">
+  <meta property="og:description" content="从《黑神话：悟空》的原始数据重建小雷音寺，还原杨戬与怒目金刚的殿前交锋。">
   <meta property="og:image" content="https://tmt2077.github.io/static/assets/works/temple-wide.webp">
   <link rel="canonical" href="https://tmt2077.github.io/projects/arc-071.html">
   <link rel="icon" href="../static/assets/favicon.ico">
@@ -30,11 +30,11 @@
 <main class="project-page content-width" id="main" data-project="arc-071">
   <!-- 06 左侧标题；右侧集中简介、项目说明、工具、制作步骤和文档。文字自然撑高顶部。 -->
   <header class="project-heading">
-    <div class="project-title"><h1>黑神话·小雷音寺逆向</h1><p class="project-subtitle">UE5 场景重建与角色还原</p></div>
+    <div class="project-title"><h1>黑神话·小雷音寺逆向</h1><p class="project-subtitle">场景重建与角色还原</p></div>
     <div class="project-intro">
-      <p class="project-summary">我从《黑神话：悟空》的原始数据出发，在 UE5 中重建小雷音寺，还原杨戬与怒目金刚的殿前交锋，并制作了网页试玩版。</p>
+      <p class="project-summary">从《黑神话：悟空》的原始数据重建小雷音寺，还原杨戬与怒目金刚的殿前交锋。</p>
       <!-- 07 右侧项目说明：focus / tools / steps / source / extra 均来自 projects.json。 -->
-      <section class="project-description" aria-label="项目说明"><h2>项目说明</h2><p class="project-focus">正殿、石阶与偏殿分属不同的子关卡。我以正殿墙体为基准，逐段核对从庭院到殿门的布局。</p><ul class="tool-list"><li>FModel</li><li>Blender</li><li>Python</li><li>Unreal Engine 5</li><li>WebGPU</li></ul><div class="project-steps"><section><h3>01　原始数据解包</h3><p>用 FModel 导出关卡布局、模型、贴图和动画。保留原始资源路径，梳理模型与材质、贴图之间的引用关系，记录动画对应的骨架。</p></section><section><h3>02　场景生成</h3><p>在 Blender 中批量转换模型并保留材质槽顺序。用 Python 解析关卡中各组件的父子关系，计算位置、旋转和缩放，在 UE5 中批量生成正殿、偏殿和石阶。</p></section><section><h3>03　角色还原</h3><p>为杨戬和怒目金刚分别匹配骨架与动作，重建皮肤、衣料和武器材质。逐段回放行走、闪避和出招动作，校准武器挂点，调整发束与衣摆的摆幅。</p></section><section><h3>04　匹配还原</h3><p>对照原作截图，用屋脊、柱列和石阶边缘核对镜头构图，再调整檐下阴影、雪面亮度和远山雾色。让角色从庭院走到殿门，检查脚步与台阶是否贴合。</p></section><section><h3>05　网页端转换</h3><p>将场景网格、贴图和骨骼动画转换为浏览器可读取的格式。预先烘焙场景光照，保留角色的实时阴影和雪地脚印。网页端使用 WebGPU 渲染，并兼容 WebGL 2。</p></section></div><div class="project-sources"><a class="text-link arrow-link" href="https://tmt2077.github.io/arc-071/#Wu4iMokXWq731VTorrNtsSM14OoqlrAll8KkiXRwNcg" target="_blank" rel="noopener"><span class="link-label">进入试玩</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">建议使用桌面版 Chrome 或 Edge 试玩，并开启硬件加速。</p><a class="text-link arrow-link" href="https://github.com/tmt2077/arc-071" target="_blank" rel="noopener"><span class="link-label">查看 GitHub 项目</span><span class="link-arrow" aria-hidden="true">↗</span></a></div></section>
+      <section class="project-description" aria-label="项目说明"><h2>项目说明</h2><div class="project-steps"><section><h3>01　原始数据解包</h3><p>提取关卡布局、模型、贴图和动画。</p></section><section><h3>02　场景生成</h3><p>按原始坐标重建正殿、偏殿和石阶。</p></section><section><h3>03　角色还原</h3><p>还原两名角色的装束、武器和招式。</p></section><section><h3>04　匹配还原</h3><p>对照原作校准构图、积雪与光影。</p></section><section><h3>05　网页端转换</h3><p>将场景和战斗交互移植到浏览器。</p></section></div><div class="project-sources"><a class="text-link arrow-link" href="https://tmt2077.github.io/arc-071/#Wu4iMokXWq731VTorrNtsSM14OoqlrAll8KkiXRwNcg" target="_blank" rel="noopener"><span class="link-label">进入试玩</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">建议在电脑上试玩。</p><a class="text-link arrow-link" href="https://github.com/tmt2077/arc-071" target="_blank" rel="noopener"><span class="link-label">查看 GitHub 项目</span><span class="link-arrow" aria-hidden="true">↗</span></a></div></section>
     </div>
   </header>
 

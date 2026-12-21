@@ -156,6 +156,12 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 .project-description p { font-size: 14px; line-height: 1.9; }
 .project-steps p { margin: 0; }
 .project-steps section + section { margin-top: 20px; }
+/* 小雷音寺的五步流程在桌面端每步一行。 */
+[data-project="arc-071"] .project-steps section + section { margin-top: 12px; }
+@media (min-width: 600px) {
+  [data-project="arc-071"] .project-steps section { display: grid; grid-template-columns: 10em 1fr; align-items: baseline; }
+  [data-project="arc-071"] .project-steps h3 { margin: 0; }
+}
 .project-sources { margin-top: 24px; font-size: 13px; }
 .project-description .source-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
 .project-sources > .text-link + .text-link, .project-sources > p + .text-link { display: inline-block; margin-top: 12px; }
