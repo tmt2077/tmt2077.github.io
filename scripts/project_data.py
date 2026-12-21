@@ -27,3 +27,9 @@ def load_projects():
         home['hidden'] = mode == '隐藏'
         home['category_only'] = mode == '仅分类'
     return projects
+
+
+def project_order(project):
+    """置顶优先，其次是视频预览，组内按 order 排列。"""
+    home = project['home']
+    return (not home.get('pinned'), not home.get('preview'), home['order'])

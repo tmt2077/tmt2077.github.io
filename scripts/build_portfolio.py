@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from string import Template
 
-from project_data import load_projects
+from project_data import load_projects, project_order
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = json.loads((ROOT / 'contents/site.json').read_text())
@@ -105,16 +105,20 @@ def home_entry(project):
     if info.get('collage'):
         media_class += ' entry-media--collage'
         visual = ''.join(f'<img class="entry-collage-image" src="{asset(item["src"])}" width="{int(item["width"])}" height="{int(item["height"])}" alt="{esc(item["alt"])}" style="object-position:{esc(item.get("position", "center"))}" loading="lazy" decoding="async">' for item in info['collage'])
-    cover = f'<a class="{media_class}" href="projects/{esc(project["id"])}.html" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])};--cover-fit:{image_fit}" aria-label="查看{esc(project["title"])}">{visual}{badge}</a>'
+    detail_url = f'projects/{esc(project["id"])}.html'
+    main_url = asset(project['source']['href']) if info.get('play') else detail_url
+    primary_label = '进入试玩' if info.get('play') else '查看项目'
+    cover = f'<a class="{media_class}" href="{main_url}" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])};--cover-fit:{image_fit}" aria-label="{primary_label} · {esc(project["title"])}">{visual}{badge}</a>'
     # 首页文字层级：标题 → 副标题 → 简短介绍；技术细目留在详情页。
     summary = f'<p class="entry-summary">{esc(info.get("summary", project["summary"]))}</p>'
-    copy = f'<div class="entry-copy"><h3><a href="projects/{esc(project["id"])}.html">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p>{summary}<a class="text-link entry-link arrow-link" href="projects/{esc(project["id"])}.html">{arrow_text("查看项目")}</a></div>'
+    process_link = f'<a class="text-link process-link" href="{detail_url}">查看流程</a>' if info.get('play') else ''
+    copy = f'<div class="entry-copy"><h3><a href="{main_url}">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p>{summary}<a class="text-link entry-link arrow-link" href="{main_url}">{arrow_text(primary_label)}</a>{process_link}</div>'
     cats = ' '.join(project['categories'])
     return f'<article class="work-entry" data-categories="{esc(cats)}" data-category-only="{str(info.get("category_only", False)).lower()}" data-project="{esc(project["id"])}">{cover}{copy}</article>'
 
 
-# 有 5 秒预览的作品优先，同组内再按 home.order 排列；分类与详情导航复用该顺序。
-ordered = [p for p in sorted(PROJECTS, key=lambda p: (not bool(p['home'].get('preview')), p['home']['order'])) if not p['home'].get('hidden')]
+# 置顶作品优先，其次是有 5 秒预览的作品，同组内再按 home.order 排列；分类与详情导航复用该顺序。
+ordered = [p for p in sorted(PROJECTS, key=project_order) if not p['home'].get('hidden')]
 entries = ''.join(home_entry(p) for p in ordered if not p['home'].get('category_only'))
 entries += '<div hidden id="category-storage">' + ''.join(home_entry(p) for p in ordered if p['home'].get('category_only')) + '</div>'
 copy = SITE['home']

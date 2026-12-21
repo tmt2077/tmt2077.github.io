@@ -18,9 +18,73 @@
     "media_sections": "工具集详情分区；每项 id/title/summary 决定分区标题，media[].section 指定归属。",
     "media.section": "工具集媒体的分区 id，可在同一分区放视频和图像，按数组顺序展示。",
     "home.summary": "可单独设置首页简介；未填写时沿用项目 summary。",
-    "home.collage": "首页图片合集，五条局部竖图从左到右并排；每项包含 src、width、height、alt、position。"
+    "home.collage": "首页图片合集，五条局部竖图从左到右并排；每项包含 src、width、height、alt、position。",
+    "home.pinned": "true 将卡片排在视频作品之前。home.play 为 true 时，封面、标题与试玩按钮直达 source.href。"
   },
   "projects": [
+    {
+      "id": "arc-071",
+      "title": "雪阙 · ARC 071",
+      "subtitle": "WebGPU / WebGL 2 实时交互场景",
+      "category": "environment",
+      "categories": [
+        "environment"
+      ],
+      "label": "实时渲染",
+      "tools": [
+        "WebGPU",
+        "WebGL 2",
+        "WebAssembly",
+        "Web Worker"
+      ],
+      "summary": "在风雪中与守卫交手，沿石阶登上大殿。按 V 拉近镜头，可以观察发束和衣摆随动作摆动。拉远镜头，远山由多层遮罩构成，近处的石阶随距离调入更精细的几何模型。",
+      "focus": "从资源解包到实时还原，先让角色和场景动起来，再把细节补到镜头前。",
+      "steps": [
+        [
+          "01　分块下载与解包",
+          "浏览器优先下载角色网格、动作、音轨和场景基础层。独立线程负责解包，主线程同时预编译着色器，减少进入场景前的等待。"
+        ],
+        [
+          "02　重建几何与材质",
+          "将压缩的顶点位置、纹理坐标和法线还原为可绘制的表面，为角色绑定贴图和骨骼动作。WebGPU 和 WebGL 2 共用同一套资源。"
+        ],
+        [
+          "03　还原光影与运动",
+          "将预计算光照与实时角色阴影叠加，让脚步在雪面留下形变。用 WebAssembly 模拟发束和布料，让它们随转身、闪避和出招产生惯性。"
+        ],
+        [
+          "04　按视野补齐细节",
+          "进入场景后分帧上传高清贴图，根据相机距离、可见范围和显存预算调入几何细节。按 I 查看帧时间和资源加载进度。"
+        ]
+      ],
+      "cover": "static/assets/works/arc-071/cover.svg",
+      "home": {
+        "pinned": true,
+        "play": true,
+        "order": 0,
+        "aspect": "16 / 9",
+        "position": "center",
+        "summary": "浏览器分块解包资源，还原角色动作和雪中殿阁，再按视野补齐高清贴图与几何细节。登阶迎战时，留意脚下的雪痕和随身形摆动的衣袂。"
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "static/assets/works/arc-071/cover.svg",
+          "width": 1440,
+          "height": 810,
+          "caption": "雪阙 · 北境之冬｜项目主题插画"
+        }
+      ],
+      "source": {
+        "href": "https://tmt2077.github.io/arc-071/#Wu4iMokXWq731VTorrNtsSM14OoqlrAll8KkiXRwNcg",
+        "label": "进入试玩",
+        "note": "建议使用桌面版 Chrome 或 Edge，开启硬件加速。首次加载约 135–141 MiB。点击「入殿」后用 WASD 移动，按 H 查看招式。"
+      },
+      "extra": {
+        "title": "查看 GitHub 项目",
+        "href": "https://github.com/tmt2077/arc-071"
+      }
+    },
     {
       "id": "resource-cleanup",
       "title": "资源清理与资产规范",
