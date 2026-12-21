@@ -14,6 +14,9 @@ function setupComparison(figure) {
   const status = figure.querySelector(".compare-status");
   const zoom = figure.querySelector(".compare-zoom");
   const full = figure.querySelector(".compare-full");
+  const native = new Set((figure.dataset.native || "").split(" "));
+  const group = figure.dataset.sync;
+  const detailText = figure.querySelector(".compare-detail");
   const clamp = (v, limit) => Math.min(limit, Math.max(-limit, v));
   let current = strip.querySelector("[aria-current]");
   let models = selectors.map(select => select.value);
@@ -61,7 +64,7 @@ function setupComparison(figure) {
     const next = selectors.map(select => select.value);
     const labels = selectors.map(select => select.selectedOptions[0].textContent);
     const detail = scale > 1 || figure.classList.contains("is-full");
-    const sources = next.map(key => figure.dataset.folder + "/" + view.dataset.view + "-" + key + (detail ? "-4k" : "") + ".webp");
+    const sources = next.map(key => figure.dataset.folder + "/" + view.dataset.view + "-" + key + (detail && !native.has(key) ? "-4k" : "") + ".webp");
     const name = view.textContent.trim();
     status.hidden = true;
     const timer = setTimeout(() => {
@@ -87,6 +90,7 @@ function setupComparison(figure) {
       models = next;
       current.setAttribute("aria-current", "true");
       caption.textContent = name;
+      if (detailText) detailText.textContent = view.dataset.detail;
       status.hidden = true;
       reveal(current);
     } catch {
@@ -108,11 +112,24 @@ function setupComparison(figure) {
       render();
     });
   });
-  function choose(view) {
+  function choose(view, sync = true) {
     selected = view;
     scale = 1;
     transform(0, 0);
     render();
+    if (group && sync) {
+      figure.dispatchEvent(new CustomEvent("compare-view-change", {
+        bubbles: true, detail: { group, view: view.dataset.view }
+      }));
+    }
+  }
+  // 联动只切换建筑，保留每组自己的左右选项和滑杆位置。
+  if (group) {
+    document.addEventListener("compare-view-change", event => {
+      if (event.target === figure || event.detail.group !== group) return;
+      const view = views.find(link => link.dataset.view === event.detail.view);
+      if (view && view !== selected) choose(view, false);
+    });
   }
   function stepView(step) {
     choose(views[(views.indexOf(selected) + step + views.length) % views.length]);
@@ -185,3 +202,18 @@ function setupComparison(figure) {
   reveal(current);
   new ResizeObserver(() => reveal(current)).observe(strip);
 }
+
+// 工序图组的原图仍使用作品集原有的大图浏览器。
+document.querySelectorAll(".gallery-switch").forEach(controls => {
+  const buttons = [...controls.querySelectorAll("button")];
+  const panels = [...controls.parentElement.querySelectorAll(".gallery-panel")];
+  function show(index) {
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index;
+      buttons[i].setAttribute("aria-pressed", String(i === index));
+    });
+  }
+  buttons.forEach((button, index) => button.addEventListener("click", () => show(index)));
+  show(0);
+  controls.hidden = false;
+});

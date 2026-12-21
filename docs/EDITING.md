@@ -130,6 +130,16 @@ python scripts/build_portfolio.py
 
 悬崖截图来自 RockView 4K 的 High、F、A 三版。独立砂岩截图来自 Rock04 AO 实测页，比较 AO 时应选择同面数的纯白与烘焙版本。五组灰模来自减面实测页。
 
+## 建筑低模
+
+`ai-architecture` 在首页和 AI 分类中紧跟 `ai-workflow`。编辑 `contents/projects.json` 修改标题和图注。图片位于 `static/assets/works/millhaven/`。
+
+- 两个 `comparison` 使用相同的 `sync`、`views` 和 `initial`，按建筑键同步选择。每组 `models` 的前两项指定默认左右图。第二组的 `details` 记录 UE 读取的 LOD 0 三角面数。
+- `buildings` 中的 `art` 仅展示原作对照图内的新版彩色画面，保留原画面标识和作者链接。`native` 指定图像使用原生分辨率。请勿给原画人为添加 4K 放大版。
+- `lit` 是 4K UE 实拍，`wire` 隐藏了藤蔓一类的植被面片，`all` 显示完整三角网格。每个选项都使用同一栋的同一机位。三种图均提供标准和 `-4k` 文件，另有一张 `-thumb` 缩略图。
+- `gallery` 按 `groups` 显示制作过程。每组 `images` 的键是文件名主体，值是图注。`preview_suffix` 和 `full_suffix` 分别用于预览与大图。无脚本时所有组都直接显示。
+- `blender` 为独立视口截图，`sd` 包含 Poly Haven 扫描图、按原参数重跑的 SDXL 中间帧和 UE 贴图，`detail` 是新拍的六栋建筑门面。
+
 ## 生成、检查和提交
 
 ```sh

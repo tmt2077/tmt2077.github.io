@@ -5,7 +5,7 @@
     "home.order": "首页先排有 preview 的作品，再排静态作品；同组内数字越小越靠前。",
     "home.aspect": "仅控制首页封面裁切比例，不改变详情图原比例。",
     "cover": "首页封面，可替换为自己的 WebP/JPG/PNG。",
-    "media": "详情页图片与视频，按数组顺序显示；type 为 image、video、comparison（同机位拉线对比）或 pairs（成对静帧）。",
+    "media": "详情页图片与视频，按数组顺序显示；type 为 image、video、comparison（同机位拉线对比）、pairs（成对静帧）或 gallery（制作图组）。",
     "media.layout": "统一为 full，每项图片或视频独占整行；旧 half 值也按整行展示。",
     "media.placeholder": "true 显示待替换标注。视频没有 src 时不会创建虚假的播放控件。",
     "media.source": "既有 PDF 图像的导出来源；新上传作品可以省略。",
@@ -127,7 +127,7 @@
       "cover": "static/assets/works/ink-world-thumb.webp",
       "home": {
         "pinned": true,
-        "order": 2,
+        "order": 3,
         "aspect": "16 / 9",
         "position": "center",
         "summary": "以山林亭阁为背景，用水墨笔触刻画山石、草木与持剑人。跟随角色从行走到出招，观察衣料上的墨色变化和技能爆发时的粒子与折射。",
@@ -1331,6 +1331,241 @@
               "before": "static/assets/works/rock/geometry/4-1999996.webp",
               "after": "static/assets/works/rock/geometry/4-3072.webp",
               "label": "1,999,996 → 3,072 面"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-architecture",
+      "title": "AI管线-原画建筑生成低模",
+      "subtitle": "Game-Ready Architecture from Concept Art",
+      "label": "AI 全生产流程",
+      "category": "ai",
+      "categories": [
+        "ai"
+      ],
+      "tools": [
+        "Blender MCP",
+        "SDXL",
+        "Unreal Engine 5.8"
+      ],
+      "summary": "六栋街区建筑按原作视角在 UE 中重新布光拍摄。点选缩略图，两组对比会同步切换建筑。拖动分隔线可查看原画、贴图和布线的差别。",
+      "home": {
+        "pinned": true,
+        "order": 2,
+        "aspect": "16 / 9",
+        "position": "center",
+        "summary": "从原画重建六栋街区建筑。拖动滑杆对照原作与 UE 实拍，切换线框查看模型布线。"
+      },
+      "cover": "static/assets/works/millhaven/buildings/woodfire-lit.webp",
+      "media": [
+        {
+          "type": "comparison",
+          "folder": "static/assets/works/millhaven/buildings",
+          "initial": "woodfire",
+          "sync": "millhaven",
+          "unit": "栋建筑",
+          "group_label": "选择建筑",
+          "views": {
+            "woodfire": "披萨店",
+            "diner": "公路餐厅",
+            "greenhouse": "园艺店",
+            "recordhall": "唱片行",
+            "cellars": "酒庄",
+            "foundry": "转运仓库"
+          },
+          "caption": "原画与实拍",
+          "models": {
+            "art": "原画参考",
+            "lit": "UE 5.8 实拍"
+          },
+          "native": [
+            "art"
+          ],
+          "credit": {
+            "href": "https://edgar_a_martinez.artstation.com/projects/eJnEW3",
+            "label": "原作参考 · Edgar A. Martinez"
+          },
+          "note": "原画参考取自 Naughty Dog《The Last of Us Part I》的比尔镇场景。UE 截图来自独立重建的街区。"
+        },
+        {
+          "type": "comparison",
+          "folder": "static/assets/works/millhaven/buildings",
+          "initial": "woodfire",
+          "sync": "millhaven",
+          "unit": "栋建筑",
+          "group_label": "选择建筑",
+          "views": {
+            "woodfire": "披萨店",
+            "diner": "公路餐厅",
+            "greenhouse": "园艺店",
+            "recordhall": "唱片行",
+            "cellars": "酒庄",
+            "foundry": "转运仓库"
+          },
+          "caption": "贴图与布线",
+          "models": {
+            "lit": "贴图模型",
+            "wire": "建筑线框",
+            "all": "完整线框"
+          },
+          "details": {
+            "woodfire": "LOD 0 · 建筑 60,835 面 · 含植被 61,371 面",
+            "diner": "LOD 0 · 建筑 56,527 面 · 含植被 56,805 面",
+            "greenhouse": "LOD 0 · 建筑 65,846 面 · 含植被 66,918 面",
+            "recordhall": "LOD 0 · 建筑 136,800 面 · 含植被 137,134 面",
+            "cellars": "LOD 0 · 建筑 101,434 面 · 含植被 101,932 面",
+            "foundry": "LOD 0 · 建筑 98,179 面 · 含植被 98,777 面"
+          },
+          "note": "切换到完整线框，可以看到藤蔓和草丛的透明面片。"
+        },
+        {
+          "type": "gallery",
+          "caption": "Blender 建模与烘焙",
+          "folder": "static/assets/works/millhaven/blender",
+          "width": 2160,
+          "height": 1340,
+          "groups": [
+            {
+              "label": "六栋灰模",
+              "note": "先按楼层、开间和门窗比例搭出体块，再补上转角、挑檐和室外楼梯。",
+              "images": {
+                "models": "六栋建筑的 LOD 0 合计 522,937 个三角面。"
+              }
+            },
+            {
+              "label": "转角布线",
+              "note": "唱片行的八角窗塔连接两侧店面。圆形招牌和窗框沿轮廓分段。",
+              "images": {
+                "topology": "唱片行转角的招牌、窗套和门廊"
+              }
+            },
+            {
+              "label": "UV 展开",
+              "note": "UV0 控制材质平铺和饰条取样，UV1 独立展开，用来定位墙脚污渍和檐下水痕。",
+              "images": {
+                "uv": "披萨店的第二套 UV 与模型预览"
+              }
+            },
+            {
+              "label": "法线烘焙",
+              "note": "用 Cycles 把八组高模截面的起伏烘焙到一张 4K 法线贴图上。",
+              "images": {
+                "bake": "左为高模饰条，右为烘焙得到的切线空间法线。"
+              }
+            },
+            {
+              "label": "饰条图集",
+              "note": "门窗包边、栏杆和檐口共用一张饰条图集。每一行对应一组截面。",
+              "images": {
+                "atlas": "高模截面与 Trim Sheet 基础色"
+              }
+            },
+            {
+              "label": "材质预览",
+              "note": "组装墙体、窗框和招牌后，在 Blender 中核对贴图方向和尺度。",
+              "images": {
+                "surface": "唱片行的贴图预览"
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "caption": "SDXL 扫描纹理再加工",
+          "note": "用真实扫描图做图生图，截取去噪过程中的中间帧。保留原图的细小颗粒，用 SDXL 调整大面积色差，再配准基础色与法线。",
+          "folder": "static/assets/works/millhaven/sd",
+          "width": 368,
+          "height": 368,
+          "strip": true,
+          "preview_suffix": "-sm",
+          "groups": [
+            {
+              "label": "红砖",
+              "note": "重绘强度 0.285 · 随机种子 917446 · 实际去噪 11 步",
+              "source": {
+                "label": "Poly Haven / brick_wall_09",
+                "href": "https://polyhaven.com/a/brick_wall_09"
+              },
+              "images": {
+                "brick-scan": "扫描底图",
+                "brick-start": "第 1 步",
+                "brick-mid": "第 6 步",
+                "brick-out": "第 11 步 · 输出",
+                "brick-color": "UE 基础色",
+                "brick-normal": "UE 法线"
+              }
+            },
+            {
+              "label": "灰泥",
+              "note": "重绘强度 0.390 · 随机种子 917612 · 实际去噪 15 步",
+              "source": {
+                "label": "Poly Haven / painted_plaster_wall",
+                "href": "https://polyhaven.com/a/painted_plaster_wall"
+              },
+              "images": {
+                "plaster-scan": "扫描底图",
+                "plaster-start": "第 1 步",
+                "plaster-mid": "第 8 步",
+                "plaster-out": "第 15 步 · 输出",
+                "plaster-color": "UE 基础色",
+                "plaster-normal": "UE 法线"
+              }
+            },
+            {
+              "label": "木板",
+              "note": "重绘强度 0.285 · 随机种子 917778 · 实际去噪 11 步",
+              "source": {
+                "label": "Poly Haven / weathered_planks",
+                "href": "https://polyhaven.com/a/weathered_planks"
+              },
+              "images": {
+                "wood-scan": "扫描底图",
+                "wood-start": "第 1 步",
+                "wood-mid": "第 6 步",
+                "wood-out": "第 11 步 · 输出",
+                "wood-color": "UE 基础色",
+                "wood-normal": "UE 法线"
+              }
+            },
+            {
+              "label": "金属",
+              "note": "重绘强度 0.285 · 随机种子 917944 · 实际去噪 11 步",
+              "source": {
+                "label": "Poly Haven / metal_plate_02",
+                "href": "https://polyhaven.com/a/metal_plate_02"
+              },
+              "images": {
+                "metal-scan": "扫描底图",
+                "metal-start": "第 1 步",
+                "metal-mid": "第 6 步",
+                "metal-out": "第 11 步 · 输出",
+                "metal-color": "UE 基础色",
+                "metal-normal": "UE 法线"
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "caption": "UE 5.8 门面细节",
+          "folder": "static/assets/works/millhaven/detail",
+          "width": 640,
+          "height": 360,
+          "full_suffix": "-large",
+          "groups": [
+            {
+              "label": "街道近景",
+              "note": "沿街走近，查看每栋建筑的招牌、门窗和表面磨损。",
+              "images": {
+                "woodfire": "披萨店 · 木廊与遮阳篷",
+                "diner": "公路餐厅 · 橱窗与封板",
+                "greenhouse": "园艺店 · 店招与玻璃棚",
+                "recordhall": "唱片行 · 转角与圆形招牌",
+                "cellars": "酒庄 · 入口与木桶",
+                "foundry": "转运仓库 · 钢梯与砖墙"
+              }
             }
           ]
         }

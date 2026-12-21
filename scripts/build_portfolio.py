@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from string import Template
 
-from comparison import comparison, pairs
+from comparison import comparison, gallery, pairs
 from project_data import load_projects, project_order
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,8 +78,8 @@ def footer():
 def document(title, content, prefix='', path='', description=None, comparison_cover=None):
     page_assets = ''
     if comparison_cover:
-        page_assets = (f'\n  <link rel="stylesheet" href="{prefix}static/css/comparison.css">'
-                       f'\n  <script src="{prefix}static/js/comparison.js" defer></script>')
+        page_assets = (f'\n  <link rel="stylesheet" href="{prefix}static/css/comparison.css?v={esc(VERSION)}">'
+                       f'\n  <script src="{prefix}static/js/comparison.js?v={esc(VERSION)}" defer></script>')
     rendered = template('base.html', page_assets=page_assets, share_image=esc(comparison_cover or 'static/assets/works/temple-wide.webp'), title=esc(title), description=esc(description or SITE['home']['about']), author=esc(SITE['full_name']), version=esc(VERSION), prefix=prefix, path=esc(path), content=content)
     return '\n'.join(line.rstrip() for line in rendered.splitlines()) + '\n'
 
@@ -136,6 +136,8 @@ write('index.html', f'{SITE["name"]} {SITE["name_en"]} · {SITE["role"]}作品�
 def render_media(item, first=False):
     if item['type'] == 'comparison':
         return comparison(item, first)
+    if item['type'] == 'gallery':
+        return gallery(item)
     if item['type'] == 'pairs':
         return pairs(item)
     prefix = '../'
@@ -200,7 +202,7 @@ for project in PROJECTS:
         pagination = f'<a href="{previous["id"]}.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="{following["id"]}.html" rel="next">下一件作品 →</a>'
     # 项目说明集中在顶部，全部媒体在其下连续展示，第一项图片优先加载。
     media = project_media(project)
-    comparison_cover = project['cover'] if any(item['type'] in ('comparison', 'pairs') for item in project['media']) else None
+    comparison_cover = project['cover'] if any(item['type'] in ('comparison', 'pairs', 'gallery') for item in project['media']) else None
     if project.get('focus') or steps or source_link:
         description = template('partials/description.html', focus=focus, tools=tools, steps=steps, source=source_link).strip()
     else:

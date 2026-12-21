@@ -1,6 +1,6 @@
 # 坨媽头 tmt · 渲染 / 技术美术作品集
 
-[访问网站](https://tmt2077.github.io/) · **v1.7.4** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
+[访问网站](https://tmt2077.github.io/) · **v1.8.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
 
 ![网站预览](screenshot_full.png)
 
@@ -72,7 +72,13 @@ python scripts/export_videos.py --source /path/to/2025作品集.mp4 --batch tool
 
 [查看对比](https://tmt2077.github.io/projects/ai-workflow.html) · [更新图片](docs/EDITING.md#岩石减面与烘焙)
 
-“AI自动化岩石减面”卡片位于水墨合集前，也收录在“AI全生产流程”分类中。拖动分隔线对比同一视角的模型，放大或全屏时加载 4K 图片。
+“AI自动化岩石减面”卡片位于小雷音寺之后，也收录在“AI全生产流程”分类中。拖动分隔线对比同一视角的模型，放大或全屏时加载 4K 图片。
+
+## AI管线-原画建筑生成低模
+
+[查看六栋建筑](https://tmt2077.github.io/projects/ai-architecture.html) · [更新图片](docs/EDITING.md#建筑低模)
+
+新卡片紧跟岩石减面，位于水墨合集之前。选中一栋楼，上下两组对比图会同时更新。第一组使用 [Edgar A. Martinez 在 ArtStation 展示的比尔镇场景](https://edgar_a_martinez.artstation.com/projects/eJnEW3)与新拍的 UE 实景，第二组比较本项目的贴图与线框。原作画面版权归各自权利人所有，不适用代码许可。
 
 每轮提交更新 `VERSION` 与 `CHANGELOG.md`，提交备注同时写明版本、改动与验证结果。
 

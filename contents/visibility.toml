@@ -5,6 +5,7 @@
 
 arc-071                = "显示"  # 黑神话·小雷音寺逆向
 ai-workflow            = "显示"  # 岩石减面与烘焙
+ai-architecture        = "显示"  # AI管线-原画建筑生成低模
 ink-series             = "显示"  # 水墨合集（山林、材质、角色、技能）
 resource-cleanup       = "显示"  # 资源清理与资产规范
 scene-material-system  = "显示"  # 场景材质系统

@@ -1,10 +1,10 @@
-<figure class="project-figure comparison" data-folder="$folder">
+<figure class="project-figure comparison" data-folder="$folder"$attributes>
   <figcaption>
     <h2>$title</h2>
     <div class="compare-camera">
-      <button type="button" class="compare-prev" aria-label="上一视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="compare-prev" aria-label="上一${unit}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <span class="compare-view" aria-live="polite">$view</span>
-      <button type="button" class="compare-next" aria-label="下一视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" class="compare-next" aria-label="下一${unit}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
     <div class="compare-tools">
       <button type="button" class="compare-zoom" aria-pressed="false">
@@ -29,5 +29,5 @@
     <div class="compare-labels">$selectors</div>
     <span class="compare-status" role="status" hidden></span>
   </div>
-  <div class="compare-views" role="group" aria-label="$title 视角" style="--count:$count">$thumbs</div>
+  <div class="compare-views" role="group" aria-label="$title $group_label" style="--count:$count">$thumbs</div>$footnote
 </figure>

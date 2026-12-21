@@ -150,3 +150,88 @@ body:has(.comparison.is-full) { overflow: hidden; }
 @media print {
   .comparison .compare-tools, .compare-range, .compare-line, .compare-views { display: none; }
 }
+
+/* 建筑对照图保留原作署名与逐栋实测面数。 */
+[data-project="ai-architecture"] .project-heading h1 {
+  font-size: clamp(30px, 3.5vw, 58px);
+}
+.comparison[data-sync] .compare-camera button {
+  display: grid; place-items: center; background: none; border: none; color: var(--pink);
+  min-width: 32px; min-height: 36px; padding: 0;
+}
+.comparison[data-sync] .compare-camera svg { width: 18px; height: 18px; }
+.comparison[data-sync].is-full .compare-camera button { color: white; }
+.compare-footnote {
+  display: flex; gap: 4px 18px; flex-wrap: wrap; align-items: baseline;
+  font-size: 13px; line-height: 1.75; margin: 12px 4px 0; color: var(--muted);
+}
+.compare-footnote .text-link { font-size: inherit; }
+.compare-detail { color: var(--ink); font-variant-numeric: tabular-nums; }
+.is-full .compare-footnote { display: none; }
+
+/* 工序切换与放大共用站内的图片浏览方式。 */
+.process-gallery { min-width: 0; }
+.process-gallery h2 { margin: 0; font-size: clamp(20px, 1.7vw, 26px); font-weight: 500; }
+.process-gallery p, .gallery-panel figcaption {
+  font-size: 14px; margin: 8px 0 0; line-height: 1.9; color: var(--muted);
+}
+.gallery-switch {
+  display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 2.5vw, 40px);
+  margin-top: 12px; border-bottom: 1px solid var(--line);
+}
+.gallery-switch button {
+  border: 0; background: none; color: var(--ink); font-size: 15px;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 0;
+}
+.gallery-switch button:hover, .gallery-switch button[aria-pressed="true"] { color: var(--pink); }
+.gallery-switch button[aria-pressed="true"] { border-color: currentColor; font-weight: 600; }
+.gallery-panel { margin: 14px 0 0; }
+.gallery-panel figcaption { font-variant-numeric: tabular-nums; }
+.gallery-panel figcaption b { margin-right: 12px; font-weight: 600; color: var(--ink); }
+.gallery-switch:not([hidden]) ~ .gallery-panel b { display: none; }
+.gallery-panel figcaption a { font-size: inherit; margin-left: 10px; }
+.gallery-images {
+  margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 22px);
+}
+.gallery-images--strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gallery-images a { min-width: 0; display: block; color: var(--muted); cursor: zoom-in; }
+.gallery-images a:only-child { grid-column: 1 / -1; }
+.gallery-images img { width: 100%; height: auto; display: block; }
+.gallery-images span { display: block; text-align: center; font-size: 13px; padding-top: 8px; }
+.gallery-images a:hover { color: var(--pink); }
+@media (max-width: 1050px) {
+  [data-project="ai-architecture"] .project-heading h1 { font-size: min(42px, calc((100vw - 48px) / 11.7)); }
+}
+@media (max-width: 759px) {
+  .comparison[data-sync] > figcaption { gap: 4px; }
+  .comparison[data-sync] .compare-camera { margin-left: auto; }
+  .comparison[data-sync] .compare-tools { margin-left: 4px; gap: 10px; }
+  .comparison[data-sync].is-full .compare-camera { margin-left: 0; }
+  .comparison[data-sync].is-full .compare-tools { margin-left: auto; }
+  .compare-footnote { display: grid; margin: 10px 6px 0; font-size: 12px; }
+  .process-gallery { margin: 40px 6px 0; }
+  .gallery-switch { gap: 0 16px; }
+  .gallery-switch button { font-size: 14px; }
+  .gallery-images { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 15px; }
+  .gallery-images--strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery-images span { padding-top: 6px; font-size: 12px; }
+  .gallery-panel figcaption a { display: block; margin-left: 0; }
+}
+@media (min-width: 581px) and (max-width: 759px) {
+  .comparison[data-sync] .compare-views { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .comparison[data-sync] .compare-views { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 11px; }
+  .comparison[data-sync] .compare-views span { margin-top: 3px; }
+  .gallery-switch:has(:nth-child(6)) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 10px; }
+}
+@media (max-width: 440px) {
+  .comparison[data-sync] h2 { font-size: clamp(16px, 4.8vw, 20px); white-space: nowrap; }
+  .comparison[data-sync] .compare-camera button { min-width: 28px; }
+  .comparison[data-sync] .compare-tools { gap: 4px; }
+  .comparison[data-sync]:not(.is-full) .compare-tools button { width: 32px; }
+  .comparison[data-sync]:not(.is-full) .compare-tools button span {
+    position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+  }
+}

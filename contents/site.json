@@ -63,7 +63,7 @@
     }
   ],
   "home": {
-    "_说明": "置顶作品按 home.order 排序，岩石减面与烘焙在全部作品和 AI 分类中显示。",
+    "_说明": "置顶作品按 home.order 排序。岩石减面和建筑低模依次显示在全部作品与 AI 全生产流程中。",
     "eyebrow": "PORTFOLIO",
     "title": "作品集",
     "about_title": "关于我",

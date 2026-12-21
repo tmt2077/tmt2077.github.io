@@ -120,20 +120,27 @@ with sync_playwright() as runtime:
     print(f'PASS: 连续 {len(NORMAL_PROJECTS)} 项作品、无展开按钮、分隔线、卡片字体层级与透明人物 75% 饱和度。', flush=True)
 
     page.locator('[data-filter="ai"]').click()
-    expect(page.locator('.work-entry')).to_have_count(1)
-    expect(page.locator('.work-entry')).to_have_attribute('data-project', 'ai-workflow')
+    ai_projects = [p for p in ACTIVE_PROJECTS if 'ai' in p['categories']]
+    ai_ids = [p['id'] for p in ai_projects]
+    expect(page.locator('.work-entry')).to_have_count(len(ai_projects))
+    assert page.locator('.work-entry').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)') == ai_ids
     expect(page.locator('.placeholder-badge')).to_have_count(0)
     ai = next(p for p in PROJECTS if p['id'] == 'ai-workflow')
-    expect(page.locator('.work-entry img')).to_have_attribute('src', ai['cover'])
-    card_title = ai['home'].get('title') or ai['title']
-    expect(page.locator('.work-entry h3')).to_have_text(card_title)
-    expect(page.locator('.work-entry img')).to_have_attribute('alt', card_title)
+    for project in ai_projects:
+        card = page.locator(f'.work-entry[data-project="{project["id"]}"]')
+        card_title = project['home'].get('title') or project['title']
+        expect(card.locator('img')).to_have_attribute('src', project['cover'])
+        expect(card.locator('h3')).to_have_text(card_title)
+        expect(card.locator('img')).to_have_attribute('alt', card_title)
+    if {'ai-workflow', 'ai-architecture'} <= set(ai_ids):
+        assert ai_ids.index('ai-architecture') == ai_ids.index('ai-workflow') + 1
     page.locator('[data-filter="procedural"]').click()
     expect(page.locator('.work-entry')).to_have_count(sum('procedural' in p['categories'] for p in PROJECTS if not p['home'].get('hidden')))
     page.go_back(wait_until='networkidle')
-    expect(page.locator('.work-entry')).to_have_attribute('data-project', 'ai-workflow')
+    expect(page.locator('.work-entry')).to_have_count(len(ai_projects))
     page.reload(wait_until='networkidle')
-    expect(page.locator('.work-entry')).to_have_count(1)
+    expect(page.locator('.work-entry')).to_have_count(len(ai_projects))
+    assert page.locator('.work-entry').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)') == ai_ids
     page.locator('[data-filter="environment"]').click()
     expect(page.locator('.work-entry')).to_have_count(sum('environment' in p['categories'] for p in PROJECTS if not p['home'].get('hidden')))
     print('PASS: AI 独立分类、其他分类、地址刷新和浏览器返回。', flush=True)
@@ -195,6 +202,7 @@ with sync_playwright() as runtime:
             assert abs(box['width'] - parent_box['width']) < 1, project['id']
         image_count = sum(item['type'] == 'image' for item in project['media'])
         image_count += sum(2 * len(item['items']) for item in project['media'] if item['type'] == 'pairs')
+        image_count += sum(len(g['images']) for item in project['media'] if item['type'] == 'gallery' for g in item['groups'])
         expect(page.locator('[data-lightbox]')).to_have_count(image_count)
         if image_count:
             picture = page.locator('[data-lightbox]').first
@@ -243,7 +251,38 @@ with sync_playwright() as runtime:
     page.wait_for_url('**/projects/ai-workflow.html')
     print(f'PASS: {len(PROJECTS)} 项目页说明、完整视频、媒体整行、导航切换、大图和岩石减面对比。', flush=True)
 
-    for route in ['cv-contact.html', 'contact.html', 'notes.html', 'projects/ai-workflow.html', 'projects/ink-world.html']:
+    load('projects/ai-architecture.html')
+    expect(page.locator('.comparison')).to_have_count(2)
+    reference, topology = page.locator('.comparison').all()
+    for section in (reference, topology):
+        expect(section.locator('[data-view]')).to_have_count(6)
+    assert not page.locator('img[src*="-4k"]').count()
+    expect(reference.locator('select').first.locator('option')).to_have_text(['原画参考', 'UE 5.8 实拍'])
+    reference.locator('.compare-range').press('ArrowLeft')
+    for thumb in reference.locator('[data-view]').all():
+        key = thumb.get_attribute('data-view')
+        thumb.click()
+        for section in (reference, topology):
+            expect(section.locator('[aria-current]')).to_have_attribute('data-view', key)
+        for image, kind in zip(page.locator('.compare-side img').all(), ['art', 'lit', 'lit', 'wire']):
+            expect(image).to_have_attribute('src', f'../static/assets/works/millhaven/buildings/{key}-{kind}.webp')
+    expect(reference.locator('.compare-range')).to_have_value('49')
+    expect(topology.locator('.compare-range')).to_have_value('50')
+    topology.locator('.compare-prev').click()
+    expect(reference.locator('.compare-view')).to_have_text('酒庄')
+    topology.locator('select').last.select_option('all')
+    expect(topology.locator('.compare-right img')).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-all.webp')
+    reference.locator('.compare-zoom').click()
+    expect(reference.locator('.compare-left img')).to_have_js_property('naturalWidth', 1904)
+    expect(reference.locator('.compare-right img')).to_have_js_property('naturalWidth', 3840)
+    for controls in page.locator('.gallery-switch').all():
+        for button in controls.locator('button').all():
+            button.click()
+            expect(button).to_have_attribute('aria-pressed', 'true')
+            expect(controls.locator('..').locator('.gallery-panel:visible')).to_have_count(1)
+    print('PASS: 六栋建筑对比联动、原画与 4K 截图、布线切换和制作过程。', flush=True)
+
+    for route in ['cv-contact.html', 'contact.html', 'notes.html', 'projects/ai-workflow.html', 'projects/ai-architecture.html', 'projects/ink-world.html']:
         page.set_viewport_size({'width': 390, 'height': 844})
         load(route)
         decode_images()
@@ -273,6 +312,9 @@ with sync_playwright() as runtime:
     fallback.goto(f'{BASE}/projects/ai-workflow.html', wait_until='networkidle')
     expect(fallback.locator('.compare-side img:visible')).to_have_count(4)
     expect(fallback.locator('.compare-tools:visible')).to_have_count(0)
+    fallback.goto(f'{BASE}/projects/ai-architecture.html', wait_until='networkidle')
+    expect(fallback.locator('.compare-side img:visible')).to_have_count(4)
+    expect(fallback.locator('.gallery-panel:visible')).to_have_count(11)
     no_js.close()
     assert not errors, errors
     assert not failed, failed
