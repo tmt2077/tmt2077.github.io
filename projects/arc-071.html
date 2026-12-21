@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="在风雪中与守卫交手，沿石阶登上大殿。按 V 拉近镜头，可以观察发束和衣摆随动作摆动。拉远镜头，远山由多层遮罩构成，近处的石阶随距离调入更精细的几何模型。">
+  <meta name="description" content="我从《黑神话：悟空》的原始数据出发，在 UE5 中重建小雷音寺，还原杨戬与怒目金刚的殿前交锋，并制作了网页试玩版。">
   <meta name="author" content="谭雯文">
-  <meta name="version" content="1.7.0">
+  <meta name="version" content="1.7.1">
   <meta name="theme-color" content="#7f1769">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="雪阙 · ARC 071 · 坨媽头">
-  <meta property="og:description" content="在风雪中与守卫交手，沿石阶登上大殿。按 V 拉近镜头，可以观察发束和衣摆随动作摆动。拉远镜头，远山由多层遮罩构成，近处的石阶随距离调入更精细的几何模型。">
+  <meta property="og:title" content="黑神话·小雷音寺逆向 · 坨媽头">
+  <meta property="og:description" content="我从《黑神话：悟空》的原始数据出发，在 UE5 中重建小雷音寺，还原杨戬与怒目金刚的殿前交锋，并制作了网页试玩版。">
   <meta property="og:image" content="https://tmt2077.github.io/static/assets/works/temple-wide.webp">
   <link rel="canonical" href="https://tmt2077.github.io/projects/arc-071.html">
   <link rel="icon" href="../static/assets/favicon.ico">
   <link rel="stylesheet" href="../static/css/portfolio.css">
   <script src="../static/js/portfolio.js" defer></script>
-  <title>雪阙 · ARC 071 · 坨媽头</title>
+  <title>黑神话·小雷音寺逆向 · 坨媽头</title>
 </head>
 <body>
 <!-- 自动生成页面：内容请改 contents/；本模板只负责公共外壳。 -->
@@ -27,19 +27,19 @@
   <nav class="site-nav" id="site-menu" aria-label="主导航"><a href="../index.html" aria-current="page">首页</a><a href="../cv-contact.html">简历</a><a href="../contact.html">联系</a><a href="../notes.html">学习笔记</a><a href="https://github.com/tmt2077">GitHub</a></nav>
 </header>
 
-<main class="project-page content-width" id="main">
+<main class="project-page content-width" id="main" data-project="arc-071">
   <!-- 06 左侧标题；右侧集中简介、项目说明、工具、制作步骤和文档。文字自然撑高顶部。 -->
   <header class="project-heading">
-    <div class="project-title"><h1>雪阙 · ARC 071</h1><p class="project-subtitle">WebGPU / WebGL 2 实时交互场景</p></div>
+    <div class="project-title"><h1>黑神话·小雷音寺逆向</h1><p class="project-subtitle">UE5 场景重建与角色还原</p></div>
     <div class="project-intro">
-      <p class="project-summary">在风雪中与守卫交手，沿石阶登上大殿。按 V 拉近镜头，可以观察发束和衣摆随动作摆动。拉远镜头，远山由多层遮罩构成，近处的石阶随距离调入更精细的几何模型。</p>
+      <p class="project-summary">我从《黑神话：悟空》的原始数据出发，在 UE5 中重建小雷音寺，还原杨戬与怒目金刚的殿前交锋，并制作了网页试玩版。</p>
       <!-- 07 右侧项目说明：focus / tools / steps / source / extra 均来自 projects.json。 -->
-      <section class="project-description" aria-label="项目说明"><h2>项目说明</h2><p class="project-focus">从资源解包到实时还原，先让角色和场景动起来，再把细节补到镜头前。</p><ul class="tool-list"><li>WebGPU</li><li>WebGL 2</li><li>WebAssembly</li><li>Web Worker</li></ul><div class="project-steps"><section><h3>01　分块下载与解包</h3><p>浏览器优先下载角色网格、动作、音轨和场景基础层。独立线程负责解包，主线程同时预编译着色器，减少进入场景前的等待。</p></section><section><h3>02　重建几何与材质</h3><p>将压缩的顶点位置、纹理坐标和法线还原为可绘制的表面，为角色绑定贴图和骨骼动作。WebGPU 和 WebGL 2 共用同一套资源。</p></section><section><h3>03　还原光影与运动</h3><p>将预计算光照与实时角色阴影叠加，让脚步在雪面留下形变。用 WebAssembly 模拟发束和布料，让它们随转身、闪避和出招产生惯性。</p></section><section><h3>04　按视野补齐细节</h3><p>进入场景后分帧上传高清贴图，根据相机距离、可见范围和显存预算调入几何细节。按 I 查看帧时间和资源加载进度。</p></section></div><div class="project-sources"><a class="text-link arrow-link" href="https://tmt2077.github.io/arc-071/#Wu4iMokXWq731VTorrNtsSM14OoqlrAll8KkiXRwNcg" target="_blank" rel="noopener"><span class="link-label">进入试玩</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">建议使用桌面版 Chrome 或 Edge，开启硬件加速。首次加载约 135–141 MiB。点击「入殿」后用 WASD 移动，按 H 查看招式。</p><a class="text-link arrow-link" href="https://github.com/tmt2077/arc-071" target="_blank" rel="noopener"><span class="link-label">查看 GitHub 项目</span><span class="link-arrow" aria-hidden="true">↗</span></a></div></section>
+      <section class="project-description" aria-label="项目说明"><h2>项目说明</h2><p class="project-focus">正殿、石阶与偏殿分属不同的子关卡。我以正殿墙体为基准，逐段核对从庭院到殿门的布局。</p><ul class="tool-list"><li>FModel</li><li>Blender</li><li>Python</li><li>Unreal Engine 5</li><li>WebGPU</li></ul><div class="project-steps"><section><h3>01　原始数据解包</h3><p>用 FModel 导出关卡布局、模型、贴图和动画。保留原始资源路径，梳理模型与材质、贴图之间的引用关系，记录动画对应的骨架。</p></section><section><h3>02　场景生成</h3><p>在 Blender 中批量转换模型并保留材质槽顺序。用 Python 解析关卡中各组件的父子关系，计算位置、旋转和缩放，在 UE5 中批量生成正殿、偏殿和石阶。</p></section><section><h3>03　角色还原</h3><p>为杨戬和怒目金刚分别匹配骨架与动作，重建皮肤、衣料和武器材质。逐段回放行走、闪避和出招动作，校准武器挂点，调整发束与衣摆的摆幅。</p></section><section><h3>04　匹配还原</h3><p>对照原作截图，用屋脊、柱列和石阶边缘核对镜头构图，再调整檐下阴影、雪面亮度和远山雾色。让角色从庭院走到殿门，检查脚步与台阶是否贴合。</p></section><section><h3>05　网页端转换</h3><p>将场景网格、贴图和骨骼动画转换为浏览器可读取的格式。预先烘焙场景光照，保留角色的实时阴影和雪地脚印。网页端使用 WebGPU 渲染，并兼容 WebGL 2。</p></section></div><div class="project-sources"><a class="text-link arrow-link" href="https://tmt2077.github.io/arc-071/#Wu4iMokXWq731VTorrNtsSM14OoqlrAll8KkiXRwNcg" target="_blank" rel="noopener"><span class="link-label">进入试玩</span><span class="link-arrow" aria-hidden="true">↗</span></a><p class="source-note">建议使用桌面版 Chrome 或 Edge 试玩，并开启硬件加速。</p><a class="text-link arrow-link" href="https://github.com/tmt2077/arc-071" target="_blank" rel="noopener"><span class="link-label">查看 GitHub 项目</span><span class="link-arrow" aria-hidden="true">↗</span></a></div></section>
     </div>
   </header>
 
   <!-- 08 图像与视频：media 数组连续展示，首项优先加载，每项独占整行。 -->
-  <div class="project-media media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/arc-071/preview.jpg" data-lightbox data-caption="雪阙 · ARC 071｜加载画面中的角色实机预览" aria-label="放大：雪阙 · ARC 071｜加载画面中的角色实机预览"><img src="../static/assets/works/arc-071/preview.jpg" width="1920" height="1080" alt="雪阙 · ARC 071｜加载画面中的角色实机预览" fetchpriority="high" decoding="async"></a><figcaption>雪阙 · ARC 071｜加载画面中的角色实机预览</figcaption></figure></div>
+  <div class="project-media media-grid"><figure class="project-figure media-full"><a href="../static/assets/works/arc-071/preview.jpg" data-lightbox data-caption="黑神话·小雷音寺逆向｜杨戬与怒目金刚在正殿前对峙" aria-label="放大：黑神话·小雷音寺逆向｜杨戬与怒目金刚在正殿前对峙"><img src="../static/assets/works/arc-071/preview.jpg" width="1920" height="1080" alt="黑神话·小雷音寺逆向｜杨戬与怒目金刚在正殿前对峙" fetchpriority="high" decoding="async"></a><figcaption>黑神话·小雷音寺逆向｜杨戬与怒目金刚在正殿前对峙</figcaption></figure></div>
   <!-- 09 仅保留上一件、全部作品、下一件切换。 -->
   <nav class="project-pagination" aria-label="相邻作品"><a href="ai-workflow.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="ink-series.html" rel="next">下一件作品 →</a></nav>
 </main>

@@ -200,7 +200,7 @@ for project in PROJECTS:
         description = template('partials/description.html', focus=esc(project.get('focus', '')), tools=tools, steps=steps, source=source_link).strip()
     else:
         description = f'<ul class="tool-list">{tools}</ul>'
-    content = template('project.html', header=header('../'), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), status=status, description=description, media=media, pagination=pagination, lightbox=LIGHTBOX, footer=footer())
+    content = template('project.html', header=header('../'), project_id=esc(project['id']), project_title=esc(project['title']), subtitle=esc(project['subtitle']), summary=esc(project['summary']), status=status, description=description, media=media, pagination=pagination, lightbox=LIGHTBOX, footer=footer())
     write(f'projects/{project["id"]}.html', f'{project["title"]} · {SITE["name"]}', content, '../', project['summary'], comparison_cover)
 
 
