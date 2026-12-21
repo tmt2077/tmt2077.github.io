@@ -7,6 +7,7 @@ import html
 import json
 from pathlib import Path
 from string import Template
+from urllib.parse import urlencode
 
 from comparison import comparison, gallery, pairs
 from project_data import load_projects, project_order
@@ -91,6 +92,12 @@ def write(path, title, content, prefix='', description=None, comparison_cover=No
 
 
 # ── 02 首页：紧凑卡片连续排列；仅分类的作品通过筛选显示 ──────────────────
+def media_query(project):
+    """单个项目替换同名图片时，同时刷新封面、对比图和图集缓存。"""
+    revision = project.get('media_revision')
+    return '?' + urlencode({'v': revision}) if revision else ''
+
+
 def home_entry(project):
     info = project['home']
     card_title = esc(info.get('title') or project['title'])
@@ -107,7 +114,7 @@ def home_entry(project):
     if image_fit not in ('contain', 'cover'):
         raise ValueError(f'无效的封面 image_fit: {project["id"]}')
     media_class = 'entry-media'
-    visual = f'<img src="{asset(project["cover"])}" width="1200" height="900" alt="{card_title}" loading="lazy" decoding="async">{video}'
+    visual = f'<img src="{asset(project["cover"])}{media_query(project)}" width="1200" height="900" alt="{card_title}" loading="lazy" decoding="async">{video}'
     if info.get('collage'):
         media_class += ' entry-media--collage'
         visual = ''.join(f'<img class="entry-collage-image" src="{asset(item["src"])}" width="{int(item["width"])}" height="{int(item["height"])}" alt="{esc(item["alt"])}" style="object-position:{esc(item.get("position", "center"))}" loading="lazy" decoding="async">' for item in info['collage'])
@@ -133,11 +140,11 @@ write('index.html', f'{SITE["name"]} {SITE["name_en"]} · {SITE["role"]}作品�
 
 
 # ── 03 项目媒体：图片 / 视频 / 待替换占位，均由 media 数组配置 ───────────────
-def render_media(item, first=False):
+def render_media(item, first=False, query=''):
     if item['type'] == 'comparison':
-        return comparison(item, first)
+        return comparison(item, first, query)
     if item['type'] == 'gallery':
-        return gallery(item)
+        return gallery(item, query)
     if item['type'] == 'pairs':
         return pairs(item)
     prefix = '../'
@@ -164,7 +171,8 @@ def project_media(project):
     """工具集按分区排列视频或截图；普通项目继续按 media 数组排列。"""
     sections = project.get('media_sections')
     if not sections:
-        return ''.join(render_media(item, first=n == 0) for n, item in enumerate(project['media']))
+        query = media_query(project)
+        return ''.join(render_media(item, first=n == 0, query=query) for n, item in enumerate(project['media']))
     rendered = []
     for section in sections:
         items = [item for item in project['media'] if item.get('section') == section['id']]
@@ -202,7 +210,7 @@ for project in PROJECTS:
         pagination = f'<a href="{previous["id"]}.html" rel="prev">← 上一件作品</a><a href="../index.html">全部作品</a><a href="{following["id"]}.html" rel="next">下一件作品 →</a>'
     # 项目说明集中在顶部，全部媒体在其下连续展示，第一项图片优先加载。
     media = project_media(project)
-    comparison_cover = project['cover'] if any(item['type'] in ('comparison', 'pairs', 'gallery') for item in project['media']) else None
+    comparison_cover = project['cover'] + media_query(project) if any(item['type'] in ('comparison', 'pairs', 'gallery') for item in project['media']) else None
     if project.get('focus') or steps or source_link:
         description = template('partials/description.html', focus=focus, tools=tools, steps=steps, source=source_link).strip()
     else:

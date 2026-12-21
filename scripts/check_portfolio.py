@@ -7,7 +7,7 @@ import os
 import shutil
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlencode, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -129,7 +129,9 @@ with sync_playwright() as runtime:
     for project in ai_projects:
         card = page.locator(f'.work-entry[data-project="{project["id"]}"]')
         card_title = project['home'].get('title') or project['title']
-        expect(card.locator('img')).to_have_attribute('src', project['cover'])
+        revision = project.get('media_revision')
+        query = '?' + urlencode({'v': revision}) if revision else ''
+        expect(card.locator('img')).to_have_attribute('src', project['cover'] + query)
         expect(card.locator('h3')).to_have_text(card_title)
         expect(card.locator('img')).to_have_attribute('alt', card_title)
     if {'ai-workflow', 'ai-architecture'} <= set(ai_ids):
@@ -253,6 +255,8 @@ with sync_playwright() as runtime:
 
     load('projects/ai-architecture.html')
     expect(page.locator('.comparison')).to_have_count(2)
+    architecture = next(p for p in PROJECTS if p['id'] == 'ai-architecture')
+    query = '?' + urlencode({'v': architecture['media_revision']})
     reference, topology = page.locator('.comparison').all()
     for section in (reference, topology):
         expect(section.locator('[data-view]')).to_have_count(6)
@@ -265,13 +269,20 @@ with sync_playwright() as runtime:
         for section in (reference, topology):
             expect(section.locator('[aria-current]')).to_have_attribute('data-view', key)
         for image, kind in zip(page.locator('.compare-side img').all(), ['art', 'lit', 'lit', 'wire']):
-            expect(image).to_have_attribute('src', f'../static/assets/works/millhaven/buildings/{key}-{kind}.webp')
+            expect(image).to_have_attribute('src', f'../static/assets/works/millhaven/buildings/{key}-{kind}.webp{query}')
     expect(reference.locator('.compare-range')).to_have_value('49')
     expect(topology.locator('.compare-range')).to_have_value('50')
     topology.locator('.compare-prev').click()
-    expect(reference.locator('.compare-view')).to_have_text('酒庄')
+    expect(reference.locator('.compare-view')).to_have_text('酒窖')
     topology.locator('select').last.select_option('all')
-    expect(topology.locator('.compare-right img')).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-all.webp')
+    expect(topology.locator('.compare-right img')).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-all.webp' + query)
+    topology.locator('select').last.select_option('trim')
+    trim_image = topology.locator('.compare-right img')
+    expect(trim_image).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-trim.webp' + query)
+    topology.locator('.compare-zoom').click()
+    expect(trim_image).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-trim-4k.webp' + query)
+    expect(trim_image).to_have_js_property('naturalWidth', 3840)
+    topology.locator('.compare-zoom').click()
     reference.locator('.compare-zoom').click()
     expect(reference.locator('.compare-left img')).to_have_js_property('naturalWidth', 1904)
     expect(reference.locator('.compare-right img')).to_have_js_property('naturalWidth', 3840)
@@ -314,7 +325,7 @@ with sync_playwright() as runtime:
     expect(fallback.locator('.compare-tools:visible')).to_have_count(0)
     fallback.goto(f'{BASE}/projects/ai-architecture.html', wait_until='networkidle')
     expect(fallback.locator('.compare-side img:visible')).to_have_count(4)
-    expect(fallback.locator('.gallery-panel:visible')).to_have_count(11)
+    expect(fallback.locator('.gallery-panel:visible')).to_have_count(18)
     no_js.close()
     assert not errors, errors
     assert not failed, failed

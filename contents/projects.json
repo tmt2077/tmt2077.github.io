@@ -1338,6 +1338,7 @@
     },
     {
       "id": "ai-architecture",
+      "media_revision": "1.9.0",
       "title": "AI管线-原画建筑生成低模",
       "subtitle": "Game-Ready Architecture from Concept Art",
       "label": "AI 全生产流程",
@@ -1350,13 +1351,13 @@
         "SDXL",
         "Unreal Engine 5.8"
       ],
-      "summary": "六栋街区建筑按原作视角在 UE 中重新布光拍摄。点选缩略图，两组对比会同步切换建筑。拖动分隔线可查看原画、贴图和布线的差别。",
+      "summary": "选一栋楼，拖动滑杆对照原画与 UE 实拍。两组对比会同步切换建筑。第二组可以查看三角面布线和 Trim Sheet 的使用位置。",
       "home": {
         "pinned": true,
         "order": 2,
         "aspect": "16 / 9",
         "position": "center",
-        "summary": "从原画重建六栋街区建筑。拖动滑杆对照原作与 UE 实拍，切换线框查看模型布线。"
+        "summary": "从街角轮廓到门窗细节，逐栋对照原画与 UE 实拍。切换线框和饰条分布，查看六栋建筑如何共用一张 Trim Sheet。"
       },
       "cover": "static/assets/works/millhaven/buildings/woodfire-lit.webp",
       "media": [
@@ -1369,11 +1370,11 @@
           "group_label": "选择建筑",
           "views": {
             "woodfire": "披萨店",
-            "diner": "公路餐厅",
-            "greenhouse": "园艺店",
+            "diner": "街角餐厅",
+            "greenhouse": "花店",
             "recordhall": "唱片行",
-            "cellars": "酒庄",
-            "foundry": "转运仓库"
+            "cellars": "酒窖",
+            "foundry": "厂房"
           },
           "caption": "原画与实拍",
           "models": {
@@ -1387,7 +1388,15 @@
             "href": "https://edgar_a_martinez.artstation.com/projects/eJnEW3",
             "label": "原作参考 · Edgar A. Martinez"
           },
-          "note": "原画参考取自 Naughty Dog《The Last of Us Part I》的比尔镇场景。UE 截图来自独立重建的街区。"
+          "note": "原画只保留《The Last of Us Part I》比尔镇对照图中的彩色画面。UE 学习重建使用独立制作的纹理和招牌，背面和遮挡部分按可见结构推定。每栋单独布光，临时街景用于展示。",
+          "details": {
+            "woodfire": "对齐山墙顶和圆窗，再看木廊的栏杆如何接到架空侧屋。",
+            "diner": "从入口两侧的斜切面向外延伸，比较瓦檐的转折与两侧橱窗。",
+            "greenhouse": "对照左侧砖柱、通道净高和二楼三组百叶窗。",
+            "recordhall": "以四层立面的切角为基准，沿窗台和檐口看两侧透视。",
+            "cellars": "先看街角立柱，再对照后退的门和两层上窗。",
+            "foundry": "沿装卸台和楼梯看高差，再比较砖垛、斜屋面与厂窗。"
+          }
         },
         {
           "type": "comparison",
@@ -1398,27 +1407,28 @@
           "group_label": "选择建筑",
           "views": {
             "woodfire": "披萨店",
-            "diner": "公路餐厅",
-            "greenhouse": "园艺店",
+            "diner": "街角餐厅",
+            "greenhouse": "花店",
             "recordhall": "唱片行",
-            "cellars": "酒庄",
-            "foundry": "转运仓库"
+            "cellars": "酒窖",
+            "foundry": "厂房"
           },
           "caption": "贴图与布线",
           "models": {
             "lit": "贴图模型",
             "wire": "建筑线框",
-            "all": "完整线框"
+            "all": "完整线框",
+            "trim": "饰条分布"
           },
           "details": {
-            "woodfire": "LOD 0 · 建筑 60,835 面 · 含植被 61,371 面",
-            "diner": "LOD 0 · 建筑 56,527 面 · 含植被 56,805 面",
-            "greenhouse": "LOD 0 · 建筑 65,846 面 · 含植被 66,918 面",
-            "recordhall": "LOD 0 · 建筑 136,800 面 · 含植被 137,134 面",
-            "cellars": "LOD 0 · 建筑 101,434 面 · 含植被 101,932 面",
-            "foundry": "LOD 0 · 建筑 98,179 面 · 含植被 98,777 面"
+            "woodfire": "LOD 0 · 建筑 57,513 面 · 含植被 59,772 面 · 其中饰条 40,280 面",
+            "diner": "LOD 0 · 建筑 28,852 面 · 含植被 29,000 面 · 其中饰条 18,139 面",
+            "greenhouse": "LOD 0 · 建筑 38,158 面 · 含植被 39,907 面 · 其中饰条 20,434 面",
+            "recordhall": "LOD 0 · 建筑 85,230 面 · 含植被 85,422 面 · 其中饰条 47,252 面",
+            "cellars": "LOD 0 · 建筑 63,470 面 · 含植被 65,074 面 · 其中饰条 36,210 面",
+            "foundry": "LOD 0 · 建筑 39,780 面 · 含植被 40,489 面 · 其中饰条 24,134 面"
           },
-          "note": "切换到完整线框，可以看到藤蔓和草丛的透明面片。"
+          "note": "“饰条分布”用橙色标出共用 Trim Sheet 的网格。“建筑线框”隐藏了植被面片，切换到“完整线框”可查看全部三角面。"
         },
         {
           "type": "gallery",
@@ -1429,21 +1439,21 @@
           "groups": [
             {
               "label": "六栋灰模",
-              "note": "先按楼层、开间和门窗比例搭出体块，再补上转角、挑檐和室外楼梯。",
+              "note": "先确定屋顶、门窗、转角和台阶的高度，用同一台相机核对剪影，再补局部构件。",
               "images": {
-                "models": "六栋建筑的 LOD 0 合计 522,937 个三角面。"
+                "models": "六栋楼的三档 LOD 分别为 319,664、129,470 和 106,368 个三角面。"
               }
             },
             {
               "label": "转角布线",
-              "note": "唱片行的八角窗塔连接两侧店面。圆形招牌和窗框沿轮廓分段。",
+              "note": "楼板收进墙内，外墙转角斜接。窄窗套交错切分，长墙两侧共用边上的切点。六栋近景网格最小内角为 11.12°。",
               "images": {
-                "topology": "唱片行转角的招牌、窗套和门廊"
+                "topology": "唱片行的切角、窗套和门厅布线"
               }
             },
             {
               "label": "UV 展开",
-              "note": "UV0 控制材质平铺和饰条取样，UV1 独立展开，用来定位墙脚污渍和檐下水痕。",
+              "note": "UV0 沿构件长度重复采样，饰条宽度限制在同一行。UV1 单独展开定位积灰、潮痕和接触阴影。在 4K 画布上为 UV 岛保留至少 8 像素间隔。",
               "images": {
                 "uv": "披萨店的第二套 UV 与模型预览"
               }
@@ -1457,9 +1467,16 @@
             },
             {
               "label": "饰条图集",
-              "note": "门窗包边、栏杆和檐口共用一张饰条图集。每一行对应一组截面。",
+              "note": "门框、窗台、檐线和栏杆共用八行饰条。近景档有 186,449 个三角面使用这张 4K Trim Sheet，约占六栋楼总面数的 58.3%。",
               "images": {
                 "atlas": "高模截面与 Trim Sheet 基础色"
+              }
+            },
+            {
+              "label": "饰条 UV",
+              "note": "看披萨店的木窗框。U 沿构件长度重复，V 限制在第六行木纹。UE 回读的三档网格中，饰条 UV 距行边界至少 23.5 像素，避免串色。",
+              "images": {
+                "trim-uv": "披萨店的 UV0 与 4K 饰条基础色图集"
               }
             },
             {
@@ -1474,7 +1491,7 @@
         {
           "type": "gallery",
           "caption": "SDXL 扫描纹理再加工",
-          "note": "用真实扫描图做图生图，截取去噪过程中的中间帧。保留原图的细小颗粒，用 SDXL 调整大面积色差，再配准基础色与法线。",
+          "note": "每组从实拍扫描开始。离线 SDXL 调整风化和色差，再保留扫描图的细部，配准基础色、法线和粗糙度。点击任一张图可放大。",
           "folder": "static/assets/works/millhaven/sd",
           "width": 368,
           "height": 368,
@@ -1483,10 +1500,10 @@
           "groups": [
             {
               "label": "红砖",
-              "note": "重绘强度 0.285 · 随机种子 917446 · 实际去噪 11 步",
+              "note": "披萨店山墙和酒窖墙面 · 强度 0.285 · 种子 917280 · 去噪 11 步",
               "source": {
-                "label": "Poly Haven / brick_wall_09",
-                "href": "https://polyhaven.com/a/brick_wall_09"
+                "href": "https://polyhaven.com/a/brick_wall_09",
+                "label": "Poly Haven / brick_wall_09"
               },
               "images": {
                 "brick-scan": "扫描底图",
@@ -1498,27 +1515,75 @@
               }
             },
             {
-              "label": "灰泥",
-              "note": "重绘强度 0.390 · 随机种子 917612 · 实际去噪 15 步",
+              "label": "旧砖",
+              "note": "花店褪色的外墙 · 强度 0.285 · 种子 917529 · 去噪 11 步",
               "source": {
-                "label": "Poly Haven / painted_plaster_wall",
-                "href": "https://polyhaven.com/a/painted_plaster_wall"
+                "href": "https://polyhaven.com/a/painted_worn_brick",
+                "label": "Poly Haven / painted_worn_brick"
               },
               "images": {
                 "plaster-scan": "扫描底图",
                 "plaster-start": "第 1 步",
-                "plaster-mid": "第 8 步",
-                "plaster-out": "第 15 步 · 输出",
+                "plaster-mid": "第 6 步",
+                "plaster-out": "第 11 步 · 输出",
                 "plaster-color": "UE 基础色",
                 "plaster-normal": "UE 法线"
               }
             },
             {
-              "label": "木板",
-              "note": "重绘强度 0.285 · 随机种子 917778 · 实际去噪 11 步",
+              "label": "石板",
+              "note": "唱片行立面，叠加了分缝和局部剥蚀 · 强度 0.285 · 种子 917695 · 去噪 11 步",
               "source": {
-                "label": "Poly Haven / weathered_planks",
-                "href": "https://polyhaven.com/a/weathered_planks"
+                "href": "https://polyhaven.com/a/concrete_wall_007",
+                "label": "Poly Haven / concrete_wall_007"
+              },
+              "images": {
+                "stone-scan": "扫描底图",
+                "stone-start": "第 1 步",
+                "stone-mid": "第 6 步",
+                "stone-out": "第 11 步 · 输出",
+                "stone-color": "UE 基础色",
+                "stone-normal": "UE 法线"
+              }
+            },
+            {
+              "label": "厂砖",
+              "note": "厂房的深色砖垛和窗间墙 · 强度 0.285 · 种子 917363 · 去噪 11 步",
+              "source": {
+                "href": "https://polyhaven.com/a/factory_brick",
+                "label": "Poly Haven / factory_brick"
+              },
+              "images": {
+                "factory-scan": "扫描底图",
+                "factory-start": "第 1 步",
+                "factory-mid": "第 6 步",
+                "factory-out": "第 11 步 · 输出",
+                "factory-color": "UE 基础色",
+                "factory-normal": "UE 法线"
+              }
+            },
+            {
+              "label": "板瓦",
+              "note": "餐厅和侧屋坡顶，沿搭接缝重新拼合 · 强度 0.285 · 种子 918110 · 去噪 11 步",
+              "source": {
+                "href": "https://polyhaven.com/a/roof_slates_03",
+                "label": "Poly Haven / roof_slates_03"
+              },
+              "images": {
+                "shingle-scan": "扫描底图",
+                "shingle-start": "第 1 步",
+                "shingle-mid": "第 6 步",
+                "shingle-out": "第 11 步 · 输出",
+                "shingle-color": "UE 基础色",
+                "shingle-normal": "UE 法线"
+              }
+            },
+            {
+              "label": "木板",
+              "note": "架空侧屋和封窗木板 · 强度 0.285 · 种子 917778 · 去噪 11 步",
+              "source": {
+                "href": "https://polyhaven.com/a/weathered_planks",
+                "label": "Poly Haven / weathered_planks"
               },
               "images": {
                 "wood-scan": "扫描底图",
@@ -1531,10 +1596,10 @@
             },
             {
               "label": "金属",
-              "note": "重绘强度 0.285 · 随机种子 917944 · 实际去噪 11 步",
+              "note": "雨水管、包边和通风口 · 强度 0.285 · 种子 917944 · 去噪 11 步",
               "source": {
-                "label": "Poly Haven / metal_plate_02",
-                "href": "https://polyhaven.com/a/metal_plate_02"
+                "href": "https://polyhaven.com/a/metal_plate_02",
+                "label": "Poly Haven / metal_plate_02"
               },
               "images": {
                 "metal-scan": "扫描底图",
@@ -1544,12 +1609,28 @@
                 "metal-color": "UE 基础色",
                 "metal-normal": "UE 法线"
               }
+            },
+            {
+              "label": "玻璃",
+              "note": "玻璃表面的水渍，反射由 UE 场景提供 · 强度 0.390 · 种子 918608 · 去噪 15 步",
+              "source": {
+                "href": "https://ambientcg.com/view?id=SurfaceImperfections011",
+                "label": "ambientCG / SurfaceImperfections011"
+              },
+              "images": {
+                "glass-scan": "扫描底图",
+                "glass-start": "第 1 步",
+                "glass-mid": "第 8 步",
+                "glass-out": "第 15 步 · 输出",
+                "glass-color": "UE 基础色",
+                "glass-normal": "UE 法线"
+              }
             }
           ]
         },
         {
           "type": "gallery",
-          "caption": "UE 5.8 门面细节",
+          "caption": "UE 5.8 门面与玻璃",
           "folder": "static/assets/works/millhaven/detail",
           "width": 640,
           "height": 360,
@@ -1559,12 +1640,30 @@
               "label": "街道近景",
               "note": "沿街走近，查看每栋建筑的招牌、门窗和表面磨损。",
               "images": {
-                "woodfire": "披萨店 · 木廊与遮阳篷",
-                "diner": "公路餐厅 · 橱窗与封板",
-                "greenhouse": "园艺店 · 店招与玻璃棚",
-                "recordhall": "唱片行 · 转角与圆形招牌",
-                "cellars": "酒庄 · 入口与木桶",
-                "foundry": "转运仓库 · 钢梯与砖墙"
+                "woodfire": "披萨店 · 木廊与侧招",
+                "diner": "街角餐厅 · 坡瓦檐与封门木板",
+                "greenhouse": "花店 · 百叶窗和旧雨篷",
+                "recordhall": "唱片行 · 石板墙与切角入口",
+                "cellars": "酒窖 · 转角柱和封板橱窗",
+                "foundry": "厂房 · 装卸梯与高窗"
+              }
+            },
+            {
+              "label": "橱窗视差",
+              "note": "沿唱片行橱窗横移，比较窗框、架子和后墙的位置。近处是实际建模的展架和侧壁，远处是实拍全景经图生图处理的内景图集。玻璃通过 Lumen 反射对街。",
+              "images": {
+                "glass-left": "左侧机位",
+                "glass-center": "正面机位",
+                "glass-right": "右侧机位"
+              }
+            },
+            {
+              "label": "反射验证",
+              "note": "回头看唱片行对面的花店，核对倒影中的雨篷、百叶窗与招牌。再在相机背后放置红、绿、蓝三块临时标记，横移相机，观察颜色如何越过相邻的窗格。",
+              "images": {
+                "street": "回看对街 · 实际反射来源",
+                "testleft": "左侧观察 · 三色标记",
+                "testright": "右侧观察 · 三色标记"
               }
             }
           ]

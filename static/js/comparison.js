@@ -64,7 +64,7 @@ function setupComparison(figure) {
     const next = selectors.map(select => select.value);
     const labels = selectors.map(select => select.selectedOptions[0].textContent);
     const detail = scale > 1 || figure.classList.contains("is-full");
-    const sources = next.map(key => figure.dataset.folder + "/" + view.dataset.view + "-" + key + (detail && !native.has(key) ? "-4k" : "") + ".webp");
+    const sources = next.map(key => figure.dataset.folder + "/" + view.dataset.view + "-" + key + (detail && !native.has(key) ? "-4k" : "") + ".webp" + view.search);
     const name = view.textContent.trim();
     status.hidden = true;
     const timer = setTimeout(() => {

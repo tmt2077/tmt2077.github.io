@@ -6,7 +6,7 @@ from string import Template
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def comparison(item, first):
+def comparison(item, first, query=''):
     folder = item['folder']
     models, views = item['models'], item['views']
     left, right = list(models)[:2]
@@ -59,8 +59,8 @@ def comparison(item, first):
         detail = f' data-detail="{esc(details[view])}"' if details else ''
         suffix = '' if right in native else '-4k'
         thumbs.append(
-            f'<a href="{prefix}-{esc(right)}{suffix}.webp" data-view="{esc(view)}"{detail}{active}>'
-            f'<img src="{prefix}-thumb.webp" width="320" height="180" loading="lazy" alt="">'
+            f'<a href="{prefix}-{esc(right)}{suffix}.webp{query}" data-view="{esc(view)}"{detail}{active}>'
+            f'<img src="{prefix}-thumb.webp{query}" width="320" height="180" loading="lazy" alt="">'
             f'<span>{esc(label)}</span></a>'
         )
     template = Template((ROOT / 'templates/partials/comparison.html').read_text(encoding='utf-8'))
@@ -68,8 +68,8 @@ def comparison(item, first):
         attributes=attributes, footnote=footnote, unit=esc(item.get('unit', '视角')),
         group_label=esc(item.get('group_label', '视角')),
         title=esc(item['caption']), folder='../' + esc(folder), view=esc(views[current]),
-        left_src=f'../{esc(folder)}/{esc(current)}-{esc(left)}.webp', left_label=esc(models[left]),
-        right_src=f'../{esc(folder)}/{esc(current)}-{esc(right)}.webp', right_label=esc(models[right]),
+        left_src=f'../{esc(folder)}/{esc(current)}-{esc(left)}.webp{query}', left_label=esc(models[left]),
+        right_src=f'../{esc(folder)}/{esc(current)}-{esc(right)}.webp{query}', right_label=esc(models[right]),
         loading='fetchpriority="high"' if first else 'loading="lazy"',
         selectors=''.join(selectors), count=len(views), thumbs=''.join(thumbs)
     )
@@ -92,7 +92,7 @@ def pairs(item):
             f'<div>{"".join(figures)}</div></section>')
 
 
-def gallery(item):
+def gallery(item, query=''):
     """按工序或材质切换图组。无需脚本也能打开每张图片。"""
     folder = item['folder']
     width, height = int(item['width']), int(item['height'])
@@ -113,8 +113,8 @@ def gallery(item):
                     raise FileNotFoundError(path)
             caption = f'{label} · {name}'
             pictures.append(
-                f'<a data-lightbox data-caption="{caption}" aria-label="{caption}" href="../{esc(full)}">'
-                f'<img src="../{esc(preview)}" width="{width}" height="{height}" '
+                f'<a data-lightbox data-caption="{caption}" aria-label="{caption}" href="../{esc(full)}{query}">'
+                f'<img src="../{esc(preview)}{query}" width="{width}" height="{height}" '
                 f'loading="lazy" decoding="async" alt="{caption}"><span>{name}</span></a>'
             )
         source = ''
