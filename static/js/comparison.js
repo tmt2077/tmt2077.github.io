@@ -17,6 +17,9 @@ function setupComparison(figure) {
   const native = new Set((figure.dataset.native || "").split(" "));
   const group = figure.dataset.sync;
   const detailText = figure.querySelector(".compare-detail");
+  const counts = new Map(views.filter(v => v.dataset.triangles)
+    .map(v => [v, JSON.parse(v.dataset.triangles)]));
+  const number = new Intl.NumberFormat("en-US");
   const clamp = (v, limit) => Math.min(limit, Math.max(-limit, v));
   let current = strip.querySelector("[aria-current]");
   let models = selectors.map(select => select.value);
@@ -65,7 +68,7 @@ function setupComparison(figure) {
     const labels = selectors.map(select => select.selectedOptions[0].textContent);
     const detail = scale > 1 || figure.classList.contains("is-full");
     const sources = next.map(key => figure.dataset.folder + "/" + view.dataset.view + "-" + key + (detail && !native.has(key) ? "-4k" : "") + ".webp" + view.search);
-    const name = view.textContent.trim();
+    const name = view.querySelector("span").textContent.trim();
     status.hidden = true;
     const timer = setTimeout(() => {
       if (id !== request) return;
@@ -83,8 +86,18 @@ function setupComparison(figure) {
       images.forEach((img, i) => {
         img.src = sources[i];
         img.alt = [title, name, labels[i]].join(" · ");
-        selectors[i].previousElementSibling.textContent = labels[i];
+        const label = selectors[i].parentElement;
+        label.querySelector("span").textContent = labels[i];
+        if (counts.size) {
+          const n = counts.get(view)[next[i]];
+          label.querySelector(".compare-count").textContent = n == null ? "" : number.format(n) + " 三角面";
+        }
       });
+      // 与已解码的图片一同更新。两边都有面数时，缩略图跟随右图。
+      for (const [thumb, row] of counts) {
+        const n = row[next[1]] ?? row[next[0]];
+        thumb.querySelector(".thumb-count").textContent = n == null ? "" : number.format(n) + " 面";
+      }
       current.removeAttribute("aria-current");
       current = view;
       models = next;

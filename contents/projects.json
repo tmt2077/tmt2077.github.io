@@ -1357,14 +1357,14 @@
         "order": 2,
         "aspect": "16 / 9",
         "position": "center",
-        "summary": "从街角轮廓到门窗细节，逐栋对照原画与 UE 实拍。切换线框和饰条分布，查看六栋建筑如何共用一张 Trim Sheet。"
+        "summary": "从花店的砖柱、百叶窗和旧雨篷开始，逐栋对照原画与 UE 实拍。切换线框，可查看三角面数和饰条分布。"
       },
-      "cover": "static/assets/works/millhaven/buildings/woodfire-lit.webp",
+      "cover": "static/assets/works/millhaven/flower-shop.jpg",
       "media": [
         {
           "type": "comparison",
           "folder": "static/assets/works/millhaven/buildings",
-          "initial": "woodfire",
+          "initial": "greenhouse",
           "sync": "millhaven",
           "unit": "栋建筑",
           "group_label": "选择建筑",
@@ -1384,10 +1384,6 @@
           "native": [
             "art"
           ],
-          "credit": {
-            "href": "https://edgar_a_martinez.artstation.com/projects/eJnEW3",
-            "label": "原作参考 · Edgar A. Martinez"
-          },
           "note": "原画只保留《The Last of Us Part I》比尔镇对照图中的彩色画面。UE 学习重建使用独立制作的纹理和招牌，背面和遮挡部分按可见结构推定。每栋单独布光，临时街景用于展示。",
           "details": {
             "woodfire": "对齐山墙顶和圆窗，再看木廊的栏杆如何接到架空侧屋。",
@@ -1401,7 +1397,7 @@
         {
           "type": "comparison",
           "folder": "static/assets/works/millhaven/buildings",
-          "initial": "woodfire",
+          "initial": "greenhouse",
           "sync": "millhaven",
           "unit": "栋建筑",
           "group_label": "选择建筑",
@@ -1420,15 +1416,39 @@
             "all": "完整线框",
             "trim": "饰条分布"
           },
-          "details": {
-            "woodfire": "LOD 0 · 建筑 57,513 面 · 含植被 59,772 面 · 其中饰条 40,280 面",
-            "diner": "LOD 0 · 建筑 28,852 面 · 含植被 29,000 面 · 其中饰条 18,139 面",
-            "greenhouse": "LOD 0 · 建筑 38,158 面 · 含植被 39,907 面 · 其中饰条 20,434 面",
-            "recordhall": "LOD 0 · 建筑 85,230 面 · 含植被 85,422 面 · 其中饰条 47,252 面",
-            "cellars": "LOD 0 · 建筑 63,470 面 · 含植被 65,074 面 · 其中饰条 36,210 面",
-            "foundry": "LOD 0 · 建筑 39,780 面 · 含植被 40,489 面 · 其中饰条 24,134 面"
+          "triangles": {
+            "woodfire": {
+              "wire": 57513,
+              "all": 59772,
+              "trim": 40280
+            },
+            "diner": {
+              "wire": 28852,
+              "all": 29000,
+              "trim": 18139
+            },
+            "greenhouse": {
+              "wire": 38158,
+              "all": 39907,
+              "trim": 20434
+            },
+            "recordhall": {
+              "wire": 85230,
+              "all": 85422,
+              "trim": 47252
+            },
+            "cellars": {
+              "wire": 63470,
+              "all": 65074,
+              "trim": 36210
+            },
+            "foundry": {
+              "wire": 39780,
+              "all": 40489,
+              "trim": 24134
+            }
           },
-          "note": "“饰条分布”用橙色标出共用 Trim Sheet 的网格。“建筑线框”隐藏了植被面片，切换到“完整线框”可查看全部三角面。"
+          "note": "面数取自 UE 的 LOD 0。建筑线框隐藏植被面片，完整线框包含植被。橙色表示使用 Trim Sheet 的部分。缩略图面数跟随线框类型，两侧同时标注时以右图为准。"
         },
         {
           "type": "gallery",

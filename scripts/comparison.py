@@ -1,4 +1,5 @@
 """按同一机位、不同模型生成可切换的对比图，另支持静态图对和制作图组。"""
+import json
 from html import escape as esc
 from pathlib import Path
 from string import Template
@@ -14,6 +15,19 @@ def comparison(item, first, query=''):
     # 原画等只有一个原生尺寸的素材，在放大时复用同一张图。
     native = item.get('native', [])
     details = item.get('details', {})
+    counts = item.get('triangles', {})
+    if counts:
+        modes = set(counts[current])
+        if set(counts) != set(views) or right not in modes or not modes <= models.keys():
+            raise ValueError('三角面数缺少视角或显示模式')
+        if any(set(row) != modes or any(type(n) is not int or n < 0 for n in row.values())
+               for row in counts.values()):
+            raise ValueError('各视角应为相同的显示模式提供非负整数面数')
+        details = {
+            view: ' · '.join(['LOD 0'] + [f'{models[key]} {n:,} 面' for key, n in row.items()]
+                             + ([details[view]] if view in details else []))
+            for view, row in counts.items()
+        }
     attributes = ''
     if not set(native) <= models.keys():
         raise ValueError(f'未定义的原生尺寸选项：{native}')
@@ -37,8 +51,13 @@ def comparison(item, first, query=''):
             f'<option value="{esc(model)}"{" selected" if model == key else ""}>{esc(label)}</option>'
             for model, label in models.items()
         )
+        tally = ''
+        if counts:
+            value = counts[current].get(key)
+            number = f'{value:,} 三角面' if value is not None else ''
+            tally = f'<small class="compare-count" aria-live="polite">{number}</small>'
         selectors.append(
-            f'<label><span>{esc(models[key])}</span>'
+            f'<label><span>{esc(models[key])}</span>{tally}'
             f'<select aria-label="{esc(item["caption"])}{side}图" disabled>{options}</select></label>'
         )
 
@@ -57,11 +76,15 @@ def comparison(item, first, query=''):
         active = ' aria-current="true"' if view == current else ''
         prefix = f'../{esc(folder)}/{esc(view)}'
         detail = f' data-detail="{esc(details[view])}"' if details else ''
+        tally = ''
+        if counts:
+            detail += f' data-triangles="{esc(json.dumps(counts[view]))}"'
+            tally = f'<small class="thumb-count">{counts[view][right]:,} 面</small>'
         suffix = '' if right in native else '-4k'
         thumbs.append(
             f'<a href="{prefix}-{esc(right)}{suffix}.webp{query}" data-view="{esc(view)}"{detail}{active}>'
             f'<img src="{prefix}-thumb.webp{query}" width="320" height="180" loading="lazy" alt="">'
-            f'<span>{esc(label)}</span></a>'
+            f'<span>{esc(label)}</span>{tally}</a>'
         )
     template = Template((ROOT / 'templates/partials/comparison.html').read_text(encoding='utf-8'))
     return template.substitute(

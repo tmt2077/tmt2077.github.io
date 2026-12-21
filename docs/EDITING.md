@@ -134,7 +134,10 @@ python scripts/build_portfolio.py
 
 `ai-architecture` 在首页和 AI 分类中紧跟 `ai-workflow`。编辑 `contents/projects.json` 修改标题和图注。图片位于 `static/assets/works/millhaven/`。
 
-- 两个 `comparison` 使用相同的 `sync`、`views` 和 `initial`，按建筑键同步选择。每组 `models` 的前两项指定默认左右图。第一组的 `details` 提示轮廓与门窗的观察点，第二组记录从 UE 读取的 LOD 0 三角面数和饰条用量。
+- 卡片和分享预览共用 `flower-shop.jpg`。封面截取花店彩色参考的局部，详情页保留完整的彩色构图。
+
+- 两个 `comparison` 使用相同的 `sync`、`views` 和 `initial`，按建筑键同步选择。每组 `models` 的前两项指定默认左右图。第一组的 `details` 提示轮廓与门窗的观察点。
+- 第二组的 `triangles` 按建筑键填写 UE 的 LOD 0 三角面数。对应 `wire` 的数字为隐藏植被面片后的网格数，`all` 为完整网格数，`trim` 为使用饰条材质的三角面数。填写整数，图内标注、缩略图和图注自动读取。
 - 同名替换建筑截图后，更新该作品的 `media_revision`。构建会将版本号附在封面、对比图和图集的 URL 上，切换建筑或放大时沿用同一版本。
 - `buildings` 中的 `art` 仅展示原作对照图内的新版彩色画面，保留原画面标识和作者链接。`native` 指定图像使用原生分辨率。请勿给原画人为添加 4K 放大版。
 - `lit` 是 4K UE 实拍，`wire` 隐藏了藤蔓一类的植被面片，`all` 显示完整三角网格，`trim` 用橙色标出使用共享饰条图集的网格。四种图使用同一机位，均提供标准和 `-4k` 文件，另有一张 `-thumb` 缩略图。

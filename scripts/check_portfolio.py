@@ -257,7 +257,14 @@ with sync_playwright() as runtime:
     expect(page.locator('.comparison')).to_have_count(2)
     architecture = next(p for p in PROJECTS if p['id'] == 'ai-architecture')
     query = '?' + urlencode({'v': architecture['media_revision']})
+    triangles = architecture['media'][1]['triangles']
     reference, topology = page.locator('.comparison').all()
+    assert architecture['cover'].endswith('/flower-shop.jpg')
+    for figure in (reference, topology):
+        expect(figure.locator('.compare-view')).to_have_text('花店')
+    expect(topology.locator('.compare-count').last).to_have_text('38,158 三角面')
+    expect(reference.locator('.compare-count, .thumb-count')).to_have_count(0)
+    expect(topology.locator('.thumb-count')).to_have_text([f'{row["wire"]:,} 面' for row in triangles.values()])
     for section in (reference, topology):
         expect(section.locator('[data-view]')).to_have_count(6)
     assert not page.locator('img[src*="-4k"]').count()
@@ -268,6 +275,7 @@ with sync_playwright() as runtime:
         thumb.click()
         for section in (reference, topology):
             expect(section.locator('[aria-current]')).to_have_attribute('data-view', key)
+        expect(topology.locator('.compare-count').last).to_have_text(f'{triangles[key]["wire"]:,} 三角面')
         for image, kind in zip(page.locator('.compare-side img').all(), ['art', 'lit', 'lit', 'wire']):
             expect(image).to_have_attribute('src', f'../static/assets/works/millhaven/buildings/{key}-{kind}.webp{query}')
     expect(reference.locator('.compare-range')).to_have_value('49')
@@ -275,8 +283,11 @@ with sync_playwright() as runtime:
     topology.locator('.compare-prev').click()
     expect(reference.locator('.compare-view')).to_have_text('酒窖')
     topology.locator('select').last.select_option('all')
+    expect(topology.locator('.compare-count').last).to_have_text('65,074 三角面')
+    expect(topology.locator('.thumb-count')).to_have_text([f'{row["all"]:,} 面' for row in triangles.values()])
     expect(topology.locator('.compare-right img')).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-all.webp' + query)
     topology.locator('select').last.select_option('trim')
+    expect(topology.locator('.compare-count').last).to_have_text('36,210 三角面')
     trim_image = topology.locator('.compare-right img')
     expect(trim_image).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-trim.webp' + query)
     topology.locator('.compare-zoom').click()
