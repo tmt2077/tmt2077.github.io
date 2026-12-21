@@ -125,6 +125,9 @@ with sync_playwright() as runtime:
     expect(page.locator('.placeholder-badge')).to_have_count(0)
     ai = next(p for p in PROJECTS if p['id'] == 'ai-workflow')
     expect(page.locator('.work-entry img')).to_have_attribute('src', ai['cover'])
+    card_title = ai['home'].get('title') or ai['title']
+    expect(page.locator('.work-entry h3')).to_have_text(card_title)
+    expect(page.locator('.work-entry img')).to_have_attribute('alt', card_title)
     page.locator('[data-filter="procedural"]').click()
     expect(page.locator('.work-entry')).to_have_count(sum('procedural' in p['categories'] for p in PROJECTS if not p['home'].get('hidden')))
     page.go_back(wait_until='networkidle')

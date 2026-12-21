@@ -93,6 +93,7 @@ def write(path, title, content, prefix='', description=None, comparison_cover=No
 # ── 02 首页：紧凑卡片连续排列；仅分类的作品通过筛选显示 ──────────────────
 def home_entry(project):
     info = project['home']
+    card_title = esc(info.get('title') or project['title'])
     badge = '<span class="placeholder-badge">AI 占位 · 待替换</span>' if project.get('status') else ''
     # 静态封面始终保留在视频下方；视频成功播放后再显示，失败或无 JS 时仍可浏览。
     preview = info.get('preview')
@@ -106,18 +107,18 @@ def home_entry(project):
     if image_fit not in ('contain', 'cover'):
         raise ValueError(f'无效的封面 image_fit: {project["id"]}')
     media_class = 'entry-media'
-    visual = f'<img src="{asset(project["cover"])}" width="1200" height="900" alt="{esc(project["title"])}" loading="lazy" decoding="async">{video}'
+    visual = f'<img src="{asset(project["cover"])}" width="1200" height="900" alt="{card_title}" loading="lazy" decoding="async">{video}'
     if info.get('collage'):
         media_class += ' entry-media--collage'
         visual = ''.join(f'<img class="entry-collage-image" src="{asset(item["src"])}" width="{int(item["width"])}" height="{int(item["height"])}" alt="{esc(item["alt"])}" style="object-position:{esc(item.get("position", "center"))}" loading="lazy" decoding="async">' for item in info['collage'])
     detail_url = f'projects/{esc(project["id"])}.html'
     main_url = asset(project['source']['href']) if info.get('play') else detail_url
     primary_label = '进入试玩' if info.get('play') else '查看项目'
-    cover = f'<a class="{media_class}" href="{main_url}" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])};--cover-fit:{image_fit}" aria-label="{primary_label} · {esc(project["title"])}">{visual}{badge}</a>'
+    cover = f'<a class="{media_class}" href="{main_url}" style="--cover-aspect:{esc(info["aspect"])};--cover-position:{esc(info["position"])};--cover-fit:{image_fit}" aria-label="{primary_label} · {card_title}">{visual}{badge}</a>'
     # 首页文字层级：标题 → 副标题 → 简短介绍；技术细目留在详情页。
     summary = f'<p class="entry-summary">{esc(info.get("summary", project["summary"]))}</p>'
     process_link = f'<a class="text-link process-link" href="{detail_url}">查看流程</a>' if info.get('play') else ''
-    copy = f'<div class="entry-copy"><h3><a href="{main_url}">{esc(project["title"])}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p>{summary}<a class="text-link entry-link arrow-link" href="{main_url}">{arrow_text(primary_label)}</a>{process_link}</div>'
+    copy = f'<div class="entry-copy"><h3><a href="{main_url}">{card_title}</a></h3><p class="entry-subtitle">{esc(project["subtitle"])}</p>{summary}<a class="text-link entry-link arrow-link" href="{main_url}">{arrow_text(primary_label)}</a>{process_link}</div>'
     cats = ' '.join(project['categories'])
     return f'<article class="work-entry" data-categories="{esc(cats)}" data-category-only="{str(info.get("category_only", False)).lower()}" data-project="{esc(project["id"])}">{cover}{copy}</article>'
 

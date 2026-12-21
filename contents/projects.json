@@ -18,6 +18,7 @@
     "home.image_fit": "静态封面 contain 保留完整工具界面，cover 填满卡片。",
     "media_sections": "工具集详情分区；每项 id/title/summary 决定分区标题，media[].section 指定归属。",
     "media.section": "工具集媒体的分区 id，可在同一分区放视频和图像，按数组顺序展示。",
+    "home.title": "单独指定首页和分类卡片标题，未填写时沿用项目 title。",
     "home.summary": "可单独设置首页简介；未填写时沿用项目 summary。",
     "home.collage": "首页图片合集，五条局部竖图从左到右并排；每项包含 src、width、height、alt、position。",
     "home.pinned": "true 将卡片排在视频作品之前。home.play 为 true 时，封面、标题与试玩按钮直达 source.href。",
@@ -1243,6 +1244,7 @@
       ],
       "summary": "砂岩悬崖从 400 万面减至 5 万面。拖动分隔线，对比轮廓和岩层细节。",
       "home": {
+        "title": "AI自动化岩石减面",
         "pinned": true,
         "order": 1,
         "aspect": "16 / 9",
