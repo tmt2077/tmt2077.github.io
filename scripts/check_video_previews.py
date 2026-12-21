@@ -15,7 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get('PORTFOLIO_URL', 'http://127.0.0.1:3000').rstrip('/')
 MANIFEST = json.loads((ROOT / 'contents/video-clips.json').read_text())
 PROJECTS = load_projects()
-ACTIVE_PREVIEWS = sum(bool(p['home'].get('preview')) and not p['home'].get('hidden') for p in PROJECTS)
+PREVIEWS = [p for p in PROJECTS if p['home'].get('preview') and not p['home'].get('hidden') and not p['home'].get('category_only')]
+ACTIVE_PREVIEWS = len(PREVIEWS)
+if PREVIEWS:
+    PREVIEW_ID = PREVIEWS[0]['id']
+    PREVIEW_CARD = f'.work-entry[data-project="{PREVIEW_ID}"]'
 
 
 def metadata(path):
@@ -59,7 +63,7 @@ print(f'PASS: {len(MANIFEST["clips"])} 组预览均为 5 秒 / 150 帧、无音�
 
 async def open_first(page, suffix=''):
     await page.goto(BASE + '/' + suffix, wait_until='networkidle')
-    card = page.locator('.work-entry[data-project="ink-world"]')
+    card = page.locator(PREVIEW_CARD)
     await card.scroll_into_view_if_needed()
     return card, card.locator('video')
 
@@ -76,13 +80,26 @@ async def main():
         page = await context.new_page()
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
+        if not ACTIVE_PREVIEWS:
+            await page.goto(BASE, wait_until='networkidle')
+            await expect(page.locator('.entry-video')).to_have_count(0)
+            await page.goto(BASE + '/projects/ink-series.html')
+            videos = page.locator('.project-media video[controls]')
+            await expect(videos).to_have_count(4)
+            for video in await videos.all():
+                await video.evaluate('(v)=>{v.muted=true;return v.play()}')
+                await expect(video).to_have_js_property('paused', False)
+                await video.evaluate('(v)=>v.pause()')
+            await browser.close()
+            print('PASS: 首页静态拼图与四组水墨详情视频播放。')
+            return
         card, video = await open_first(page)
         await playing(card)
         assert await video.evaluate('(v)=>v.muted && v.loop && v.playsInline && !v.controls && v.duration===5')
         await video.evaluate('(v)=>v.dispatchEvent(new Event("stalled"))')
         await playing(card)
         assert await page.locator('.entry-video:not([src])').count() >= ACTIVE_PREVIEWS - 3, '不应同时加载全部视频'
-        selector = '.work-entry[data-project="ink-world"] .entry-video'
+        selector = PREVIEW_CARD + ' .entry-video'
         await page.wait_for_function('(selector)=>document.querySelector(selector).currentTime > 4.4', arg=selector)
         await page.wait_for_function('(selector)=>document.querySelector(selector).currentTime < 1', arg=selector)
         await page.locator('.about-section').scroll_into_view_if_needed()
@@ -111,9 +128,9 @@ async def main():
         async def delayed(route):
             await gate.wait()
             await route.continue_()
-        await page.route('**/rendering/ink-world/preview.mp4', delayed)
+        await page.route('**/' + PREVIEWS[0]['home']['preview']['src'], delayed)
         await page.goto(BASE, wait_until='domcontentloaded')
-        card = page.locator('.work-entry[data-project="ink-world"]')
+        card = page.locator(PREVIEW_CARD)
         await card.scroll_into_view_if_needed()
         await expect(card.locator('img')).to_be_visible()
         assert not await card.locator('.entry-media').evaluate('(e)=>e.classList.contains("is-playing")')
@@ -129,7 +146,7 @@ async def main():
         assert await video.evaluate('(v)=>getComputedStyle(v).opacity') == '0'
         await expect(card.locator('img')).to_be_visible()
         await card.locator('.entry-media').click()
-        await page.wait_for_url('**/projects/ink-world.html')
+        await page.wait_for_url(f'**/projects/{PREVIEW_ID}.html')
         await context.close()
 
         context = await browser.new_context(viewport={'width':1440, 'height':1000})
@@ -149,7 +166,7 @@ async def main():
             requests = []
             page.on('request', lambda request: requests.append(request.url) if request.url.endswith('/preview.mp4') else None)
             await page.goto(BASE, wait_until='networkidle')
-            await page.locator('.work-entry[data-project="ink-world"]').scroll_into_view_if_needed()
+            await page.locator(PREVIEW_CARD).scroll_into_view_if_needed()
             assert not requests, mode
             assert await page.locator('.entry-video[src]').count() == 0, mode
             await expect(page.locator('.work-entry').first.locator('img')).to_be_visible()
@@ -159,7 +176,7 @@ async def main():
         page = await context.new_page()
         await page.goto(BASE + '/#category=procedural', wait_until='networkidle')
         await page.locator('[data-filter="all"]').click()
-        card = page.locator('.work-entry[data-project="ink-world"]')
+        card = page.locator(PREVIEW_CARD)
         await card.scroll_into_view_if_needed()
         await playing(card)
         await card.locator('.entry-media').click()

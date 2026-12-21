@@ -72,12 +72,15 @@ with sync_playwright() as runtime:
     expect(page.locator('.work-entry')).to_have_count(len(NORMAL_PROJECTS))
     assert page.locator('.work-entry').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)') == [p['id'] for p in NORMAL_PROJECTS]
     assert not set(page.locator('.work-entry').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)')) & HIDDEN_IDS
-    collage = page.locator('.entry-media--collage')
-    expect(collage.locator('img')).to_have_count(5)
-    boxes = [item.bounding_box() for item in collage.locator('img').all()]
-    assert all(boxes[i]['x'] < boxes[i+1]['x'] for i in range(4))
-    assert max(box['y'] for box in boxes) - min(box['y'] for box in boxes) < 1
-    assert collage.bounding_box()['height'] <= 301
+    for project in NORMAL_PROJECTS:
+        if not project['home'].get('collage'):
+            continue
+        collage = page.locator(f'[data-project="{project["id"]}"] .entry-media--collage')
+        expect(collage.locator('img')).to_have_count(5)
+        boxes = [item.bounding_box() for item in collage.locator('img').all()]
+        assert all(boxes[i]['x'] < boxes[i+1]['x'] for i in range(4))
+        assert max(box['y'] for box in boxes) - min(box['y'] for box in boxes) < 1
+        assert collage.bounding_box()['height'] <= 301
     assert not page.locator('#portfolio img[src*="placeholders"]').count()
     assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
     for selector in ['body', '.site-header', '.category-bar', '.hero--home']:

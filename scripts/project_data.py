@@ -26,6 +26,12 @@ def load_projects():
             raise ValueError(f'visibility.toml 的 {key} 应填写「显示」「隐藏」或「仅分类」')
         home['hidden'] = mode == '隐藏'
         home['category_only'] = mode == '仅分类'
+    # 合集复用原始媒体，旧项目的详情链接和单独显隐设置保持独立。
+    media_by_id = {p['id']: list(p['media']) for p in projects}
+    for project in projects:
+        for section in project.get('media_sections', []):
+            if source := section.get('project'):
+                project['media'].extend(dict(item, section=section['id']) for item in media_by_id[source])
     return projects
 
 

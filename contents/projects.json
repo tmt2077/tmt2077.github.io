@@ -19,7 +19,8 @@
     "media.section": "工具集媒体的分区 id，可在同一分区放视频和图像，按数组顺序展示。",
     "home.summary": "可单独设置首页简介；未填写时沿用项目 summary。",
     "home.collage": "首页图片合集，五条局部竖图从左到右并排；每项包含 src、width、height、alt、position。",
-    "home.pinned": "true 将卡片排在视频作品之前。home.play 为 true 时，封面、标题与试玩按钮直达 source.href。"
+    "home.pinned": "true 将卡片排在视频作品之前。home.play 为 true 时，封面、标题与试玩按钮直达 source.href。",
+    "media_sections.project": "填写已有作品 id，直接引用其图片和视频。隐藏原卡片不影响合集中的内容。"
   },
   "projects": [
     {
@@ -83,6 +84,119 @@
       "extra": {
         "title": "查看 GitHub 项目",
         "href": "https://github.com/tmt2077/arc-071"
+      }
+    },
+    {
+      "id": "ink-series",
+      "title": "水墨山林 · 场景与角色",
+      "subtitle": "UE5 水墨渲染与技能特效",
+      "category": "environment",
+      "categories": [
+        "environment"
+      ],
+      "label": "水墨渲染",
+      "tools": [
+        "Unreal Engine 5",
+        "Maya",
+        "Material Editor",
+        "Niagara"
+      ],
+      "summary": "从山林中的亭阁到斗笠下的持剑人，场景与角色共用一套水墨材质。镜头从远景推近，能看到山石的皴纹、衣料的笔触，以及出招时在人物周围散开的墨迹。",
+      "focus": "场景构图、材质笔触、角色动作与技能特效",
+      "steps": [
+        [
+          "搭建山林",
+          "在 Maya 中用白模确定亭阁、山石与路径的位置，导入 UE5 后逐层布置植被，调整光影与镜头。"
+        ],
+        [
+          "控制笔触",
+          "用菲涅尔和噪声勾出边缘，再调节笔触纹理的方向与尺度，让岩石、树叶、衣料呈现不同的墨色。"
+        ],
+        [
+          "检查动态效果",
+          "从不同角度观察角色转身、行走与奔跑时的轮廓。出招时错开 Niagara 粒子和屏幕折射的触发时间，表现技能的蓄势与爆发。"
+        ]
+      ],
+      "cover": "static/assets/works/ink-world-thumb.webp",
+      "home": {
+        "pinned": true,
+        "order": 1,
+        "aspect": "16 / 9",
+        "position": "center",
+        "summary": "以山林亭阁为背景，用水墨笔触刻画山石、草木与持剑人。跟随角色从行走到出招，观察衣料上的墨色变化和技能爆发时的粒子与折射。",
+        "collage": [
+          {
+            "src": "static/assets/works/ink-temple.webp",
+            "width": 1268,
+            "height": 695,
+            "alt": "山林间的亭阁",
+            "position": "42% center"
+          },
+          {
+            "src": "static/assets/works/ink-character.webp",
+            "width": 674,
+            "height": 551,
+            "alt": "持剑角色与墨色飞剑",
+            "position": "49% center"
+          },
+          {
+            "src": "static/assets/works/ink-person.webp",
+            "width": 681,
+            "height": 663,
+            "alt": "斗笠与衣料的水墨笔触",
+            "position": "53% center"
+          },
+          {
+            "src": "static/assets/works/niagara-effect.webp",
+            "width": 578,
+            "height": 481,
+            "alt": "环绕角色的技能光带",
+            "position": "50% center"
+          },
+          {
+            "src": "static/assets/works/niagara-burst.webp",
+            "width": 530,
+            "height": 458,
+            "alt": "墨色中的技能爆发",
+            "position": "52% center"
+          }
+        ]
+      },
+      "media_sections": [
+        {
+          "id": "ink-world",
+          "title": "水墨山林",
+          "summary": "从场景白模到材质与光影，以水墨笔触组织山林、建筑和人物的画面关系。",
+          "project": "ink-world"
+        },
+        {
+          "id": "ink-materials",
+          "title": "水墨材质库",
+          "summary": "从基础水墨边缘出发，扩展皴法、植物、石料与人物材质，统一不同资产的笔触语言。",
+          "project": "ink-materials"
+        },
+        {
+          "id": "ink-character",
+          "title": "水墨角色与动作",
+          "summary": "在 UE5 中展示水墨角色的持剑姿态、转身、行走与奔跑，观察材质在动态下的表现。",
+          "project": "ink-character"
+        },
+        {
+          "id": "niagara-vfx",
+          "title": "水墨技能特效",
+          "summary": "通过 Niagara 粒子与屏幕后处理配合，让按键触发的技能具备更完整的视觉反馈。",
+          "project": "niagara-vfx"
+        }
+      ],
+      "media": [],
+      "source": {
+        "href": "static/assets/portfolio.pdf#page=4",
+        "label": "查看作品集原文",
+        "note": "作品集第 4–12 页"
+      },
+      "extra": {
+        "title": "查看完整作品视频",
+        "href": "static/assets/videos/source/portfolio-2025.mp4"
       }
     },
     {
