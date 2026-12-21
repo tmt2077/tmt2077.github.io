@@ -1,6 +1,6 @@
 # 坨媽头 tmt · 渲染 / 技术美术作品集
 
-[访问网站](https://tmt2077.github.io/) · **v1.4.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
+[访问网站](https://tmt2077.github.io/) · **v1.4.1** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
 
 ![网站预览](screenshot_full.png)
 
@@ -8,9 +8,9 @@
 
 ## 在线更新
 
-在 GitHub 上编辑 [visibility.toml](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/visibility.toml)，找到作品名，将引号内改为「显示」「仅分类」或「隐藏」。修改文案请编辑 [projects.json](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/projects.json)。提交到 main 后，在 [Actions](https://github.com/tmt2077/tmt2077.github.io/actions/workflows/pages.yml) 查看进度。构建失败时保留上一次成功发布的页面。
+在 GitHub 上编辑 [visibility.toml](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/visibility.toml)，找到作品名，将引号内改为「显示」「仅分类」或「隐藏」。修改文案请编辑 [projects.json](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/projects.json)。提交到 main 后，在 [Actions](https://github.com/tmt2077/tmt2077.github.io/actions/workflows/pages.yml) 查看进度。请以「自动发布作品集」工作流的结果为准。
 
-发布源在 Settings → Pages → Source 选择 GitHub Actions。生成结果直接发布，不回写仓库里的 HTML。
+当前保留分支发布，工作流会等待同一提交的分支发布结束。建议在 Settings → Pages → Source 选择 GitHub Actions，避免重复发布。生成结果直接发布，不回写仓库里的 HTML。
 
 ## 内容归类
 

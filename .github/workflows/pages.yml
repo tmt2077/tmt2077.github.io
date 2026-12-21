@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 # 连续提交时只保留最新的待发布版本。
 concurrency:
@@ -17,10 +18,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: 生成页面并整理发布目录
@@ -28,9 +29,28 @@ jobs:
           python scripts/build_portfolio.py
           mkdir _site
           cp -r index.html contact.html cv-contact.html notes.html projects static _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+      # 仓库仍使用分支发布时，等 GitHub 自带的发布结束，避免旧 HTML 覆盖生成结果。
+      # 切换为 GitHub Actions 发布源后不会有对应的分支发布任务。
+      - name: 检查同一次提交的分支发布进度
+        if: github.event_name == 'push'
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..90}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")][0].status // "absent"')
+            echo "Pages branch build $state"
+            if [[ "$state" == completed || ( "$state" == absent && "$attempt" -ge 3 ) ]]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
 
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -45,4 +65,4 @@ jobs:
     steps:
       - name: 发布到 GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

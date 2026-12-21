@@ -1,6 +1,6 @@
 # 作品集更新指南
 
-在 GitHub 上编辑 [visibility.toml](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/visibility.toml)，找到作品名，将引号内改为「显示」「仅分类」或「隐藏」。修改文案请编辑 [projects.json](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/projects.json)。提交到 main 后，在 [Actions](https://github.com/tmt2077/tmt2077.github.io/actions/workflows/pages.yml) 查看进度。构建失败时保留上一次成功发布的页面。
+在 GitHub 上编辑 [visibility.toml](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/visibility.toml)，找到作品名，将引号内改为「显示」「仅分类」或「隐藏」。修改文案请编辑 [projects.json](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/projects.json)。提交到 main 后，在 [Actions](https://github.com/tmt2077/tmt2077.github.io/actions/workflows/pages.yml) 查看进度。保留分支发布时，可能会先短暂显示仓库中的旧页面。请以「自动发布作品集」工作流的结果为准。
 
 新增作品默认显示。修改或删除作品 id 时请同步修改或删除显隐文件中的对应行。独立配置优先于旧 JSON 中的显隐设置。隐藏只移除展示入口，详情页和媒体仍然公开。
 
