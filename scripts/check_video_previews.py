@@ -9,10 +9,12 @@ from pathlib import Path
 
 from playwright.async_api import async_playwright, expect
 
+from project_data import load_projects
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get('PORTFOLIO_URL', 'http://127.0.0.1:3000').rstrip('/')
 MANIFEST = json.loads((ROOT / 'contents/video-clips.json').read_text())
-PROJECTS = json.loads((ROOT / 'contents/projects.json').read_text())['projects']
+PROJECTS = load_projects()
 ACTIVE_PREVIEWS = sum(bool(p['home'].get('preview')) and not p['home'].get('hidden') for p in PROJECTS)
 
 

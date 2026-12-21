@@ -1,6 +1,8 @@
 # 作品集更新指南
 
-日常更新按“改内容 → 生成页面 → 检查 → 记录版本 → 提交”的顺序完成。网页直接读取生成后的 HTML；通常不需要改 CSS 或 JavaScript。
+在 GitHub 上编辑 [visibility.toml](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/visibility.toml)，找到作品名，将引号内改为「显示」「仅分类」或「隐藏」。修改文案请编辑 [projects.json](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/projects.json)。提交到 main 后，在 [Actions](https://github.com/tmt2077/tmt2077.github.io/actions/workflows/pages.yml) 查看进度。构建失败时保留上一次成功发布的页面。
+
+新增作品默认显示。修改或删除作品 id 时请同步修改或删除显隐文件中的对应行。独立配置优先于旧 JSON 中的显隐设置。隐藏只移除展示入口，详情页和媒体仍然公开。
 
 ## 去哪里修改
 
@@ -29,8 +31,8 @@ JSON 内的 `_说明`、`_字段说明` 和媒体的 `_说明` 是编辑注释�
 2. 修改 `title`、`subtitle`、`summary`、`focus`、`tools` 和 `steps`。
 3. 替换 `cover` 为首页封面路径。首页图片比例与焦点在 `home.aspect`、`home.position` 中设置；详情图保留原比例。
 4. 在 `media` 中增删图片与视频，数组顺序就是展示顺序。
-5. 首页先排有 `home.preview` 的作品，再排静态作品；同组内由 `home.order` 控制顺序，分类和详情导航保持一致。`home.category_only: true` 代表仅在对应分类中显示；AI 占位项目保留此设置。
-6. `home.hidden: true` 从首页、分类、相邻作品导航移除该作品，保留原资料与旧详情网址。恢复展示时设为 `false` 或移除该字段。
+5. 首页先排有 `home.preview` 的作品，再排静态作品；同组内由 `home.order` 控制顺序，分类和详情导航保持一致。
+6. 在 `contents/visibility.toml` 设为「显示」可进入首页及所属分类，「仅分类」只在所属分类显示，「隐藏」从首页、分类和相邻作品导航移除。
 
 首页使用左图右文、左文右图交错排列。标题在图片旁边，文字层级为主标题、副标题、短介绍、项目入口；不显示序号和分类标签。卡片介绍使用紫粉色、中等字重标题与轻字重正文，其他正文保留深色。要调整卡片间距与横线，修改 CSS 第 04 区的 `.work-entry`；封面最高 300px，避免卡片过高。“查看项目”的横线由 `.entry-link .link-label` 的底边框绘制，箭头不加线。
 
@@ -120,7 +122,7 @@ python scripts/build_portfolio.py
 
 ## AI 全生产流程的替换范围
 
-三张 AI 生成占位图只绑定 `ai-workflow` 项目。这个项目设置了 `home.category_only: true`，仅在 AI 分类中展示；普通作品列表、顶部人物区和其他项目不使用 AI 占位素材。
+三张 AI 生成占位图只绑定 `ai-workflow` 项目。这个项目设置了 `ai-workflow = "仅分类"`，仅在 AI 分类中展示；普通作品列表、顶部人物区和其他项目不使用 AI 占位素材。
 
 替换时按以下顺序操作：
 
@@ -128,7 +130,7 @@ python scripts/build_portfolio.py
 2. 修改 `ai-workflow` 的 `cover` 和 `media` 路径、尺寸、说明。
 3. 替换对应项后将该媒体的 `placeholder` 设为 `false`。
 4. 按实际工作补全 `steps`，再修改或移除项目的 `status`、`status_note`。
-5. 如需放入首页普通列表，完成真实素材替换后再调整 `home.category_only` 与 `home.order`。
+5. 如需放入首页普通列表，完成真实素材替换后再调整 `contents/visibility.toml` 与 `home.order`。
 
 具体文件对应关系见 [AI_PLACEHOLDERS.md](AI_PLACEHOLDERS.md)。
 
@@ -146,4 +148,4 @@ python scripts/check_portfolio.py
 python scripts/check_video_previews.py
 ```
 
-每轮完成后同步 `VERSION`、`CHANGELOG.md` 和 README 的版本，再重新生成 HTML。提交标题采用 `v版本号：本次改动概述`；提交正文写改动与验证结果。生成后的 HTML 也需要一起提交，GitHub Pages 才会显示新内容。
+线上发布不需要手动提交生成的 HTML。发布新版本时同步更新 VERSION、CHANGELOG.md 和 README。

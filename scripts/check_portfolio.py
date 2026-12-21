@@ -11,10 +11,12 @@ from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+from project_data import load_projects
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get('PORTFOLIO_URL', 'http://127.0.0.1:3000').rstrip('/')
 CHROMIUM = os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
-PROJECTS = json.loads((ROOT / 'contents/projects.json').read_text())['projects']
+PROJECTS = load_projects()
 ACTIVE_PROJECTS = sorted([p for p in PROJECTS if not p['home'].get('hidden')], key=lambda p: (not bool(p['home'].get('preview')), p['home']['order']))
 NORMAL_PROJECTS = [p for p in ACTIVE_PROJECTS if not p['home'].get('category_only')]
 HIDDEN_IDS = {p['id'] for p in PROJECTS if p['home'].get('hidden')}

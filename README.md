@@ -1,10 +1,16 @@
 # 坨媽头 tmt · 渲染 / 技术美术作品集
 
-[访问网站](https://tmt2077.github.io/) · **v1.3.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
+[访问网站](https://tmt2077.github.io/) · **v1.4.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
 
 ![网站预览](screenshot_full.png)
 
 全站底色采用近白冷粉 `#fffcfe`，搭配原紫粉色字色 `#7f1769` 与浅粉卡片层次。[配色依据](docs/PALETTE.md)。顶部保留完整人物与黑色手提包，饱和度为 75%；不显示提示栏、装饰画框、口号及标签。普通作品连续显示并左右交错，保留横线，不显示序号和分类标签。卡片文字为中等字重标题、轻字重正文；链接只给文字加下划线，箭头不加。
+
+## 在线更新
+
+在 GitHub 上编辑 [visibility.toml](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/visibility.toml)，找到作品名，将引号内改为「显示」「仅分类」或「隐藏」。修改文案请编辑 [projects.json](https://github.com/tmt2077/tmt2077.github.io/edit/main/contents/projects.json)。提交到 main 后，在 [Actions](https://github.com/tmt2077/tmt2077.github.io/actions/workflows/pages.yml) 查看进度。构建失败时保留上一次成功发布的页面。
+
+发布源在 Settings → Pages → Source 选择 GitHub Actions。生成结果直接发布，不回写仓库里的 HTML。
 
 ## 内容归类
 
@@ -35,7 +41,7 @@ python scripts/build_portfolio.py
 python -m http.server 3000 --bind 0.0.0.0
 ```
 
-打开 `http://localhost:3000`。生成后的 HTML 一并提交，GitHub Pages 直接提供文件，不依赖 Node.js 或外部字体 CDN。
+打开 `http://localhost:3000`。本地预览前请重新生成 HTML，线上由 Actions 构建发布，不依赖 Node.js 或外部字体 CDN。
 
 在具备 Playwright 与 Chromium 的环境中检查：
 
@@ -58,7 +64,7 @@ python scripts/check_video_previews.py
 python scripts/export_videos.py --source /path/to/2025作品集.mp4 --batch tools
 ```
 
-批次可选 `tools`、`rendering`、`interaction`，省略 `--batch` 则处理全部。已移出首页或合并的独立作品由 `home.hidden` 标记，旧详情地址和资料保留。
+批次可选 `tools`、`rendering`、`interaction`，省略 `--batch` 则处理全部。已移出首页或合并的独立作品在 `contents/visibility.toml` 中设为「隐藏」，旧详情地址和资料保留。
 
 ## AI 占位
 

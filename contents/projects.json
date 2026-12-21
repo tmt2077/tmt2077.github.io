@@ -1,5 +1,5 @@
 {
-  "_说明": "作品集唯一内容源；每个项目生成 projects/id.html。更多字段、替换视频方法见 docs/EDITING.md。",
+  "_说明": "作品资料在此编辑。显示与隐藏请改 contents/visibility.toml。每个项目生成 projects/id.html。",
   "_字段说明": {
     "categories": "栏目 id，仅 environment / procedural / ai；空数组表示只在全部作品中出现。",
     "home.order": "首页先排有 preview 的作品，再排静态作品；同组内数字越小越靠前。",
@@ -11,11 +11,9 @@
     "media.source": "既有 PDF 图像的导出来源；新上传作品可以省略。",
     "steps": "技术说明，格式为 [小标题, 正文]；可直接增删。",
     "source": "项目原始文档或简历链接。",
-    "home.category_only": "true 仅在对应分类显示；AI 占位项目保留此设置。",
     "home.preview": "首页视频预览：src 指向固定 5 秒 MP4，duration 为 5，fit 为 contain / cover；不配置时仅显示静态封面。",
     "media.source_clip": "对应 contents/video-clips.json 中的 project，查找详情剪辑时间。",
     "extra_video_source": "完整原作品视频入口，独立于既有 PDF source / extra。",
-    "home.hidden": "true 从首页、分类、相邻作品导航排除；原资料和详情网址保留。",
     "home.image_fit": "静态封面 contain 保留完整工具界面，cover 填满卡片。",
     "media_sections": "工具集详情分区；每项 id/title/summary 决定分区标题，media[].section 指定归属。",
     "media.section": "工具集媒体的分区 id，可在同一分区放视频和图像，按数组顺序展示。",
@@ -1065,8 +1063,7 @@
       "home": {
         "order": 12,
         "aspect": "4 / 3",
-        "position": "center",
-        "category_only": true
+        "position": "center"
       },
       "cover": "static/assets/placeholders/ai-concept.webp",
       "status": "AI 生成占位 · 待替换真实项目素材",
@@ -1163,7 +1160,6 @@
         "order": 13,
         "aspect": "4 / 3",
         "position": "center",
-        "hidden": true,
         "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
       },
       "cover": "static/assets/works/city-night-thumb.webp",
@@ -1220,7 +1216,6 @@
         "order": 14,
         "aspect": "4 / 3",
         "position": "center",
-        "hidden": true,
         "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
       },
       "cover": "static/assets/works/lake-water-thumb.webp",
@@ -1278,7 +1273,6 @@
         "order": 15,
         "aspect": "4 / 3",
         "position": "center",
-        "hidden": true,
         "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
       },
       "cover": "static/assets/works/shader-fire-thumb.webp",
@@ -1393,7 +1387,6 @@
           "fit": "contain",
           "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
         },
-        "hidden": true,
         "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
       },
       "cover": "static/assets/works/ink-material-thumb.webp",
@@ -1537,7 +1530,6 @@
           "fit": "contain",
           "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
         },
-        "hidden": true,
         "_说明": "首页及分类不展示；保留原资料和旧详情地址，便于后续维护。"
       },
       "cover": "static/assets/works/first-person-thumb.webp",
@@ -1623,8 +1615,7 @@
           "duration": 5,
           "fit": "contain",
           "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
-        },
-        "hidden": true
+        }
       },
       "media": [
         {
@@ -1687,7 +1678,6 @@
           "fit": "contain",
           "_说明": "静音 5 秒循环；视频无法播放时显示 cover。剪辑时间见 video-clips.json。"
         },
-        "hidden": true,
         "_说明": "已合并到 scene-art-tools，不再独立展示。原详情与素材保留。"
       },
       "cover": "static/assets/works/grass-scene-thumb.webp",

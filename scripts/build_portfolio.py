@@ -8,9 +8,11 @@ import json
 from pathlib import Path
 from string import Template
 
+from project_data import load_projects
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = json.loads((ROOT / 'contents/site.json').read_text())
-PROJECTS = json.loads((ROOT / 'contents/projects.json').read_text())['projects']
+PROJECTS = load_projects()
 NOTES = json.loads((ROOT / 'contents/notes.json').read_text())
 VERSION = (ROOT / 'VERSION').read_text().strip()
 
@@ -53,7 +55,13 @@ def hero(prefix='', full=False):
 
 def filters(prefix=''):
     links = []
+    # 隐藏作品后，不保留通往该详情页的分类直链。
+    hidden_links = {f'projects/{p["id"]}.html' for p in PROJECTS if p['home'].get('hidden')}
     for item in SITE['categories']:
+        if item.get('href') in hidden_links:
+            if not any(item['id'] in p['categories'] for p in ordered):
+                continue
+            item = {'id': item['id'], 'label': item['label']}
         active = ' aria-current="true"' if item['id'] == 'all' and not prefix else ''
         special = ' class="category-ai"' if item['id'] == 'ai' else ''
         target = item.get('href', f'index.html#category={item["id"]}')
