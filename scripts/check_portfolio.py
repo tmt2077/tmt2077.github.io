@@ -233,8 +233,9 @@ with sync_playwright() as runtime:
     expect(stone.locator('.compare-left img')).to_have_attribute('src', '../static/assets/works/rock/stone/front-4712-white.webp')
     expect(stone.locator('.compare-right img')).to_have_attribute('src', '../static/assets/works/rock/stone/front-4712.webp')
     page.locator('.project-pagination a[rel="next"]').click()
-    first_project = ACTIVE_PROJECTS[0]
-    page.wait_for_url(f'**/projects/{first_project["id"]}.html')
+    ai_index = ACTIVE_PROJECTS.index(ai)
+    following = ACTIVE_PROJECTS[(ai_index + 1) % len(ACTIVE_PROJECTS)]
+    page.wait_for_url(f'**/projects/{following["id"]}.html')
     page.locator('.project-pagination a[rel="prev"]').click()
     page.wait_for_url('**/projects/ai-workflow.html')
     print(f'PASS: {len(PROJECTS)} 项目页说明、完整视频、媒体整行、导航切换、大图和岩石减面对比。', flush=True)

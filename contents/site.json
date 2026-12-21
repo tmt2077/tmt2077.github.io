@@ -63,7 +63,7 @@
     }
   ],
   "home": {
-    "_说明": "普通作品按 home.order 连续显示；岩石减面作品仅在 AI 分类中显示。不再分批展开。",
+    "_说明": "置顶作品按 home.order 排序，岩石减面与烘焙在全部作品和 AI 分类中显示。",
     "eyebrow": "PORTFOLIO",
     "title": "作品集",
     "about_title": "关于我",

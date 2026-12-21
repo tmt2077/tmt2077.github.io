@@ -122,7 +122,7 @@ python scripts/build_portfolio.py
 
 ## 岩石减面与烘焙
 
-`ai-workflow` 继续设为“仅分类”。编辑 `contents/projects.json` 的 `cover`、`summary` 与 `media`，素材目录为 `static/assets/works/rock/`。
+`ai-workflow` 设为“显示”，在全部作品中排在水墨合集前，也可从 AI 分类进入。编辑 `contents/projects.json` 的 `cover`、`summary` 与 `media`，素材目录为 `static/assets/works/rock/`。
 
 - `comparison` 用于同机位对比。每组的 `folder` 指向图片目录，`views` 指定机位，`initial` 指定初始视角，`models` 的前两项分别为默认左图和右图。
 - 每个机位提供 `机位-thumb.webp`，每个模型分别提供 `机位-模型.webp` 和 `机位-模型-4k.webp`。构建时检查模型图片是否齐全。

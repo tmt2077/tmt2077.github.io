@@ -126,7 +126,7 @@
       "cover": "static/assets/works/ink-world-thumb.webp",
       "home": {
         "pinned": true,
-        "order": 1,
+        "order": 2,
         "aspect": "16 / 9",
         "position": "center",
         "summary": "以山林亭阁为背景，用水墨笔触刻画山石、草木与持剑人。跟随角色从行走到出招，观察衣料上的墨色变化和技能爆发时的粒子与折射。",
@@ -1243,7 +1243,8 @@
       ],
       "summary": "砂岩悬崖从 400 万面减至 5 万面。拖动分隔线，对比轮廓和岩层细节。",
       "home": {
-        "order": 12,
+        "pinned": true,
+        "order": 1,
         "aspect": "16 / 9",
         "position": "center",
         "summary": "悬崖的三角面数减少了 98.75%。从九个视角对比原始高模与减面后的岩层细节。"
