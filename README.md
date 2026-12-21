@@ -1,6 +1,6 @@
 # 坨媽头 tmt · 渲染 / 技术美术作品集
 
-[访问网站](https://tmt2077.github.io/) · **v1.5.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
+[访问网站](https://tmt2077.github.io/) · **v1.5.1** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
 
 ![网站预览](screenshot_full.png)
 

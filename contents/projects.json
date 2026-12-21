@@ -57,7 +57,7 @@
           "进入场景后分帧上传高清贴图，根据相机距离、可见范围和显存预算调入几何细节。按 I 查看帧时间和资源加载进度。"
         ]
       ],
-      "cover": "static/assets/works/arc-071/cover.svg",
+      "cover": "static/assets/works/arc-071/preview.jpg",
       "home": {
         "pinned": true,
         "play": true,
@@ -69,10 +69,10 @@
       "media": [
         {
           "type": "image",
-          "src": "static/assets/works/arc-071/cover.svg",
-          "width": 1440,
-          "height": 810,
-          "caption": "雪阙 · 北境之冬｜项目主题插画"
+          "src": "static/assets/works/arc-071/preview.jpg",
+          "width": 1920,
+          "height": 1080,
+          "caption": "雪阙 · ARC 071｜加载画面中的角色实机预览"
         }
       ],
       "source": {
