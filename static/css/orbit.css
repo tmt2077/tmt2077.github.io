@@ -83,6 +83,47 @@ body:has(.orbit-expanded) { overflow: hidden; }
   .orbit-expanded .orbit-list button { min-height: 30px; padding-block: 4px; }
 }
 
+/* 与下面的分步图沿用同一组构件和颜色。 */
+.orbit-kit, .kit-steps, .orbit-kit label { display:flex;align-items:center;gap:12px; }
+.orbit-kit { justify-content:space-between;padding:10px 12px 6px;border-bottom:1px solid var(--line);font-size:13px; }
+.orbit-kit[hidden] { display:none; }
+.kit-steps { flex-wrap:wrap;gap:6px 16px; }
+.kit-steps button { font:inherit;color:var(--muted);border-bottom:2px solid transparent;min-height:39px;gap:5px; }
+.kit-steps span { font-size:12px;font-variant-numeric:tabular-nums; }
+.kit-steps button::before { content:"";width:10px;height:10px;background:var(--tag-color);opacity:.35; }
+.kit-steps button.included::before { opacity:1; }
+.kit-steps button.included { color:var(--ink); }
+.kit-steps button[aria-pressed=true] { border-color:var(--tag-color);font-weight:650; }
+.kit-steps button:nth-child(1){--tag-color:#92a8c0}
+.kit-steps button:nth-child(2){--tag-color:#399e9f}
+.kit-steps button:nth-child(3){--tag-color:#c47a35}
+.kit-steps button:nth-child(4){--tag-color:#aa5570}
+.orbit-kit label { color:var(--ink);white-space:nowrap;gap:8px; }
+.orbit-kit input { accent-color:var(--pink);padding:0;margin:0;width:clamp(100px,15vw,225px);min-height:32px;cursor:ew-resize; }
+@media(max-width:780px){
+  .orbit-kit { gap:4px;padding:7px 1px;flex-direction:column; }
+  .kit-steps { width:100%;justify-content:space-between;gap:0 4px; }
+  .kit-steps button { gap:4px;font-size:12px;min-height:36px; }
+  .kit-steps span { font-size:11px; }
+  .orbit-kit label { width:100%;justify-content:center; }
+  .orbit-kit input { flex:auto; }
+}
+@media(max-width:540px){
+  .orbit-header { justify-content:space-between; }
+  .orbit h2 { width:100%;margin-bottom:3px; }
+  .orbit-modes { margin-left:0; }
+  .orbit .orbit-modes button { padding-inline:11px; }
+}
+@media(max-width:359px){
+  .kit-steps button::before { width:6px;height:7px; }
+  .kit-steps button { gap:2px; }
+  .orbit .orbit-modes button { padding-inline:8px; }
+}
+@media(max-height:440px) and (min-width:540px){
+  .orbit-expanded .orbit-kit { flex-direction:row;gap:12px;padding-block:0; }
+  .orbit-expanded .orbit-kit label { width:auto; }
+}
+
 /* 装配图使用实际构件数。颜色与 UV1 图上的岛分组一致。 */
 .process-gallery[data-gallery-sync] { scroll-margin-top: 22px; }
 .gallery-images--assembly { grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(12px, 1.7vw, 26px); }

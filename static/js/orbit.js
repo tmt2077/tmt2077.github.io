@@ -60,11 +60,31 @@
     return { vertices, positions, faces, count, floor, side, span, center: [0,0,z0+h*.49] };
   }
 
+  function attachKit(model, packed) {
+    const [parts,runs]=JSON.parse(packed);
+    const moves=new Int16Array((model.count+1)*16);
+    const groups=[0,0,0,0], faces=[0,0,0,0], seen=new Set();
+    let first=0;
+    for (const [last,id] of runs) {
+      const part=parts[id];
+      if (!part || last<=first || last>model.count || part[3]<1 || part[3]>4) throw Error("拼装分区有误");
+      if (!seen.has(id)) { groups[part[3]-1]++; seen.add(id); }
+      faces[part[3]-1]+=last-first;
+      for(let i=first*16;i<last*16;i+=4) moves.set(part,i);
+      first=last;
+    }
+    if(first!==model.count || seen.size!==parts.length) throw Error("拼装数据不完整");
+    model.kit={moves,groups,faces};
+  }
+
   const vertex = `#version 300 es
     precision highp float;
     layout(location=0) in vec3 pos;
     layout(location=1) in vec2 uv;
     layout(location=2) in vec2 finish;
+    layout(location=3) in vec4 part;
+    uniform float phase, spread;
+    flat out float stage;
     uniform vec3 center, axisX, axisY, axisZ;
     uniform vec4 lens;
     uniform bool shadowPass;
@@ -75,13 +95,15 @@
     out vec2 grid;
     out vec2 coat;
     void main() {
-      world=pos; grid=uv; coat=finish;
-      vec3 ls = light*(pos-pivot);
+      stage=phase>0.?part.w:0.;
+      if(stage>phase){gl_Position=vec4(2.,2.,2.,1.);return;}
+      world=pos+part.xyz*(spread*.001); grid=uv; coat=finish;
+      vec3 ls = light*(world-pivot);
       lightUV=ls*.5+.5;
       if (shadowPass) {
         gl_Position = vec4(ls, 1.);
       } else {
-        vec3 r=pos-center;
+        vec3 r=world-center;
         float d=lens.x-dot(r,axisZ);
         gl_Position=vec4(dot(r,axisX)*lens.y,dot(r,axisY)*lens.z,1.0002*d-lens.w,d);
       }
@@ -99,7 +121,8 @@
     uniform sampler2D contactMap;
     uniform float lineWeight;
     uniform float shadowTexel;
-    uniform float wire;
+    uniform float wire, spread;
+    flat in float stage;
     out vec4 colour;
     float shade(float facing, float floorMask) {
       if(any(greaterThan(abs(lightUV-.5),vec3(.5))))return 1.;
@@ -122,7 +145,7 @@
       if(ground>.5) {
         float ao=texture(contactMap,grid).r;
         float radial=1.-smoothstep(.28,.5,length(grid-.5));
-        float a=radial*min(.8,(1.-ao)*.71+(1.-shadow)*.21);
+        float a=radial*min(.8,(1.-ao)*.71*(1.-spread)+(1.-shadow)*.21);
         colour=vec4(.238,.25,.29,a);
         return;
       }
@@ -133,6 +156,11 @@
       vec3 clay=(vec3(.475,.517,.58)+skylight*vec3(.205,.183,.165)+.076*bounce)*occlusion;
       clay+=vec3(.302,.274,.225)*sunbeam;
       clay*=1.-.19*coat.y;
+      if(stage>.5){
+        vec3 accent=stage<1.5?vec3(.736,.822,.915):stage<2.5?vec3(.29,.79,.794):
+                    stage<3.5?vec3(1.05,.674,.341):vec3(.838,.46,.635);
+        clay=clay*accent;
+      }
       vec2 bit=min(grid,1.-grid)/max(vec2(.000001),sqrt(dx*dx+dy*dy));
       float edge=1.-smoothstep(0.,lineWeight,min(bit.x,bit.y));
       vec3 soft=mix(clay,vec3(1.),.13);
@@ -181,6 +209,12 @@
       gl.enableVertexAttribArray(slot);
       gl.vertexAttribPointer(slot,len,gl.FLOAT,false,28,offset);
     }
+    if (model.kit) {
+      gl.bindBuffer(gl.ARRAY_BUFFER,resource("Buffer"));
+      gl.bufferData(gl.ARRAY_BUFFER,model.kit.moves,gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(3);
+      gl.vertexAttribPointer(3,4,gl.SHORT,false,8,0);
+    }
     const texture = gl.TEXTURE_2D;
     function createTexture(channel, min) {
       const t = resource("Texture");
@@ -209,13 +243,11 @@
       gl.uniformMatrix3fv(u.light,false,matrix);
       gl.uniform3fv(u.pivot,model.center);
     }
-    // 阴影在模型切换时计算一次，旋转白模只更新相机。
+    // 同一拼装状态只生成一次阴影，旋转模型时沿用。
     gl.enable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
     gl.depthMask(true);
-    gl.viewport(0,0,size,size); gl.clear(gl.DEPTH_BUFFER_BIT);
-    use(lightPass,true);
-    gl.drawElements(gl.TRIANGLES,model.count*6,gl.UNSIGNED_INT,0);
+    let lastPhase=-1, lastSpread=-1;
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     const contact=createTexture(1,gl.LINEAR_MIPMAP_LINEAR);
     gl.texImage2D(texture,0,gl.R8,model.side,model.side,0,gl.RED,gl.UNSIGNED_BYTE,model.floor);
@@ -226,9 +258,19 @@
     gl.uniform1i(u.contactMap,1);
     gl.uniform1f(u.shadowTexel,1/size);
     gl.uniform3fv(u.sun,key);
-    function draw(camera, wire, ratio) {
-      gl.viewport(0,0,canvas.width,canvas.height);
+    function draw(camera, wire, ratio, phase=0, spread=0) {
       gl.bindVertexArray(vao);
+      if (phase!==lastPhase || spread!==lastSpread) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+        gl.viewport(0,0,size,size); gl.clear(gl.DEPTH_BUFFER_BIT);
+        use(lightPass,true);
+        gl.uniform1f(lightPass.uniforms.phase,phase);
+        gl.uniform1f(lightPass.uniforms.spread,spread);
+        gl.drawElements(gl.TRIANGLES,model.count*6,gl.UNSIGNED_INT,0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        lastPhase=phase; lastSpread=spread;
+      }
+      gl.viewport(0,0,canvas.width,canvas.height);
       gl.useProgram(main.handle);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(texture,depth);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(texture,contact);
@@ -236,6 +278,7 @@
       gl.uniform3fv(u.axisX,camera.x); gl.uniform3fv(u.axisY,camera.y);
       gl.uniform3fv(u.axisZ,camera.z); gl.uniform3fv(u.center,camera.target);
       gl.uniform4f(u.lens,camera.distance,camera.focal/camera.aspect,camera.focal,.056);
+      gl.uniform1f(u.phase,phase);gl.uniform1f(u.spread,spread);
       gl.uniform1f(u.lineWeight,ratio*.96);
       gl.uniform1f(u.wire,wire?1:0);
       gl.disable(gl.BLEND);
@@ -262,18 +305,22 @@
       const scale=Math.max(Math.abs(u*x[0]+v*x[1])/(.855*aspect),Math.abs(u*y[0]+v*y[1]+w*y[2])/.845);
       fit=Math.max(fit,depth+focal*scale);
     }
-    const distance=Math.max(state.model.span*.295,fit/state.zoom);
-    return {x,y,z,aspect,focal,distance,target:state.target};
+    const spread=state.kit?state.spread:0;
+    const rise=spread*state.model.span*.045;
+    const distance=Math.max(state.model.span*.295,fit*(1.+spread*.744)/state.zoom);
+    return {x,y,z,aspect,focal,distance,target:vec(state.target,rise,[0,0,1])};
   }
   function install(root) {
     const q=s=>root.querySelector(s);
     const canvas=q("canvas"), fallback=q(".orbit-fallback");
     const panels=[...root.querySelectorAll("[data-building]")];
     const modes=[...root.querySelectorAll("[data-mode]")];
+    const kit=q(".orbit-kit"), range=kit.querySelector("input");
+    const steps=[...kit.querySelectorAll("[data-phase]")];
     const button=k=>q('[data-control="'+k+'"]');
     const status=q(".orbit-status");
     const spinButton=button("spin"), fullButton=button("full");
-    const state={zoom:1, yaw:0, pitch:0, model:null, target:[0,0,0], wire:false, spin:false};
+    const state={zoom:1, yaw:0, pitch:0, model:null, target:[0,0,0], wire:false, spin:false, kit:false, phase:4, spread:Number(range.value)/100};
     let current=q('[data-building][aria-pressed=true]'), loaded=null, visible=false;
     let gl=null, engine=null, loadId=0, pending=null, blocked=false, lost=false;
     let frame=0, prevTime=0, activeScript=null;
@@ -308,7 +355,7 @@
       const ratio=Math.min(Math.max(1.25,window.devicePixelRatio||1),2,Math.sqrt(3400000/(w*h)));
       const W=Math.round(w*ratio), H=Math.round(h*ratio);
       if(canvas.width!==W || canvas.height!==H) {canvas.width=W;canvas.height=H;}
-      engine.draw(cameraView(state,w/h),state.wire,ratio);
+      engine.draw(cameraView(state,w/h),state.wire,ratio,state.kit?state.phase:0,state.kit?state.spread:0);
       if(state.spin) request();
     }
     function reset() {
@@ -323,7 +370,21 @@
       const label=b.textContent.trim();
       q(".orbit-info strong").textContent=label;
       q(".orbit-info span").textContent=Number(b.dataset.quads).toLocaleString("en-US")+" 四边面";
-      canvas.setAttribute("aria-label",label+(state.wire?"四边面线框":"三维白模")+"。方向键旋转，加减键缩放，Home 复位");
+      kit.hidden=!(state.kit && b===loaded && state.model?.kit && !canvas.hidden);
+      if (!kit.hidden) {
+        const {groups,faces}=state.model.kit;
+        const sum=arr=>arr.slice(0,state.phase).reduce((a,n)=>a+n,0);
+        const count=sum(faces).toLocaleString("en-US");
+        q(".orbit-info span").textContent=sum(groups)+" 件 · "+count+" 四边面";
+        for (let i=0;i<4;i++) {
+          const step=steps[i];
+          step.querySelector("span").textContent=groups[i];
+          step.classList.toggle("included",i<state.phase);
+          step.setAttribute("aria-pressed",String(i+1===state.phase));
+          step.setAttribute("aria-label","第 "+(i+1)+" 步，装入"+step.firstChild.textContent+" "+groups[i]+" 件");
+        }
+      }
+      canvas.setAttribute("aria-label",label+(state.kit?"模块化拼装":state.wire?"四边面线框":"三维白模")+"。方向键旋转，加减键缩放，Home 复位");
     }
     function still(b) {
       const path=root.dataset.folder+"/"+b.dataset.building+"-wire";
@@ -332,11 +393,12 @@
       preview.alt=b.textContent.trim()+"四边面线框预览";
       fallback.href=path+"-4k.webp"+root.dataset.query;
       identify(b);
-      fallback.hidden=false; canvas.hidden=true;
+      fallback.hidden=false; canvas.hidden=true; kit.hidden=true;
       q(".orbit-zoom").hidden=q(".orbit-modes").hidden=q(".orbit-actions").hidden=true;
     }
     function show(mode) {
       state.wire=mode==="edges";
+      state.kit=mode==="kit";
       for (const b of modes) b.setAttribute("aria-pressed",String(mode===b.dataset.mode));
       if(loaded) identify(loaded);
       draw();
@@ -388,6 +450,7 @@
         if(id!==loadId)return;
         const model=await unpack(encoded, Number(b.dataset.quads));
         if(id!==loadId || lost)return;
+        attachKit(model,b.dataset.kit);
         const next=renderer(canvas,gl,model);
         engine?.release();
         engine=next; state.model=model; loaded=b;
@@ -425,7 +488,20 @@
     modes.forEach(b=>b.addEventListener("click",()=>show(b.dataset.mode)));
     button("retry").addEventListener("click",()=>load(current,true));
     spinButton.addEventListener("click",()=>spin(!state.spin));
-    button("reset").addEventListener("click",reset);
+    button("reset").addEventListener("click",()=>{
+      state.phase=4; range.value="34"; state.spread=.34;
+      if(loaded) identify(loaded);
+      reset();
+    });
+    steps.forEach(b=>b.addEventListener("click",()=>{
+      if(!loaded)return;
+      state.phase=Number(b.dataset.phase);
+      identify(loaded); draw();
+    }));
+    range.addEventListener("input",()=>{
+      state.spread=Number(range.value)/100;
+      draw();
+    });
     function full(active) {
       root.classList.toggle("orbit-expanded",active);
       fullButton.setAttribute("aria-pressed",String(active));

@@ -6,6 +6,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10"/><path fill="currentColor" opacity=".2" d="M12 12 3 7v10l9 5Z"/></svg>白模</button>
       <button type="button" data-mode="edges" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10 M3 12l9 5 9-5 M7.5 19.5v-10l9-5 M16.5 19.5v-10l-9-5"/></svg>线框</button>
+      <button type="button" data-mode="kit" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>拼装</button>
     </div>
     <div class="orbit-actions" hidden>
       <button type="button" data-control="spin" aria-label="自动旋转" aria-pressed="false" title="自动旋转">
@@ -26,7 +28,16 @@
     </div>
     <div class="orbit-status" role="status" hidden><span></span><button type="button" data-control="retry" hidden>重新加载</button></div>
   </div>
+  <div class="orbit-kit" hidden>
+    <div role="group" class="kit-steps" aria-label="逐步拼装">
+      <button type="button" data-phase="1" aria-pressed="false">墙体<span></span></button>
+      <button type="button" data-phase="2" aria-pressed="false">门窗<span></span></button>
+      <button type="button" data-phase="3" aria-pressed="false">屋面<span></span></button>
+      <button type="button" data-phase="4" aria-pressed="true">附属件<span></span></button>
+    </div>
+    <label>合拢<input type="range" min="0" max="100" step="1" value="34" aria-label="构件分离距离">分离</label>
+  </div>
   <div class="orbit-list" role="group" aria-label="选择三维建筑" hidden>$buttons</div>
-  <p id="orbit-guide" class="orbit-help"><span>拖动旋转，点击模型后用滚轮缩放，双指捏合缩放，按住 Shift 拖动或双指平移。</span>白模与线框共用同一套四边面网格，隐藏树叶与树干。</p>
+  <p id="orbit-guide" class="orbit-help"><span>拖动旋转，点击模型后用滚轮缩放，双指捏合缩放，按住 Shift 拖动或双指平移。</span>点击「拼装」按步骤查看构件，拖动滑块查看拼缝。三种模式共用四边面网格，均隐藏植被。</p>
   <noscript><p>打开脚本后可以旋转模型。点击图片查看静态线框。</p></noscript>
 </section>

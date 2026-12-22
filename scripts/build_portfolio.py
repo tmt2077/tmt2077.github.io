@@ -83,8 +83,10 @@ def document(title, content, prefix='', path='', description=None, comparison_co
         page_assets = (f'\n  <link rel="stylesheet" href="{prefix}static/css/comparison.css?v={esc(VERSION)}">'
                        f'\n  <script src="{prefix}static/js/comparison.js?v={esc(VERSION)}" defer></script>')
     if 'data-orbit-viewer' in content:
-        page_assets += (f'\n  <link rel="stylesheet" href="{prefix}static/css/orbit.css?v={esc(VERSION)}">'
-                        f'\n  <script src="{prefix}static/js/orbit.js?v={esc(VERSION)}" defer></script>')
+        from hashlib import sha256
+        orbit_rev = sha256(b''.join((ROOT / path).read_bytes().replace(b'\r\n', b'\n') for path in ('static/js/orbit.js', 'static/css/orbit.css'))).hexdigest()[:12]
+        page_assets += (f'\n  <link rel="stylesheet" href="{prefix}static/css/orbit.css?v={orbit_rev}">'
+                        f'\n  <script src="{prefix}static/js/orbit.js?v={orbit_rev}" defer></script>')
     rendered = template('base.html', page_assets=page_assets, share_image=esc(comparison_cover or 'static/assets/works/temple-wide.webp'), title=esc(title), description=esc(description or SITE['home']['about']), author=esc(SITE['full_name']), version=esc(VERSION), prefix=prefix, path=esc(path), content=content)
     return '\n'.join(line.rstrip() for line in rendered.splitlines()) + '\n'
 

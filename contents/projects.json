@@ -1343,7 +1343,7 @@
     },
     {
       "id": "ai-architecture",
-      "media_revision": "1.11.0",
+      "media_revision": "1.11.1-6w",
       "title": "AI管线-原画建筑生成低模",
       "subtitle": "Game-Ready Architecture from Concept Art",
       "label": "AI 全生产流程",
@@ -1396,7 +1396,7 @@
             "greenhouse": "比较花店转角的砖柱、窗外百叶和布篷右端。",
             "recordhall": "三层切角窗把两面街墙连接起来。上层长边每层八窗，短边每层四窗。",
             "cellars": "沿柱脚向上看门槛、窗台、转角腰线和檐口的层次。",
-            "foundry": "对照装卸平台、端墙高窗及屋脊上的通风器。左后压顶仍有位置偏差。"
+            "foundry": "对照装卸平台、端墙开窗、排风口与屋脊通风器，再看左侧砖垛的压顶。"
           }
         },
         {
@@ -1423,67 +1423,67 @@
           },
           "triangles": {
             "woodfire": {
-              "wire": 114502,
-              "all": 119406,
-              "trim": 78404
+              "wire": 107596,
+              "all": 112240,
+              "trim": 62380
             },
             "diner": {
-              "wire": 43424,
-              "all": 43544,
-              "trim": 30924
+              "wire": 49066,
+              "all": 49270,
+              "trim": 35028
             },
             "greenhouse": {
-              "wire": 84700,
-              "all": 88992,
-              "trim": 55318
+              "wire": 90410,
+              "all": 93882,
+              "trim": 58188
             },
             "recordhall": {
-              "wire": 140658,
-              "all": 140848,
-              "trim": 63792
+              "wire": 149026,
+              "all": 149216,
+              "trim": 69340
             },
             "cellars": {
-              "wire": 114238,
-              "all": 115304,
-              "trim": 64872
+              "wire": 122946,
+              "all": 124012,
+              "trim": 75392
             },
             "foundry": {
-              "wire": 78094,
-              "all": 81896,
-              "trim": 42092
+              "wire": 88218,
+              "all": 92020,
+              "trim": 36876
             }
           },
           "note": "建筑线框隐藏树叶和树干，完整线框包含随楼导出的植被。橙色标出使用同一张饰条图集的构件。数字分别为 Blender 源四边面和 UE 近景三角面。",
           "quads": {
             "woodfire": {
-              "wire": 57251,
-              "all": 59703,
-              "trim": 39202
+              "wire": 53798,
+              "all": 56120,
+              "trim": 31190
             },
             "diner": {
-              "wire": 21712,
-              "all": 21772,
-              "trim": 15462
+              "wire": 24533,
+              "all": 24635,
+              "trim": 17514
             },
             "greenhouse": {
-              "wire": 42350,
-              "all": 44496,
-              "trim": 27659
+              "wire": 45205,
+              "all": 46941,
+              "trim": 29094
             },
             "recordhall": {
-              "wire": 70329,
-              "all": 70424,
-              "trim": 31896
+              "wire": 74513,
+              "all": 74608,
+              "trim": 34670
             },
             "cellars": {
-              "wire": 57119,
-              "all": 57652,
-              "trim": 32436
+              "wire": 61473,
+              "all": 62006,
+              "trim": 37696
             },
             "foundry": {
-              "wire": 39047,
-              "all": 40948,
-              "trim": 21046
+              "wire": 44109,
+              "all": 46010,
+              "trim": 18438
             }
           }
         },
@@ -1502,11 +1502,116 @@
         },
         {
           "type": "gallery",
+          "folder": "static/assets/works/millhaven/views",
+          "width": 640,
+          "height": 360,
+          "preview_suffix": "-sm",
+          "id": "views6",
+          "caption": "四面视角与材质细节",
+          "sync": "millhaven",
+          "groups": [
+            {
+              "label": "披萨店",
+              "view": "woodfire",
+              "images": {
+                "woodfire-0": "正面",
+                "woodfire-1": "前侧",
+                "woodfire-2": "背面",
+                "woodfire-3": "高位",
+                "woodfire-4": "构件细节",
+                "woodfire-5": "材质近景"
+              }
+            },
+            {
+              "label": "街角餐厅",
+              "view": "diner",
+              "images": {
+                "diner-0": "正面",
+                "diner-1": "前侧",
+                "diner-2": "背面",
+                "diner-3": "高位",
+                "diner-4": "构件细节",
+                "diner-5": "材质近景"
+              }
+            },
+            {
+              "label": "花店",
+              "view": "greenhouse",
+              "images": {
+                "greenhouse-0": "正面",
+                "greenhouse-1": "前侧",
+                "greenhouse-2": "背面",
+                "greenhouse-3": "高位",
+                "greenhouse-4": "构件细节",
+                "greenhouse-5": "材质近景"
+              }
+            },
+            {
+              "label": "唱片行",
+              "view": "recordhall",
+              "images": {
+                "recordhall-0": "正面",
+                "recordhall-1": "前侧",
+                "recordhall-2": "背面",
+                "recordhall-3": "高位",
+                "recordhall-4": "构件细节",
+                "recordhall-5": "材质近景"
+              }
+            },
+            {
+              "label": "酒窖",
+              "view": "cellars",
+              "images": {
+                "cellars-0": "正面",
+                "cellars-1": "前侧",
+                "cellars-2": "背面",
+                "cellars-3": "高位",
+                "cellars-4": "构件细节",
+                "cellars-5": "材质近景"
+              }
+            },
+            {
+              "label": "厂房",
+              "view": "foundry",
+              "images": {
+                "foundry-0": "正面",
+                "foundry-1": "前侧",
+                "foundry-2": "背面",
+                "foundry-3": "高位",
+                "foundry-4": "构件细节",
+                "foundry-5": "材质近景"
+              }
+            }
+          ],
+          "note": "在 UE 中单独布光拍摄。切换建筑后可放大查看 4K 原尺寸画面。"
+        },
+        {
+          "type": "gallery",
+          "folder": "static/assets/works/millhaven/views",
+          "width": 640,
+          "height": 360,
+          "preview_suffix": "-sm",
+          "id": "street6",
+          "caption": "街区实景",
+          "groups": [
+            {
+              "label": "演示地图",
+              "images": {
+                "street-east": "街道东侧",
+                "street-west": "街道西侧",
+                "district-sw": "街区西南",
+                "district-ne": "街区东北"
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
           "caption": "模块化拼接",
           "id": "assembly",
           "sync": "millhaven",
           "assembly": true,
-          "note": "六栋楼由 385 个构件按各自枢轴拼合。白模中有 20 组同形构件可共享网格，合计额外复用 32 次。UE 拆件各自保留风化 UV。图中分四步显示硬表面，另有每栋一组植被未显示。",
+          "note": "六栋共 384 个构件。按枢轴拼装白模时，用 358 个基础网格完成整组建筑，其中 14 组同形构件复用 26 次。UE 里的每件都保留独立的风化 UV。四步图解隐藏了每栋的一组植被。",
           "folder": "static/assets/works/millhaven/study",
           "width": 480,
           "height": 480,
@@ -1515,11 +1620,11 @@
             {
               "label": "披萨店",
               "view": "woodfire",
-              "note": "硬表面 53 件。山墙三扇上窗共用一套几何。右翼先立柱托住楼板，再装窗套和坡屋面。",
+              "note": "硬表面 51 件。先立柱托住右翼楼板，再装横向挂板、百叶窗和折坡屋面。入口由八个踏面连到独立平台。",
               "images": {
                 "woodfire-phase1": "01  墙体与基础 · 14 件",
-                "woodfire-phase2": "02  门窗与店面 · 21 件",
-                "woodfire-phase3": "03  屋面与檐口 · 6 件",
+                "woodfire-phase2": "02  门窗与店面 · 20 件",
+                "woodfire-phase3": "03  屋面与檐口 · 5 件",
                 "woodfire-phase4": "04  外梯及附属件 · 12 件"
               }
             },
@@ -1537,7 +1642,7 @@
             {
               "label": "花店",
               "view": "greenhouse",
-              "note": "硬表面 20 件。二层临街的三组窗共用一套几何。侧廊的柱梁、店面与雨篷分开定位。",
+              "note": "硬表面 20 件。将门廊砖柱、店面、招牌与遮篷分别定位。门廊近侧的柱身共 22 皮砖，托盘和细杆束分开靠墙。",
               "images": {
                 "greenhouse-phase1": "01  墙体与基础 · 7 件",
                 "greenhouse-phase2": "02  门窗与店面 · 6 件",
@@ -1548,7 +1653,7 @@
             {
               "label": "唱片行",
               "view": "recordhall",
-              "note": "硬表面 107 件。左右两翼先在切角处对齐，沿楼层排布开间，再装檐口、后梯和管路。",
+              "note": "硬表面 107 件。左右两翼先在切角处对齐，按层复用室内开间，最后安装檐口、后梯和管路。",
               "images": {
                 "recordhall-phase1": "01  墙体与基础 · 24 件",
                 "recordhall-phase2": "02  门窗与店面 · 63 件",
@@ -1559,7 +1664,7 @@
             {
               "label": "酒窖",
               "view": "cellars",
-              "note": "硬表面 109 件。转角店面和侧翼按不同标高拼接。门套、檐线和后挑台单独定位。",
+              "note": "硬表面 109 件。转角店面和侧翼按不同标高拼接。两块同形橱窗可共用白模，门套和檐线单独定位。",
               "images": {
                 "cellars-phase1": "01  墙体与基础 · 35 件",
                 "cellars-phase2": "02  门窗与店面 · 55 件",
@@ -1570,12 +1675,12 @@
             {
               "label": "厂房",
               "view": "foundry",
-              "note": "硬表面 53 件。装卸平台与主墙分件，屋脊上的两个通风器共用一套几何。",
+              "note": "硬表面 54 件。从主墙向外接出装卸平台与外梯。屋脊两个通风器分开定位，端墙另装排风口。",
               "images": {
                 "foundry-phase1": "01  墙体与基础 · 11 件",
                 "foundry-phase2": "02  门窗与店面 · 21 件",
                 "foundry-phase3": "03  屋面与檐口 · 6 件",
-                "foundry-phase4": "04  外梯及附属件 · 15 件"
+                "foundry-phase4": "04  外梯及附属件 · 16 件"
               }
             }
           ]
@@ -1595,20 +1700,20 @@
             {
               "label": "披萨店",
               "view": "woodfire",
-              "note": "木挂板 · 4,096² 原图 · 2,048 像素/米。UV1 共 6,261 个岛，占用 64.4%，按 4K 计算最小岛间距 8.02 像素。",
+              "note": "侧翼木板沿板长铺展，3.6 × 1.5 米为一组。贴图原幅为 4096 × 2048，四个通道均显示中央方形区域。UV1 共 7,224 个岛，占用 63.9%，按 4K 计算最小岛间距 8.05 像素。",
               "images": {
                 "woodfire-uv0": "UV0 · 饰条取样",
                 "woodfire-uv1": "UV1 · 独立展开",
-                "wood-base": "基础色",
-                "wood-normal": "法线 · DX",
-                "wood-rough": "粗糙度 · R",
-                "wood-ao": "环境遮蔽 · B"
+                "timber-base": "基础色",
+                "timber-normal": "法线 · DX",
+                "timber-rough": "粗糙度 · R",
+                "timber-ao": "环境遮蔽 · B"
               }
             },
             {
               "label": "街角餐厅",
               "view": "diner",
-              "note": "屋面板瓦 · 4,096² 原图 · 1,103 像素/米。UV1 共 3,038 个岛，占用 68.9%，按 4K 计算最小岛间距 8.04 像素。",
+              "note": "屋面板瓦 · 4,096² 原图 · 1,480 像素/米。UV1 共 3,768 个岛，占用 67.6%，按 4K 计算最小岛间距 8.04 像素。",
               "images": {
                 "diner-uv0": "UV0 · 饰条取样",
                 "diner-uv1": "UV1 · 独立展开",
@@ -1621,7 +1726,7 @@
             {
               "label": "花店",
               "view": "greenhouse",
-              "note": "褪色漆砖 · 4,096² 原图 · 2,513 像素/米。UV1 共 5,842 个岛，占用 61.1%，按 4K 计算最小岛间距 8.00 像素。",
+              "note": "褪色漆砖 · 4,096² 原图 · 1,958 像素/米。UV1 共 6,445 个岛，占用 61.0%，按 4K 计算最小岛间距 8.00 像素。",
               "images": {
                 "greenhouse-uv0": "UV0 · 饰条取样",
                 "greenhouse-uv1": "UV1 · 独立展开",
@@ -1634,7 +1739,7 @@
             {
               "label": "唱片行",
               "view": "recordhall",
-              "note": "切割石板 · 4,096² 原图 · 1,286 像素/米。UV1 共 6,409 个岛，占用 64.6%，按 4K 计算最小岛间距 8.00 像素。",
+              "note": "切割石板 · 4,096² 原图 · 1,286 像素/米。UV1 共 6,857 个岛，占用 63.9%，按 4K 计算最小岛间距 8.02 像素。",
               "images": {
                 "recordhall-uv0": "UV0 · 饰条取样",
                 "recordhall-uv1": "UV1 · 独立展开",
@@ -1647,7 +1752,7 @@
             {
               "label": "酒窖",
               "view": "cellars",
-              "note": "红砖 · 4,096² 原图 · 2,038 像素/米。UV1 共 6,253 个岛，占用 63.2%，按 4K 计算最小岛间距 8.08 像素。",
+              "note": "红砖 · 4,096² 原图 · 1,213 像素/米。UV1 共 7,018 个岛，占用 62.1%，按 4K 计算最小岛间距 8.00 像素。",
               "images": {
                 "cellars-uv0": "UV0 · 饰条取样",
                 "cellars-uv1": "UV1 · 独立展开",
@@ -1660,7 +1765,7 @@
             {
               "label": "厂房",
               "view": "foundry",
-              "note": "窑烧砖 · 4,096² 原图 · 2,677 像素/米。UV1 共 4,635 个岛，占用 68.4%，按 4K 计算最小岛间距 8.08 像素。",
+              "note": "窑烧砖 · 4,096² 原图 · 2,112 像素/米。UV1 共 6,620 个岛，占用 64.6%，按 4K 计算最小岛间距 8.00 像素。",
               "images": {
                 "foundry-uv0": "UV0 · 饰条取样",
                 "foundry-uv1": "UV1 · 独立展开",
@@ -1681,9 +1786,9 @@
           "groups": [
             {
               "label": "六栋灰模",
-              "note": "六栋共 385 个可编辑构件，近景源模型共 294,995 个四边面。合并后送入 UE，三档网格分别为 589,990、296,468 和 273,898 个三角面。",
+              "note": "图中隐藏植被，六栋建筑共有 303,631 个硬表面四边面。含植被共 384 个拼装构件，近景源网格共 310,320 个四边面。UE 三档分别为 620,640、324,040、311,394 个三角面。",
               "images": {
-                "models": "六栋四边面源模型与拼装关系"
+                "models": "六栋建筑的四边面硬表面网格"
               }
             },
             {
@@ -1695,7 +1800,7 @@
             },
             {
               "label": "UV 展开",
-              "note": "UV0 沿构件长度重复采样，饰条宽度限制在同一行。UV1 单独展开，用于定位接触阴影、积灰与潮痕。",
+              "note": "左侧为披萨店完整的 UV1 展开，供接触阴影、积灰与潮痕定位。右侧是使用 UV0 的硬表面预览，砖墙、木板与瓦片按各自尺度平铺。",
               "images": {
                 "uv": "披萨店的第二套 UV 与模型预览"
               }
@@ -1709,7 +1814,7 @@
             },
             {
               "label": "饰条图集",
-              "note": "门框、窗台、檐线和栏杆共用八行饰条。六栋近景有 167,701 个四边面使用这张 4K Trim Sheet，约占近景面数的 56.8%。",
+              "note": "门框、窗台、檐线和栏杆共用八行饰条。六栋有 168,602 个四边面采样这张 4K Trim Sheet，约占含植被近景四边面的 54.3%。",
               "images": {
                 "atlas": "高模截面与 Trim Sheet 基础色"
               }
@@ -1733,7 +1838,7 @@
         {
           "type": "gallery",
           "caption": "SDXL 扫描纹理再加工",
-          "note": "每组从实拍扫描开始。离线 SDXL 调整风化和色差，再保留扫描图的细部，配准基础色、法线和粗糙度。点击任一张图可放大。",
+          "note": "每组以实拍扫描图为输入。离线 SDXL 调整风化与色差，保留首步、中间步骤和最终输出。工程贴图沿用实拍细节，再与法线和粗糙度配准。",
           "folder": "static/assets/works/millhaven/sd",
           "width": 368,
           "height": 368,
@@ -1742,7 +1847,7 @@
           "groups": [
             {
               "label": "红砖",
-              "note": "披萨店山墙和酒窖墙面 · 强度 0.285 · 种子 917280 · 去噪 11 步",
+              "note": "披萨店山墙和酒窖墙面 · 强度 0.230 · 种子 6122203 · 去噪 9 步",
               "source": {
                 "href": "https://polyhaven.com/a/brick_wall_09",
                 "label": "Poly Haven / brick_wall_09"
@@ -1750,15 +1855,15 @@
               "images": {
                 "brick-scan": "扫描底图",
                 "brick-start": "第 1 步",
-                "brick-mid": "第 6 步",
-                "brick-out": "第 11 步 · 输出",
+                "brick-mid": "第 5 步",
+                "brick-out": "第 9 步 · 输出",
                 "brick-color": "UE 基础色",
                 "brick-normal": "UE 法线"
               }
             },
             {
               "label": "旧砖",
-              "note": "花店褪色的外墙 · 强度 0.285 · 种子 917529 · 去噪 11 步",
+              "note": "花店褪色的外墙 · 强度 0.235 · 种子 6122206 · 去噪 9 步",
               "source": {
                 "href": "https://polyhaven.com/a/painted_worn_brick",
                 "label": "Poly Haven / painted_worn_brick"
@@ -1766,8 +1871,8 @@
               "images": {
                 "plaster-scan": "扫描底图",
                 "plaster-start": "第 1 步",
-                "plaster-mid": "第 6 步",
-                "plaster-out": "第 11 步 · 输出",
+                "plaster-mid": "第 5 步",
+                "plaster-out": "第 9 步 · 输出",
                 "plaster-color": "UE 基础色",
                 "plaster-normal": "UE 法线"
               }
@@ -1790,7 +1895,7 @@
             },
             {
               "label": "厂砖",
-              "note": "厂房的深色砖垛和窗间墙 · 强度 0.285 · 种子 917363 · 去噪 11 步",
+              "note": "厂房砖垛与窗间墙 · 强度 0.259 · 种子 6122202 · 去噪 10 步",
               "source": {
                 "href": "https://polyhaven.com/a/factory_brick",
                 "label": "Poly Haven / factory_brick"
@@ -1799,14 +1904,14 @@
                 "factory-scan": "扫描底图",
                 "factory-start": "第 1 步",
                 "factory-mid": "第 6 步",
-                "factory-out": "第 11 步 · 输出",
+                "factory-out": "第 10 步 · 输出",
                 "factory-color": "UE 基础色",
                 "factory-normal": "UE 法线"
               }
             },
             {
               "label": "板瓦",
-              "note": "餐厅和侧屋坡顶，沿搭接缝重新拼合 · 强度 0.285 · 种子 918110 · 去噪 11 步",
+              "note": "餐厅和侧屋坡顶，沿搭接缝重新拼合 · 强度 0.278 · 种子 6122205 · 去噪 11 步",
               "source": {
                 "href": "https://polyhaven.com/a/roof_slates_03",
                 "label": "Poly Haven / roof_slates_03"
@@ -1822,7 +1927,7 @@
             },
             {
               "label": "木板",
-              "note": "架空侧屋和封窗木板 · 强度 0.285 · 种子 917778 · 去噪 11 步",
+              "note": "架空木廊、挂板与封窗木条 · 强度 0.245 · 种子 6122204 · 去噪 9 步",
               "source": {
                 "href": "https://polyhaven.com/a/weathered_planks",
                 "label": "Poly Haven / weathered_planks"
@@ -1830,10 +1935,26 @@
               "images": {
                 "wood-scan": "扫描底图",
                 "wood-start": "第 1 步",
-                "wood-mid": "第 6 步",
-                "wood-out": "第 11 步 · 输出",
+                "wood-mid": "第 5 步",
+                "wood-out": "第 9 步 · 输出",
                 "wood-color": "UE 基础色",
                 "wood-normal": "UE 法线"
+              }
+            },
+            {
+              "label": "篷布",
+              "note": "披萨店和花店雨篷，保留经纬纱与磨损 · 强度 0.254 · 种子 6122201 · 去噪 10 步",
+              "source": {
+                "href": "https://polyhaven.com/a/rough_linen",
+                "label": "Poly Haven / rough_linen"
+              },
+              "images": {
+                "canvas-scan": "扫描底图",
+                "canvas-start": "第 1 步",
+                "canvas-mid": "第 6 步",
+                "canvas-out": "第 10 步 · 输出",
+                "canvas-color": "UE 基础色",
+                "canvas-normal": "UE 法线"
               }
             },
             {

@@ -1,5 +1,7 @@
 """将交互白模与紧邻的四边面线框使用同一套建筑名称、数量和面数。"""
 import base64
+import hashlib
+import json
 import gzip
 import re
 import struct
@@ -27,6 +29,7 @@ def orbit(item, query=''):
     title = esc(item['caption'])
     group = source['sync']
     initial = source['initial']
+    plans = json.loads((ROOT / 'contents/millhaven-assembly.json').read_text(encoding='utf8'))
     controls = []
     views = source['views']
     if set(views) != set(item['angles']):
@@ -37,11 +40,20 @@ def orbit(item, query=''):
         file = ROOT / item['folder'] / (k + '.js')
         count = source['quads'][k]['wire']
         check_data(file, count)
+        plan = plans[k]
+        parts, runs = plan['parts'], plan['runs']
+        if hashlib.sha256(file.read_bytes()).hexdigest() != plan['sha256']:
+            raise ValueError(k + ' 的构件与白模版本不一致')
+        if not (all(len(m) == 4 and 1 <= m[3] <= 4 and all(abs(t) <= 32767 for t in m) for m in parts)
+                and [v[0] for v in runs] == sorted({v[0] for v in runs})
+                and {v[1] for v in runs} == set(range(len(parts))) and runs[-1][0] == count):
+            raise ValueError(k + ' 的拼装顺序有误')
+        data = esc(json.dumps([parts, runs], separators=(',', ':')))
         angle = float(item['angles'][k])
         active = ' aria-pressed="true"' if k == initial else ' aria-pressed="false"'
         path = esc(item['folder'] + '/' + k)
         controls.append(f'<button type="button" data-building="{k}" data-path="../{path}.js{query}" '
-                        f'data-quads="{count}" data-azimuth="{angle}"{active}>{esc(label)}</button>')
+                        f'data-kit="{data}" data-quads="{count}" data-azimuth="{angle}"{active}>{esc(label)}</button>')
     tpl = (ROOT / 'templates/partials/orbit.html').read_text(encoding='utf8')
     return Template(tpl).substitute(title=title, sync=esc(group), buttons=''.join(controls),
                                     folder='../' + esc(source['folder']), initial=esc(initial),
