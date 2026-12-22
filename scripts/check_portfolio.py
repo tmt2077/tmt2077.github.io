@@ -207,12 +207,15 @@ with sync_playwright() as runtime:
         image_count += sum(len(g['images']) for item in project['media'] if item['type'] == 'gallery' for g in item['groups'])
         expect(page.locator('[data-lightbox]')).to_have_count(image_count)
         if image_count:
-            picture = page.locator('[data-lightbox]').first
+            # 联动图组初始显示花店，文档中的第一个链接可能在隐藏的图组。
+            picture = page.locator('[data-lightbox]:visible').first
+            start_index = picture.evaluate("el => [...document.querySelectorAll('[data-lightbox]')].indexOf(el)")
+            assert 0 <= start_index < image_count
             picture.click()
             expect(page.locator('.lightbox')).to_be_visible()
             if image_count > 1:
                 page.keyboard.press('ArrowRight')
-                expect(page.locator('.lightbox-count')).to_have_text(f'2 / {image_count}')
+                expect(page.locator('.lightbox-count')).to_have_text(f'{(start_index + 1) % image_count + 1} / {image_count}')
             page.keyboard.press('Escape')
             expect(page.locator('.lightbox')).not_to_be_visible()
             expect(picture).to_be_focused()
