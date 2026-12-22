@@ -19,6 +19,8 @@ function setupComparison(figure) {
   const detailText = figure.querySelector(".compare-detail");
   const counts = new Map(views.filter(v => v.dataset.triangles)
     .map(v => [v, JSON.parse(v.dataset.triangles)]));
+  const quads = new Map(views.filter(v => v.dataset.quads)
+    .map(v => [v, JSON.parse(v.dataset.quads)]));
   const number = new Intl.NumberFormat("en-US");
   const clamp = (v, limit) => Math.min(limit, Math.max(-limit, v));
   let current = strip.querySelector("[aria-current]");
@@ -90,13 +92,17 @@ function setupComparison(figure) {
         label.querySelector("span").textContent = labels[i];
         if (counts.size) {
           const n = counts.get(view)[next[i]];
-          label.querySelector(".compare-count").textContent = n == null ? "" : number.format(n) + " 三角面";
+          const q = quads.get(view)?.[next[i]];
+          const sourceCount = q == null ? "" : number.format(q) + ' 四边面\nUE ';
+          label.querySelector(".compare-count").textContent = n == null ? "" : sourceCount + number.format(n) + " 三角面";
         }
       });
       // 与已解码的图片一同更新。两边都有面数时，缩略图跟随右图。
       for (const [thumb, row] of counts) {
-        const n = row[next[1]] ?? row[next[0]];
-        thumb.querySelector(".thumb-count").textContent = n == null ? "" : number.format(n) + " 面";
+        const values = quads.get(thumb) ?? row;
+        const n = values[next[1]] ?? values[next[0]];
+        const unit = quads.has(thumb) ? " 四边面" : " 面";
+        thumb.querySelector(".thumb-count").textContent = n == null ? "" : number.format(n) + unit;
       }
       current.removeAttribute("aria-current");
       current = view;

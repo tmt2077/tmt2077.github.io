@@ -254,17 +254,21 @@ with sync_playwright() as runtime:
     print(f'PASS: {len(PROJECTS)} 项目页说明、完整视频、媒体整行、导航切换、大图和岩石减面对比。', flush=True)
 
     load('projects/ai-architecture.html')
-    expect(page.locator('.comparison')).to_have_count(2)
+    expect(page.locator('.comparison')).to_have_count(3)
     architecture = next(p for p in PROJECTS if p['id'] == 'ai-architecture')
     query = '?' + urlencode({'v': architecture['media_revision']})
     triangles = architecture['media'][1]['triangles']
-    reference, topology = page.locator('.comparison').all()
+    quads = architecture['media'][1]['quads']
+    def tally(key, mode):
+        assert 2 * quads[key][mode] == triangles[key][mode]
+        return f'{quads[key][mode]:,} 四边面 UE {triangles[key][mode]:,} 三角面'
+    reference, topology, detail = page.locator('.comparison').all()
     assert architecture['cover'].endswith('/flower-shop.jpg')
     for figure in (reference, topology):
         expect(figure.locator('.compare-view')).to_have_text('花店')
-    expect(topology.locator('.compare-count').last).to_have_text('38,158 三角面')
+    expect(topology.locator('.compare-count').last).to_have_text(tally('greenhouse', 'wire'))
     expect(reference.locator('.compare-count, .thumb-count')).to_have_count(0)
-    expect(topology.locator('.thumb-count')).to_have_text([f'{row["wire"]:,} 面' for row in triangles.values()])
+    expect(topology.locator('.thumb-count')).to_have_text([f'{row["wire"]:,} 四边面' for row in quads.values()])
     for section in (reference, topology):
         expect(section.locator('[data-view]')).to_have_count(6)
     assert not page.locator('img[src*="-4k"]').count()
@@ -275,19 +279,28 @@ with sync_playwright() as runtime:
         thumb.click()
         for section in (reference, topology):
             expect(section.locator('[aria-current]')).to_have_attribute('data-view', key)
-        expect(topology.locator('.compare-count').last).to_have_text(f'{triangles[key]["wire"]:,} 三角面')
+        expect(topology.locator('.compare-count').last).to_have_text(tally(key, 'wire'))
         for image, kind in zip(page.locator('.compare-side img').all(), ['art', 'lit', 'lit', 'wire']):
             expect(image).to_have_attribute('src', f'../static/assets/works/millhaven/buildings/{key}-{kind}.webp{query}')
+    expect(detail.locator('[data-view]')).to_have_count(6)
+    for thumb in detail.locator('[data-view]').all():
+        key = thumb.get_attribute('data-view')
+        thumb.click()
+        expect(detail.locator('[aria-current]')).to_have_attribute('data-view', key)
+        for side, kind in zip(detail.locator('.compare-side img').all(), ['lit', 'wire']):
+            expect(side).to_have_attribute('src', f'../static/assets/works/millhaven/detail/{key}-{kind}.webp{query}')
+            expect(side).to_have_js_property('naturalWidth', 1600)
+    expect(reference.locator('.compare-view')).to_have_text('厂房')
     expect(reference.locator('.compare-range')).to_have_value('49')
     expect(topology.locator('.compare-range')).to_have_value('50')
     topology.locator('.compare-prev').click()
     expect(reference.locator('.compare-view')).to_have_text('酒窖')
     topology.locator('select').last.select_option('all')
-    expect(topology.locator('.compare-count').last).to_have_text('65,074 三角面')
-    expect(topology.locator('.thumb-count')).to_have_text([f'{row["all"]:,} 面' for row in triangles.values()])
+    expect(topology.locator('.compare-count').last).to_have_text(tally('cellars', 'all'))
+    expect(topology.locator('.thumb-count')).to_have_text([f'{row["all"]:,} 四边面' for row in quads.values()])
     expect(topology.locator('.compare-right img')).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-all.webp' + query)
     topology.locator('select').last.select_option('trim')
-    expect(topology.locator('.compare-count').last).to_have_text('36,210 三角面')
+    expect(topology.locator('.compare-count').last).to_have_text(tally('cellars', 'trim'))
     trim_image = topology.locator('.compare-right img')
     expect(trim_image).to_have_attribute('src', '../static/assets/works/millhaven/buildings/cellars-trim.webp' + query)
     topology.locator('.compare-zoom').click()
@@ -335,7 +348,7 @@ with sync_playwright() as runtime:
     expect(fallback.locator('.compare-side img:visible')).to_have_count(4)
     expect(fallback.locator('.compare-tools:visible')).to_have_count(0)
     fallback.goto(f'{BASE}/projects/ai-architecture.html', wait_until='networkidle')
-    expect(fallback.locator('.compare-side img:visible')).to_have_count(4)
+    expect(fallback.locator('.compare-side img:visible')).to_have_count(6)
     expect(fallback.locator('.gallery-panel:visible')).to_have_count(18)
     no_js.close()
     assert not errors, errors

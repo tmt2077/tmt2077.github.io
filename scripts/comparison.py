@@ -16,6 +16,9 @@ def comparison(item, first, query=''):
     native = item.get('native', [])
     details = item.get('details', {})
     counts = item.get('triangles', {})
+    quads = item.get('quads', {})
+    if quads and not counts:
+        raise ValueError('四边面数需要对应的运行时三角面数')
     if counts:
         modes = set(counts[current])
         if set(counts) != set(views) or right not in modes or not modes <= models.keys():
@@ -23,10 +26,16 @@ def comparison(item, first, query=''):
         if any(set(row) != modes or any(type(n) is not int or n < 0 for n in row.values())
                for row in counts.values()):
             raise ValueError('各视角应为相同的显示模式提供非负整数面数')
+        if quads and (set(quads) != set(counts) or any(
+            set(row) != modes or any(type(q) is not int or 2 * q != counts[view][key]
+                                     for key, q in row.items())
+            for view, row in quads.items()
+        )):
+            raise ValueError('建筑源四边面与 UE 三角面必须逐项对应')
         details = {
-            view: ' · '.join(['LOD 0'] + [f'{models[key]} {n:,} 面' for key, n in row.items()]
+            view: ' · '.join(['LOD 0'] + [f'{models[key]} {n:,} {"四边面" if quads else "三角面"}' for key, n in row.items()]
                              + ([details[view]] if view in details else []))
-            for view, row in counts.items()
+            for view, row in (quads or counts).items()
         }
     attributes = ''
     if not set(native) <= models.keys():
@@ -55,6 +64,8 @@ def comparison(item, first, query=''):
         if counts:
             value = counts[current].get(key)
             number = f'{value:,} 三角面' if value is not None else ''
+            if quads and value is not None:
+                number = f'{quads[current][key]:,} 四边面\nUE {number}'
             tally = f'<small class="compare-count" aria-live="polite">{number}</small>'
         selectors.append(
             f'<label><span>{esc(models[key])}</span>{tally}'
@@ -79,7 +90,11 @@ def comparison(item, first, query=''):
         tally = ''
         if counts:
             detail += f' data-triangles="{esc(json.dumps(counts[view]))}"'
-            tally = f'<small class="thumb-count">{counts[view][right]:,} 面</small>'
+            if quads:
+                detail += f' data-quads="{esc(json.dumps(quads[view]))}"'
+            value = (quads or counts)[view][right]
+            unit = '四边面' if quads else '面'
+            tally = f'<small class="thumb-count">{value:,} {unit}</small>'
         suffix = '' if right in native else '-4k'
         thumbs.append(
             f'<a href="{prefix}-{esc(right)}{suffix}.webp{query}" data-view="{esc(view)}"{detail}{active}>'

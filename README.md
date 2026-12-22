@@ -1,6 +1,6 @@
 # 坨媽头 tmt · 渲染 / 技术美术作品集
 
-[访问网站](https://tmt2077.github.io/) · **v1.9.1** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
+[访问网站](https://tmt2077.github.io/) · **v1.10.0** · [迭代记录](CHANGELOG.md) · [中文更新指南](docs/EDITING.md)
 
 ![网站预览](screenshot_full.png)
 
@@ -78,7 +78,7 @@ python scripts/export_videos.py --source /path/to/2025作品集.mp4 --batch tool
 
 [查看六栋建筑](https://tmt2077.github.io/projects/ai-architecture.html) · [更新图片](docs/EDITING.md#建筑低模)
 
-建筑卡片紧跟岩石减面，封面取自花店原画局部。选中一栋楼，上下两组对比图同步更新。第一组对照彩色原画与 UE 5.8 实拍，第二组可切换贴图、建筑线框、完整线框和饰条分布，并显示相应的三角面数。制作过程包括 Blender 视口、SDXL 图生图中间帧、门面近景和橱窗反射验证。原作画面版权归各自权利人所有，不适用代码许可。
+建筑卡片紧跟岩石减面，封面取自花店原画局部。选中一栋楼，上下两组对比图同步更新。第一组对照彩色原画与 UE 5.8 实拍，第二组可切换贴图、建筑线框、完整线框和饰条分布，并显示源四边面与 UE 近景三角面数。下方的六组局部特写可独立切换，查看雨篷、门窗与栏杆。制作过程包括 Blender 视口、SDXL 图生图中间帧、门面近景和橱窗反射验证。原作画面版权归各自权利人所有，不适用代码许可。
 
 每轮提交更新 `VERSION` 与 `CHANGELOG.md`，提交备注同时写明版本、改动与验证结果。
 

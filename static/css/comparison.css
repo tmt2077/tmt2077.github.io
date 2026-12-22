@@ -80,7 +80,7 @@
 }
 .compare-count {
   grid-area: 2 / 1 / 3 / -1; color: #fff; line-height: 1.3;
-  font-size: clamp(12px, 1vw, 15px); font-weight: 650; white-space: nowrap;
+  font-size: clamp(12px, 1vw, 15px); font-weight: 650; white-space: pre;
 }
 .compare-labels label:has(.compare-count:not(:empty))::after {
   grid-area: 1 / 2; justify-self: end;
@@ -131,7 +131,7 @@
   .compare-labels label { font-size: 12px; min-height: 32px; padding: 5px 9px; gap: 6px; }
   .compare-labels select { font-size: 16px; }
   .compare-line svg { width: 34px; height: 34px; }
-  .compare-views { grid-template-columns: repeat(var(--count), max(26%, 80px)); padding-top: 10px; }
+  .compare-views { grid-template-columns: repeat(var(--count), max(26%, 84px)); padding-top: 10px; }
   .compare-views span { font-size: 12px; }
   .compare-labels label:has(.compare-count:not(:empty)) { padding-block: 4px; }
   .compare-count, .thumb-count { font-size: 11px; }
