@@ -64,8 +64,13 @@
           "将场景和战斗交互移植到浏览器。"
         ]
       ],
-      "cover": "static/assets/works/arc-071/preview.jpg",
+      "cover": "static/assets/videos/interaction/arc-071/poster.webp",
       "home": {
+        "preview": {
+          "src": "static/assets/videos/interaction/arc-071/preview.mp4",
+          "duration": 5,
+          "fit": "cover"
+        },
         "pinned": true,
         "play": true,
         "order": 0,

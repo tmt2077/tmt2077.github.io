@@ -61,6 +61,36 @@ for clip in MANIFEST['clips']:
 print(f'PASS: {len(MANIFEST["clips"])} 组预览均为 5 秒 / 150 帧、无音轨，详情时间段正确，支持快速起播。', flush=True)
 
 
+for project in PREVIEWS:
+    if not project['home'].get('play'):
+        continue
+    path = ROOT / project['home']['preview']['src']
+    info = metadata(path)
+    assert abs(float(info['format']['duration']) - 5) < .04
+    assert len(info['streams']) == 1
+    stream = info['streams'][0]
+    assert stream['codec_name'] == 'h264' and stream['pix_fmt'] == 'yuv420p'
+    assert int(stream['nb_frames']) == 150
+    atoms = atom_order(path)
+    assert atoms.index(b'moov') < atoms.index(b'mdat')
+    assert (ROOT / project['cover']).is_file()
+
+
+async def click_preview(page, card):
+    link = card.locator('.entry-media')
+    if PREVIEWS[0]['home'].get('play'):
+        # 验证点击目标，不实际加载外部游戏。
+        destination = PREVIEWS[0]['source']['href']
+        assert await link.get_attribute('href') == destination
+        await page.route(destination.split('#', 1)[0] + '*',
+                         lambda route: route.fulfill(content_type='text/html', body='<title>Play</title>'))
+        await link.click()
+        assert page.url == destination
+    else:
+        await link.click()
+        await page.wait_for_url(f'**/projects/{PREVIEW_ID}.html')
+
+
 async def open_first(page, suffix=''):
     await page.goto(BASE + '/' + suffix, wait_until='networkidle')
     card = page.locator(PREVIEW_CARD)
@@ -73,6 +103,16 @@ async def playing(card):
     await expect(card.locator('video')).to_have_js_property('paused', False)
 
 
+async def check_ink(page):
+    await page.goto(BASE + '/projects/ink-series.html')
+    videos = page.locator('.project-media video[controls]')
+    await expect(videos).to_have_count(4)
+    for video in await videos.all():
+        await video.evaluate('(v)=>{v.muted=true;return v.play()}')
+        await expect(video).to_have_js_property('paused', False)
+        await video.evaluate('(v)=>v.pause()')
+
+
 async def main():
     async with async_playwright() as runtime:
         browser = await runtime.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'), headless=True, args=['--no-sandbox'])
@@ -83,13 +123,7 @@ async def main():
         if not ACTIVE_PREVIEWS:
             await page.goto(BASE, wait_until='networkidle')
             await expect(page.locator('.entry-video')).to_have_count(0)
-            await page.goto(BASE + '/projects/ink-series.html')
-            videos = page.locator('.project-media video[controls]')
-            await expect(videos).to_have_count(4)
-            for video in await videos.all():
-                await video.evaluate('(v)=>{v.muted=true;return v.play()}')
-                await expect(video).to_have_js_property('paused', False)
-                await video.evaluate('(v)=>v.pause()')
+            await check_ink(page)
             await browser.close()
             print('PASS: 首页静态拼图与四组水墨详情视频播放。')
             return
@@ -145,8 +179,7 @@ async def main():
         await page.wait_for_function('(selector)=>document.querySelector(selector).error !== null', arg=selector)
         assert await video.evaluate('(v)=>getComputedStyle(v).opacity') == '0'
         await expect(card.locator('img')).to_be_visible()
-        await card.locator('.entry-media').click()
-        await page.wait_for_url(f'**/projects/{PREVIEW_ID}.html')
+        await click_preview(page, card)
         await context.close()
 
         context = await browser.new_context(viewport={'width':1440, 'height':1000})
@@ -179,13 +212,16 @@ async def main():
         card = page.locator(PREVIEW_CARD)
         await card.scroll_into_view_if_needed()
         await playing(card)
-        await card.locator('.entry-media').click()
-        detail = page.locator('.project-media video')
-        await expect(detail).to_have_attribute('controls', '')
-        await detail.scroll_into_view_if_needed()
-        await detail.evaluate('(v)=>{v.muted=true;return v.play()}')
-        await expect(detail).to_have_js_property('paused', False)
-        assert await detail.evaluate('(v)=>v.duration > 5 && !v.loop')
+        await click_preview(page, card)
+        if PREVIEWS[0]['home'].get('play'):
+            await check_ink(page)
+        else:
+            detail = page.locator('.project-media video')
+            await expect(detail).to_have_attribute('controls', '')
+            await detail.scroll_into_view_if_needed()
+            await detail.evaluate('(v)=>{v.muted=true;return v.play()}')
+            await expect(detail).to_have_js_property('paused', False)
+            assert await detail.evaluate('(v)=>v.duration > 5 && !v.loop')
         assert not errors, errors
         await context.close()
         await browser.close()
