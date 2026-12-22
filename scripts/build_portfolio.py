@@ -10,6 +10,7 @@ from string import Template
 from urllib.parse import urlencode
 
 from comparison import comparison, gallery, pairs
+from orbit import orbit
 from project_data import load_projects, project_order
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +82,9 @@ def document(title, content, prefix='', path='', description=None, comparison_co
     if comparison_cover:
         page_assets = (f'\n  <link rel="stylesheet" href="{prefix}static/css/comparison.css?v={esc(VERSION)}">'
                        f'\n  <script src="{prefix}static/js/comparison.js?v={esc(VERSION)}" defer></script>')
+    if 'data-orbit-viewer' in content:
+        page_assets += (f'\n  <link rel="stylesheet" href="{prefix}static/css/orbit.css?v={esc(VERSION)}">'
+                        f'\n  <script src="{prefix}static/js/orbit.js?v={esc(VERSION)}" defer></script>')
     rendered = template('base.html', page_assets=page_assets, share_image=esc(comparison_cover or 'static/assets/works/temple-wide.webp'), title=esc(title), description=esc(description or SITE['home']['about']), author=esc(SITE['full_name']), version=esc(VERSION), prefix=prefix, path=esc(path), content=content)
     return '\n'.join(line.rstrip() for line in rendered.splitlines()) + '\n'
 
@@ -172,7 +176,15 @@ def project_media(project):
     sections = project.get('media_sections')
     if not sections:
         query = media_query(project)
-        return ''.join(render_media(item, first=n == 0, query=query) for n, item in enumerate(project['media']))
+        panels = []
+        for n, item in enumerate(project['media']):
+            if item['type'] == 'orbit':
+                if not n or not project['media'][n - 1].get('quads'):
+                    raise ValueError('3D 展示需紧跟四边面线框')
+                panels.append(orbit(dict(item, geometry=project['media'][n - 1]), query))
+            else:
+                panels.append(render_media(item, first=n == 0, query=query))
+        return ''.join(panels)
     rendered = []
     for section in sections:
         items = [item for item in project['media'] if item.get('section') == section['id']]

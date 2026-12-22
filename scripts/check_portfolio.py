@@ -30,7 +30,7 @@ class Links(HTMLParser):
         self.references = []
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        for key in ['src', 'href', 'poster', 'data-preview-src']:
+        for key in ['src', 'href', 'poster', 'data-preview-src', 'data-path']:
             if values.get(key):
                 self.references.append(values[key])
         if tag == 'img':
@@ -254,7 +254,7 @@ with sync_playwright() as runtime:
     print(f'PASS: {len(PROJECTS)} 项目页说明、完整视频、媒体整行、导航切换、大图和岩石减面对比。', flush=True)
 
     load('projects/ai-architecture.html')
-    expect(page.locator('.comparison')).to_have_count(3)
+    expect(page.locator('.comparison')).to_have_count(2)
     architecture = next(p for p in PROJECTS if p['id'] == 'ai-architecture')
     query = '?' + urlencode({'v': architecture['media_revision']})
     triangles = architecture['media'][1]['triangles']
@@ -262,7 +262,7 @@ with sync_playwright() as runtime:
     def tally(key, mode):
         assert 2 * quads[key][mode] == triangles[key][mode]
         return f'{quads[key][mode]:,} 四边面 UE {triangles[key][mode]:,} 三角面'
-    reference, topology, detail = page.locator('.comparison').all()
+    reference, topology = page.locator('.comparison').all()
     assert architecture['cover'].endswith('/flower-shop.jpg')
     for figure in (reference, topology):
         expect(figure.locator('.compare-view')).to_have_text('花店')
@@ -282,14 +282,24 @@ with sync_playwright() as runtime:
         expect(topology.locator('.compare-count').last).to_have_text(tally(key, 'wire'))
         for image, kind in zip(page.locator('.compare-side img').all(), ['art', 'lit', 'lit', 'wire']):
             expect(image).to_have_attribute('src', f'../static/assets/works/millhaven/buildings/{key}-{kind}.webp{query}')
-    expect(detail.locator('[data-view]')).to_have_count(6)
-    for thumb in detail.locator('[data-view]').all():
-        key = thumb.get_attribute('data-view')
-        thumb.click()
-        expect(detail.locator('[aria-current]')).to_have_attribute('data-view', key)
-        for side, kind in zip(detail.locator('.compare-side img').all(), ['lit', 'wire']):
-            expect(side).to_have_attribute('src', f'../static/assets/works/millhaven/detail/{key}-{kind}.webp{query}')
-            expect(side).to_have_js_property('naturalWidth', 1600)
+    viewer = page.locator('[data-orbit-viewer]')
+    expect(viewer).to_have_count(1)
+    assert viewer.evaluate("el => el.previousElementSibling.querySelector('.compare-count') !== null")
+    expect(viewer.locator('[data-building]')).to_have_count(6)
+    expect(viewer.locator('[data-building="foundry"]')).to_have_attribute('aria-pressed', 'true')
+    for b in viewer.locator('[data-building]').all():
+        key = b.get_attribute('data-building')
+        assert int(b.get_attribute('data-quads')) == quads[key]['wire']
+        expect(b).to_have_attribute('data-path', f'../static/assets/works/millhaven/orbit/{key}.js{query}')
+    for section, size in [('#assembly', 4), ('#uv-maps', 6)]:
+        panel = page.locator(section)
+        expect(panel.locator('[data-model]')).to_have_count(6)
+        expect(panel.locator('[aria-pressed=true]')).to_have_attribute('data-model','foundry')
+        expect(panel.locator('.gallery-panel:visible img')).to_have_count(size)
+        panel.locator('[data-model=woodfire]').click()
+        expect(viewer.locator('[data-building=woodfire]')).to_have_attribute('aria-pressed','true')
+        panel.locator('[data-model=foundry]').click()
+    expect(page.locator('[src*="millhaven/detail/"]')).to_have_count(0)
     expect(reference.locator('.compare-view')).to_have_text('厂房')
     expect(reference.locator('.compare-range')).to_have_value('49')
     expect(topology.locator('.compare-range')).to_have_value('50')
@@ -348,8 +358,10 @@ with sync_playwright() as runtime:
     expect(fallback.locator('.compare-side img:visible')).to_have_count(4)
     expect(fallback.locator('.compare-tools:visible')).to_have_count(0)
     fallback.goto(f'{BASE}/projects/ai-architecture.html', wait_until='networkidle')
-    expect(fallback.locator('.compare-side img:visible')).to_have_count(6)
-    expect(fallback.locator('.gallery-panel:visible')).to_have_count(18)
+    expect(fallback.locator('.compare-side img:visible')).to_have_count(4)
+    expect(fallback.locator('.gallery-panel:visible')).to_have_count(sum(len(row['groups']) for row in architecture['media'] if row['type'] == 'gallery'))
+    expect(fallback.locator('.orbit-fallback:visible')).to_have_count(1)
+    expect(fallback.locator('.orbit button:visible')).to_have_count(0)
     no_js.close()
     assert not errors, errors
     assert not failed, failed

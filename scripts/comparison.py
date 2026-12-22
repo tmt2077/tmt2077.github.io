@@ -136,11 +136,19 @@ def gallery(item, query=''):
     width, height = int(item['width']), int(item['height'])
     groups = item['groups']
     layout = 'gallery-images' + (' gallery-images--strip' if item.get('strip') else '')
+    if item.get('assembly'):
+        layout += ' gallery-images--assembly'
     heading = esc(item['caption'])
+    attrs = ''
+    if item.get('id'):
+        attrs += f' id="{esc(item["id"])}"'
+    if item.get('sync'):
+        attrs += f' data-gallery-sync="{esc(item["sync"])}"'
     options, panels = [], []
     for group in groups:
         label = esc(group['label'])
-        options.append(f'<button type="button">{label}</button>')
+        link_key = f' data-model="{esc(group["view"])}"' if 'view' in group else ''
+        options.append(f'<button type="button"{link_key}>{label}</button>')
         pictures = []
         for key, description in group['images'].items():
             name = esc(description)
@@ -170,6 +178,6 @@ def gallery(item, query=''):
                   f'{"".join(options)}</div>')
     note = f'<p>{esc(item["note"])}</p>' if item.get('note') else ''
     return (
-        f'<section class="process-gallery" aria-label="{heading}"><h2>{heading}</h2>{note}'
+        f'<section class="process-gallery"{attrs} aria-label="{heading}"><h2>{heading}</h2>{note}'
         f'{switch}{"".join(panels)}</section>'
     )

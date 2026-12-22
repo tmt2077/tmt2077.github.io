@@ -232,7 +232,22 @@ document.querySelectorAll(".gallery-switch").forEach(controls => {
       buttons[i].setAttribute("aria-pressed", String(i === index));
     });
   }
-  buttons.forEach((button, index) => button.addEventListener("click", () => show(index)));
-  show(0);
+  const sync = controls.parentElement.dataset.gallerySync;
+  const find = key => buttons.findIndex(b => b.dataset.model === key);
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    show(index);
+    if (sync) controls.dispatchEvent(new CustomEvent("compare-view-change", {
+      bubbles: true, detail: { group: sync, view: button.dataset.model }
+    }));
+  }));
+  if (sync) {
+    document.addEventListener("compare-view-change", event => {
+      if (event.target === controls || event.detail.group !== sync) return;
+      const index = find(event.detail.view);
+      if (index >= 0) show(index);
+    });
+  }
+  const linked = [...document.querySelectorAll(".comparison[data-sync]")].find(f => f.dataset.sync === sync);
+  show(Math.max(0, find(linked?.querySelector("[aria-current]")?.dataset.view)));
   controls.hidden = false;
 });
