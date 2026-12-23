@@ -6,6 +6,7 @@ import shutil
 import struct
 import subprocess
 from pathlib import Path
+from urllib.parse import urlencode, urlsplit
 
 from playwright.async_api import async_playwright, expect
 
@@ -19,6 +20,10 @@ PREVIEWS = [p for p in PROJECTS if p['home'].get('preview') and not p['home'].ge
 ACTIVE_PREVIEWS = len(PREVIEWS)
 if PREVIEWS:
     PREVIEW_ID = PREVIEWS[0]['id']
+    home = PREVIEWS[0]['home']
+    revision = home.get('media_revision') or PREVIEWS[0].get('media_revision')
+    query = '?' + urlencode({'v': revision}) if revision else ''
+    PREVIEW_URL = home['preview']['src'] + query
     PREVIEW_CARD = f'.work-entry[data-project="{PREVIEW_ID}"]'
 
 
@@ -129,6 +134,8 @@ async def main():
             return
         card, video = await open_first(page)
         await playing(card)
+        await expect(video).to_have_attribute('data-preview-src', PREVIEW_URL)
+        await expect(card.locator('img')).to_have_attribute('src', PREVIEWS[0]['cover'] + query)
         assert await video.evaluate('(v)=>v.muted && v.loop && v.playsInline && !v.controls && v.duration===5')
         await video.evaluate('(v)=>v.dispatchEvent(new Event("stalled"))')
         await playing(card)
@@ -162,7 +169,7 @@ async def main():
         async def delayed(route):
             await gate.wait()
             await route.continue_()
-        await page.route('**/' + PREVIEWS[0]['home']['preview']['src'], delayed)
+        await page.route('**/' + PREVIEW_URL, delayed)
         await page.goto(BASE, wait_until='domcontentloaded')
         card = page.locator(PREVIEW_CARD)
         await card.scroll_into_view_if_needed()
@@ -174,7 +181,7 @@ async def main():
 
         context = await browser.new_context(viewport={'width':1440, 'height':1000})
         page = await context.new_page()
-        await page.route('**/preview.mp4', lambda route: route.abort())
+        await page.route('**/' + PREVIEW_URL, lambda route: route.abort())
         card, video = await open_first(page)
         await page.wait_for_function('(selector)=>document.querySelector(selector).error !== null', arg=selector)
         assert await video.evaluate('(v)=>getComputedStyle(v).opacity') == '0'
@@ -197,7 +204,7 @@ async def main():
             if mode == 'save-data':
                 await page.add_init_script('Object.defineProperty(navigator,"connection",{value:{saveData:true}})')
             requests = []
-            page.on('request', lambda request: requests.append(request.url) if request.url.endswith('/preview.mp4') else None)
+            page.on('request', lambda request: requests.append(request.url) if urlsplit(request.url).path.endswith('/preview.mp4') else None)
             await page.goto(BASE, wait_until='networkidle')
             await page.locator(PREVIEW_CARD).scroll_into_view_if_needed()
             assert not requests, mode

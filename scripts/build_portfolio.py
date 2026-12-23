@@ -109,18 +109,19 @@ def home_entry(project):
     card_title = esc(info.get('title') or project['title'])
     badge = '<span class="placeholder-badge">AI 占位 · 待替换</span>' if project.get('status') else ''
     # 静态封面始终保留在视频下方；视频成功播放后再显示，失败或无 JS 时仍可浏览。
+    query = media_query(info) or media_query(project)
     preview = info.get('preview')
     video = ''
     if preview:
         fit = preview.get('fit', 'contain')
         if fit not in ('contain', 'cover'):
             raise ValueError(f'无效的预览 fit: {project["id"]}')
-        video = f'<video class="entry-video" data-preview-src="{asset(preview["src"])}" data-duration="{esc(preview["duration"])}" style="--preview-fit:{fit}" width="960" height="540" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>'
+        video = f'<video class="entry-video" data-preview-src="{asset(preview["src"])}{query}" data-duration="{esc(preview["duration"])}" style="--preview-fit:{fit}" width="960" height="540" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>'
     image_fit = info.get('image_fit', 'cover')
     if image_fit not in ('contain', 'cover'):
         raise ValueError(f'无效的封面 image_fit: {project["id"]}')
     media_class = 'entry-media'
-    visual = f'<img src="{asset(project["cover"])}{media_query(project)}" width="1200" height="900" alt="{card_title}" loading="lazy" decoding="async">{video}'
+    visual = f'<img src="{asset(project["cover"])}{query}" width="1200" height="900" alt="{card_title}" loading="lazy" decoding="async">{video}'
     if info.get('collage'):
         media_class += ' entry-media--collage'
         visual = ''.join(f'<img class="entry-collage-image" src="{asset(item["src"])}" width="{int(item["width"])}" height="{int(item["height"])}" alt="{esc(item["alt"])}" style="object-position:{esc(item.get("position", "center"))}" loading="lazy" decoding="async">' for item in info['collage'])

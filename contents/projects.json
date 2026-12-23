@@ -66,6 +66,7 @@
       ],
       "cover": "static/assets/videos/interaction/arc-071/poster.webp",
       "home": {
+        "media_revision": "1.11.1",
         "preview": {
           "src": "static/assets/videos/interaction/arc-071/preview.mp4",
           "duration": 5,
